@@ -500,3 +500,27 @@ export const FORECAST_RACES: ForecastRace[] = [
     "polls": 0
   }
 ];
+
+/**
+ * What happened. From Dr. Adler's announcement on November 5, 2026 and the AP race calls since.
+ * Every called race went to the side the model favored except South Carolina and Mississippi,
+ * which Democrats won. Alaska was still being counted in mid-November.
+ */
+export const FORECAST_OUTCOME = {
+  asOf: "November 16, 2026",
+  /** Races won by the other side from the one the model favored. */
+  misses: ["SC", "MS"],
+  /** Races not called yet. */
+  pending: ["AK"],
+  /** Democratic-caucus seats already won. */
+  demSeatsAtLeast: 55,
+} as const;
+
+export type RaceOutcome = "dem" | "rep" | "pending";
+
+export function outcomeOf(race: ForecastRace): RaceOutcome {
+  if ((FORECAST_OUTCOME.pending as readonly string[]).includes(race.abbr)) return "pending";
+  const favoredDem = race.demProb >= 0.5;
+  const missed = (FORECAST_OUTCOME.misses as readonly string[]).includes(race.abbr);
+  return favoredDem !== missed ? "dem" : "rep";
+}

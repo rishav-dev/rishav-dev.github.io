@@ -111,6 +111,17 @@ export default function ProjectViz({
     };
     if (kind === "forecast") addDraws(still ? 4000 : 0);
 
+    /* Memories card: points along a life path and a few threads between
+       them, placed by the seeded generator so a card looks the same on
+       every load. */
+    const memories = Array.from({ length: 13 }, (_, i) => (i + 0.15 + r() * 0.7) / 13);
+    const threads: [number, number][] = [];
+    while (threads.length < 5) {
+      const i = Math.floor(r() * 11);
+      const j = i + 2 + Math.floor(r() * (12 - i - 1));
+      if (j < 13 && !threads.some(([a, b]) => a === i && b === j)) threads.push([i, j]);
+    }
+
     function draw(now: number) {
       raf = requestAnimationFrame(draw);
       if (!visible) return;
@@ -296,6 +307,48 @@ export default function ProjectViz({
         ctx!.lineTo(X(1), base + 1);
         ctx!.strokeStyle = "rgb(255 255 255 / 0.12)";
         ctx!.stroke();
+      } else if (kind === "memories") {
+        /* A life as a path, early years on the left, with memories as lights
+           along it. One thread at a time lights up between two of them, the
+           way the app's Threads view connects memories. */
+        const path = (u: number) => ({
+          x: X(u),
+          y: Y(0.6 - Math.sin(u * Math.PI * 1.5 + 0.5) * 0.2 - u * 0.12),
+        });
+
+        ctx!.beginPath();
+        for (let i = 0; i <= 60; i += 1) {
+          const p = path(i / 60);
+          ctx!.lineTo(p.x, p.y);
+        }
+        ctx!.strokeStyle = "rgb(255 255 255 / 0.14)";
+        ctx!.lineWidth = 1.2;
+        ctx!.stroke();
+
+        const active = Math.floor(t * 0.45) % threads.length;
+        const fade = Math.sin(((t * 0.45) % 1) * Math.PI);
+
+        threads.forEach(([i, j], k) => {
+          const a = path(memories[i]);
+          const b = path(memories[j]);
+          const lift = (b.x - a.x) * 0.35;
+          ctx!.beginPath();
+          ctx!.moveTo(a.x, a.y);
+          ctx!.quadraticCurveTo((a.x + b.x) / 2, Math.min(a.y, b.y) - lift, b.x, b.y);
+          ctx!.strokeStyle = k === active ? A(0.2 + fade * 0.7) : "rgb(255 255 255 / 0.07)";
+          ctx!.lineWidth = k === active ? 1.5 : 1;
+          ctx!.stroke();
+        });
+
+        memories.forEach((u, k) => {
+          const p = path(u);
+          const lit = threads[active][0] === k || threads[active][1] === k;
+          const glow = 0.5 + 0.5 * Math.sin(t * 1.2 + k * 1.7);
+          ctx!.beginPath();
+          ctx!.arc(p.x, p.y, lit ? 4.2 : 2.4 + glow, 0, Math.PI * 2);
+          ctx!.fillStyle = lit ? A(0.5 + fade * 0.5) : `rgb(255 255 255 / ${0.25 + glow * 0.3})`;
+          ctx!.fill();
+        });
       } else {
         /* series: a line with a confidence band around it. */
         const steps = 44;

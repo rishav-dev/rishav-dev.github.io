@@ -1,11 +1,12 @@
 "use client";
 
-import { FORECAST_RACES, FORECAST_SUMMARY } from "@/data/senateForecast";
+import { FORECAST_OUTCOME, FORECAST_RACES, FORECAST_SUMMARY, outcomeOf } from "@/data/senateForecast";
 import {
   ChanceSpread,
   ChartStyles,
   ErrorBeforeAfter,
   ModelParts,
+  OutcomeStrip,
   PollCoverage,
   PollMultipliers,
   PollsVsRange,
@@ -24,7 +25,8 @@ import { ForecastStyles, Ladder, RaceTable, SeatBar } from "./SenateForecast";
  */
 
 const SECTIONS = [
-  ["result", "The result"],
+  ["how-it-did", "How it did"],
+  ["result", "The forecast"],
   ["polls", "Where the polls came from"],
   ["weights", "Weighting the polls"],
   ["guess", "The starting guess"],
@@ -39,6 +41,8 @@ export default function SenateWriteup() {
   const { csv, article, demHoldovers, repHoldovers, seatsNeeded } = FORECAST_SUMMARY;
   const safe = FORECAST_RACES.filter((r) => r.rating === "safe-r" || r.rating === "safe-d").length;
   const sumP = FORECAST_RACES.reduce((n, r) => n + r.demProb, 0);
+  const called = FORECAST_RACES.filter((r) => outcomeOf(r) !== "pending").length;
+  const right = called - FORECAST_OUTCOME.misses.length;
 
   return (
     <div className="sf sw">
@@ -56,8 +60,31 @@ export default function SenateWriteup() {
         </ol>
       </nav>
 
+      <section id="how-it-did" className="sw__sec">
+        <h2>How it did</h2>
+        <p>
+          Democrats won the Senate. On November 5, two days after the election, Dr. Adler announced that our team&rsquo;s
+          model came the closest of the four models in the group.
+        </p>
+        <p>
+          As of mid-November, {called} of the 35 races have been called, and we had the right winner in {right} of them.
+          The two we missed were both Democratic upsets: South Carolina, where we gave Annie Andrews a 36% chance, and
+          Mississippi, where we gave Scott Colom 14%. Alaska is still being counted, and Mary Peltola, who we had at 66%,
+          is ahead.
+        </p>
+        <OutcomeStrip />
+        <p>
+          Democrats have at least {FORECAST_OUTCOME.demSeatsAtLeast} seats so far, and 56 if Peltola wins. Our most likely
+          outcome was 53 and the top of our 80% range was 56, so the result landed at the high end of what the model
+          expected. Both misses went the same way, toward Democrats, which fits with that.
+        </p>
+        <p>
+          The numbers below are the forecast as we published it on October 30.
+        </p>
+      </section>
+
       <section id="result" className="sw__sec">
-        <h2>The result</h2>
+        <h2>The forecast</h2>
         <p>
           There are 35 Senate seats on the ballot this year. Democrats already hold {demHoldovers}
           {" "}seats that aren&rsquo;t up and Republicans hold {repHoldovers}, so the question is whether Democrats can win enough of the 35 to get to{" "}

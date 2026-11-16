@@ -18,7 +18,7 @@ export interface DetailProps {
   did?: string[];
   stack: string[];
   /** Outbound links: the repo, the source dataset, the organisation's site. */
-  links?: { label: string; href: string; kind: "repo" | "site" | "data" | "demo" }[];
+  links?: { label: string; href: string; kind: "repo" | "site" | "data" | "demo" | "live" }[];
   /** Real figures, rendered as a table. Never invented for layout. */
   table?: { caption: string; head: string[]; rows: (string | number)[][] };
   /** A project's own results or demo, shown after the write-up. */
@@ -317,6 +317,12 @@ export default function Detail(props: DetailProps) {
         .dt__links a[data-kind="repo"],
         .dt__links :global(a[data-kind="demo"]) {
           border-color: rgb(var(--hue) / 0.35);
+          color: rgb(var(--hue));
+        }
+        /* A working version of the project, so it gets the strongest button. */
+        .dt__links a[data-kind="live"] {
+          border-color: rgb(var(--hue) / 0.7);
+          background: rgb(var(--hue) / 0.14);
           color: rgb(var(--hue));
         }
 

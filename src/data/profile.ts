@@ -436,8 +436,10 @@ export interface Project {
   result: { value: string; label: string } | null;
   summary: string;
   detail: string[];
+  /** What it does, as short lines. */
+  did?: string[];
   stack: string[];
-  viz: "sentiment" | "series" | "corpus" | "tree" | "forecast";
+  viz: "sentiment" | "series" | "corpus" | "tree" | "forecast" | "memories";
   /** Public repository. Its presence is what allows a headline number. */
   repo?: string;
   /** Public dataset the work is built on, where there is one. */
@@ -447,6 +449,8 @@ export interface Project {
   metrics?: { value: string; label: string }[];
   /** Public write-ups and posts about the work. */
   links?: { label: string; href: string }[];
+  /** A working version people can open and use. */
+  demo?: { label: string; href: string };
 }
 
 export const PROJECTS: Project[] = [
@@ -455,28 +459,86 @@ export const PROJECTS: Project[] = [
     name: "2026 U.S. Senate Forecast",
     context: "UMass Amherst, Election Forecasting Group",
     year: "2026",
-    result: { value: "79.5%", label: "chance Democrats control the Senate" },
+    result: { value: "79.5%", label: "chance Democrats win the Senate. They did." },
     summary:
-      "I built a forecast of all 35 U.S. Senate races on the 2026 ballot with three teammates, for Dr. Brian Adler's election forecasting group at UMass. It plays out the election 50,000 times using 576 polls from 28 states, and Dr. Adler published it on his Substack.",
+      "I built a forecast of all 35 U.S. Senate races on the 2026 ballot with three teammates for Dr. Brian Adler's election forecasting group at UMass. It gave Democrats a 79.5% chance of winning the Senate, they won it, and ours was the closest of the group's four models.",
     detail: [
       "Isaiah Wood, Jake Wilkinson, Xiaowen Guo and I built this for the election forecasting group Dr. Adler " +
         "started at UMass this fall. He published it on his Substack, The YIMBY Manifesto, as the first of " +
-        "several Senate forecasts. As of October 30 it gives Democrats a 79.5% chance of controlling the " +
-        "Senate. The election is on November 3, and everything on this page is from the October 30 run.",
+        "several Senate forecasts. Our final run on October 30 gave Democrats a 79.5% chance of controlling " +
+        "the Senate, and they won it. Two days after the election, Dr. Adler announced that our model came " +
+        "the closest of the four in the group.",
     ],
     stack: ["Python", "pandas", "NumPy", "SciPy", "statsmodels", "Monte Carlo simulation"],
     viz: "forecast",
     repo: "https://github.com/rishav-dev/senate-forecast-2026",
     metrics: [
       { value: "79.5%", label: "chance Democrats control the Senate" },
+      { value: "32 of 34", label: "called races where we picked the winner" },
       { value: "53", label: "most likely Democratic seats (80% range: 49 to 56)" },
       { value: "576", label: "polls, from 28 states" },
-      { value: "50,000", label: "simulations" },
     ],
     links: [
       { label: "Read the forecast on The YIMBY Manifesto", href: "https://yimbymanifesto.substack.com/p/the-first-of-several-us-senate-forecasts" },
       { label: "Dr. Adler's post on LinkedIn", href: "https://www.linkedin.com/feed/update/urn:li:activity:7522663003503255552/" },
     ],
+  },
+  {
+    slug: "living-draft",
+    name: "The Living Draft",
+    context: "HackUMass XIV",
+    year: "2026",
+    result: null,
+    summary:
+      "A private journal for your whole life that you can talk to. You say a memory from any age, in any order, and it keeps your words, works out roughly when it happened, notices who was there and files it in the right chapter. We built it at HackUMass XIV, and you can try it in your browser.",
+    detail: [
+      "We built The Living Draft at HackUMass XIV. The idea is a journal for your whole life that you don't " +
+        "have to fill in from the beginning. You say or type a memory from any age, in any order, and it " +
+        "finds where it belongs.",
+      "It keeps your exact words and also writes a cleaned-up version you'd want to read later. It works out " +
+        "roughly when something happened without making up a date, so \"I was eight or nine\" stays a range " +
+        "and \"I don't know when\" stays an open question. It notices who was there and what they were to " +
+        "you, and puts the memory in the right chapter of your life.",
+      "If you tell the same memory again later, both tellings are kept side by side and the app shows what " +
+        "changed: a new detail, something left out, or a part that now disagrees with the first telling. When " +
+        "two tellings disagree it asks you how to keep them instead of deciding which one is true.",
+      "Two layers read every memory. A rule-based engine written in TypeScript runs instantly on every save " +
+        "and points to the exact words behind each guess. On top of that there's an optional writing helper, " +
+        "either Qwen3 4B running on your own computer or a hosted model you connect with your own key. Ask, " +
+        "Compare and Threads only answer from what you've recorded, and they cite the memories they used.",
+      "The live demo runs entirely in your browser with its own SQLite database, so your notebook stays on " +
+        "your device. Press Explore the demo notebook to look around a made-up sample notebook with 48 " +
+        "memories, or Start your notebook to make your own.",
+    ],
+    did: [
+      "Talk or type a memory, then review everything before it's saved",
+      "Age ranges instead of made-up dates, and open questions when it can't tell",
+      "Every retelling kept, with the changes labeled",
+      "People and places with their own pages, a 3D globe and a 3D map of threads between memories",
+      "Ask and Compare answers that cite the memories they came from",
+      "Music for each memory, read-aloud with an open voice model, and phone and watch apps",
+    ],
+    stack: ["TypeScript", "React", "Vite", "SQLite", "three.js", "Node.js", "Express", "llama.cpp", "Transformers.js", "Kotlin"],
+    viz: "memories",
+    repo: "https://github.com/rishav-dev/HackUMass-Living-draft",
+    demo: { label: "Try the live demo", href: "/HackUMass-Living-draft/" },
+    metrics: [
+      { value: "48", label: "memories in the sample notebook, ages 4 to 23" },
+      { value: "28", label: "feelings the writing helper can pick from" },
+      { value: "17 of 17", label: "test memories placed at the right age" },
+    ],
+    table: {
+      caption:
+        "How the rule-based engine did on a small, made-up, hand-labelled test set (docs/evaluation.md in the repo). It's a sanity check, not a benchmark.",
+      head: ["Check", "Result", "Rate"],
+      rows: [
+        ["Memories placed at the right age", "17 of 17", "100%"],
+        ["\"Same memory\" suggestions that were right", "11 of 11", "100%"],
+        ["Real repeats it found", "11 of 16", "69%"],
+        ["Separate events kept apart", "14 of 14", "100%"],
+        ["Changes between tellings labeled right", "15 of 16", "94%"],
+      ],
+    },
   },
   {
     slug: "reddit-mental-health",
@@ -616,6 +678,14 @@ export interface Repo {
 }
 
 export const REPOS: Repo[] = [
+  {
+    name: "HackUMass-Living-draft",
+    href: "https://github.com/rishav-dev/HackUMass-Living-draft",
+    language: "TypeScript",
+    blurb:
+      "The Living Draft, from HackUMass XIV: a voice-first life journal with a rule-based reading engine, an optional local or hosted writing helper, a browser-only version and phone and watch apps.",
+    project: "living-draft",
+  },
   {
     name: "senate-forecast-2026",
     href: "https://github.com/rishav-dev/senate-forecast-2026",
@@ -895,6 +965,15 @@ export const HONORS: Honor[] = [
       "mentorship and feedback for early-stage ventures.",
     by: "Franklin County CDC",
     byHref: "https://www.fccdc.org/",
+    year: "2026",
+  },
+  {
+    name: "Closest Senate Forecast",
+    body:
+      "Our team's 2026 U.S. Senate forecast came the closest of the four models in Dr. Brian Adler's " +
+      "election forecasting group at UMass Amherst.",
+    by: "UMass Amherst Election Forecasting Group",
+    byHref: "https://yimbymanifesto.substack.com/p/the-first-of-several-us-senate-forecasts",
     year: "2026",
   },
 ];

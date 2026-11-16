@@ -1,7 +1,14 @@
 "use client";
 
 import { useMemo } from "react";
-import { FORECAST_RACES, type ForecastRace, type ForecastRating } from "@/data/senateForecast";
+import {
+  FORECAST_OUTCOME,
+  FORECAST_RACES,
+  outcomeOf,
+  type ForecastRace,
+  type ForecastRating,
+  type RaceOutcome,
+} from "@/data/senateForecast";
 import { ORDER, RATING_LABEL, pct } from "./SenateForecast";
 
 /**
@@ -588,6 +595,104 @@ export function ChanceSpread() {
   );
 }
 
+/* --- forecast against what happened ---------------------------------------- */
+
+const OUTCOME_ROWS: { key: RaceOutcome; label: string }[] = [
+  { key: "dem", label: "Democrat won" },
+  { key: "rep", label: "Republican won" },
+  { key: "pending", label: "Not called yet" },
+];
+
+export function OutcomeStrip() {
+  const W = 760;
+  const H = 250;
+  const left = 150;
+  const right = 24;
+  const top = 26;
+  const rowH = 58;
+  const x = (p: number) => left + p * (W - left - right);
+
+  /* Spread out dots that would sit on top of each other. */
+  const placed = useMemo(() => {
+    const out: { race: ForecastRace; row: number; dy: number }[] = [];
+    OUTCOME_ROWS.forEach((row, ri) => {
+      const races = FORECAST_RACES.filter((r) => outcomeOf(r) === row.key).sort((a, b) => a.demProb - b.demProb);
+      let lastX = -Infinity;
+      let lane = 0;
+      for (const race of races) {
+        const px = x(race.demProb);
+        lane = px - lastX < 11 ? (lane + 1) % 3 : 0;
+        lastX = px;
+        out.push({ race, row: ri, dy: [0, -11, 11][lane] });
+      }
+    });
+    return out;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const label = new Set<string>([...FORECAST_OUTCOME.misses, ...FORECAST_OUTCOME.pending]);
+
+  return (
+    <figure className="fc">
+      <figcaption>
+        <b>Our chances against who won</b>
+        <span>
+          Each dot is a race, placed by the chance we gave the Democrat (or the independent). Races Democrats won should
+          sit on the right and races Republicans won on the left. The ringed dots are the two we got wrong.
+        </span>
+      </figcaption>
+
+      <div className="fc__scroll">
+        <svg
+          viewBox={`0 0 ${W} ${H}`}
+          className="fc__wide"
+          role="img"
+          aria-label="Strip chart of the 35 races by the chance the model gave the Democrat, split by who won. Every called race went the way the model favored except South Carolina and Mississippi. Alaska is still being counted."
+        >
+          {[0, 0.25, 0.5, 0.75, 1].map((t) => (
+            <g key={t}>
+              <line x1={x(t)} x2={x(t)} y1={top - 8} y2={top + rowH * 3 - 18} className={t === 0.5 ? "fc__mid" : "fc__grid"} />
+              <text x={x(t)} y={top + rowH * 3} textAnchor="middle" className="fc__tick">
+                {Math.round(t * 100)}%
+              </text>
+            </g>
+          ))}
+          <text x={(left + W - right) / 2} y={H - 4} textAnchor="middle" className="fc__axis">
+            Chance we gave the Democrat or independent
+          </text>
+
+          {OUTCOME_ROWS.map((row, ri) => (
+            <text key={row.key} x={left - 16} y={top + ri * rowH + 16} textAnchor="end" className="fc__rowlabel">
+              {row.label}
+            </text>
+          ))}
+
+          {placed.map(({ race, row, dy }) => {
+            const cx = x(race.demProb);
+            const cy = top + row * rowH + 12 + dy;
+            const kind = OUTCOME_ROWS[row].key;
+            const miss = (FORECAST_OUTCOME.misses as readonly string[]).includes(race.abbr);
+            return (
+              <g key={race.abbr}>
+                <title>{`${race.state}: we gave ${race.dem} ${pct(race.demProb)}. ${
+                  kind === "pending" ? "Still being counted." : kind === "dem" ? `${race.dem} won.` : `${race.rep} won.`
+                }`}</title>
+                {miss && <circle cx={cx} cy={cy} r={10} className="fc__miss" />}
+                <circle cx={cx} cy={cy} r={5.5} className={`fc__out fc__out--${kind}`} />
+                {label.has(race.abbr) && (
+                  <text x={cx} y={cy - 15} textAnchor="middle" className="fc__dotlabel">
+                    {race.state} {pct(race.demProb)}
+                  </text>
+                )}
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+    </figure>
+  );
+}
+
 /* --- styles ----------------------------------------------------------------- */
 
 export function ChartStyles() {
@@ -687,6 +792,33 @@ export function ChartStyles() {
       .fc__dotlabel {
         fill: var(--text-dim);
         font-size: 11px;
+      }
+      .fc__rowlabel {
+        fill: var(--text-dim);
+        font-size: 12.5px;
+      }
+      .fc__mid {
+        stroke: var(--text-faint);
+        stroke-width: 1;
+        stroke-dasharray: 3 3;
+      }
+      .fc__out {
+        stroke: var(--void);
+        stroke-width: 1.5;
+      }
+      .fc__out--dem {
+        fill: #4d84d4;
+      }
+      .fc__out--rep {
+        fill: #c4444f;
+      }
+      .fc__out--pending {
+        fill: #8a84a6;
+      }
+      .fc__miss {
+        fill: none;
+        stroke: var(--text);
+        stroke-width: 1.5;
       }
       .fc__bar {
         fill: rgb(var(--cyan));

@@ -49,7 +49,7 @@ export const ENTRIES: Entry[] = [
     answer: [
       "A few things stand out. He has formal quantitative training from UT Austin and the UMass DACSS program, and consulting experience analyzing customer and operational data, building KPI dashboards and supporting digital strategy at Steve Fisher Consulting and Simple Coaching.",
       "He also has a behavioral background: a psychology degree with a computer science minor, and behavioral data work at Intercare Therapy under HIPAA. He works in Python, SQL, R and Power BI.",
-      "His projects are public, so you can check them. He has six public repositories, including a 2026 Senate forecast and an NLP analysis of 25,886 Reddit posts and comments with raw data included so you can re-run it.",
+      "His projects are public, so you can check them. He has seven public repositories, including a 2026 Senate forecast that came closest of the four models in his UMass forecasting group, The Living Draft from HackUMass XIV, and an NLP analysis of 25,886 Reddit posts and comments with raw data included so you can re-run it.",
     ],
   },
   {
@@ -89,8 +89,9 @@ export const ENTRIES: Entry[] = [
       "sample", "work sample",
     ],
     answer: [
-      "The newest is a forecast of the 2026 U.S. Senate races, built with three teammates for UMass's election forecasting group and published on Dr. Brian Adler's Substack. As of October 30, 2026 it gave Democrats a 79.5% chance of controlling the Senate, from 50,000 simulations on 576 polls.",
-      "Before that, the one to start with is his Reddit analysis. He collected 25,886 posts and comments from three mental health subreddits, scored them with three sentiment methods, and compared logistic regression, a linear SVM and a random forest. The topics that came out were mostly about money and housing, not mental health directly.",
+      "The newest is The Living Draft, which his team built at HackUMass XIV: a private, voice-first journal for your whole life that keeps your words, estimates when each memory happened without inventing a date, and files it in the right chapter. There's a live demo on his site that runs entirely in the browser.",
+      "Before that came a forecast of the 2026 U.S. Senate races, built with three teammates for UMass's election forecasting group and published on Dr. Brian Adler's Substack. It gave Democrats a 79.5% chance of controlling the Senate, they won it, and Dr. Adler named it the closest of the group's four models.",
+      "The one to start with for data analysis is his Reddit analysis. He collected 25,886 posts and comments from three mental health subreddits, scored them with three sentiment methods, and compared logistic regression, a linear SVM and a random forest. The topics that came out were mostly about money and housing, not mental health directly.",
       "He also built an interactive scroll story with D3 and Three.js on how the Billboard Hot 100 changed between 2000 and 2023, using chart data joined to Spotify audio features.",
       "Two more are public too: a set of scrapers that combines campus safety alerts from ten universities into one dataset (519 documents, with the source recorded for every row), and a misere Nim agent that uses minimax with alpha-beta pruning and stays inside a one-second move limit.",
     ],
@@ -220,8 +221,18 @@ export const ENTRIES: Entry[] = [
     keywords: ["senate", "forecast", "forecasting", "election", "midterm", "polls", "polling", "adler", "substack", "probability", "democrats", "republicans", "simulation", "monte", "carlo"],
     answer: [
       "It is a forecast of all 35 U.S. Senate races on the 2026 ballot, built by Rishav with teammates Isaiah Wood, Jake Wilkinson and Xiaowen Guo for Dr. Brian Adler's election forecasting group at UMass Amherst. Dr. Adler published it on his Substack, The YIMBY Manifesto.",
-      "As of October 30, 2026 it gave Democrats a 79.5% chance of controlling the Senate, with 53 Democratic seats the most likely outcome and 80% of simulations between 49 and 56. It runs 50,000 simulations on 576 polls from 28 states, blends them with a fundamentals estimate for each state, and is tested on 322 statewide races from 2020 and 2022.",
-      "The model's own caveat is that the national mood is the biggest unknown: depending on how it is set, Democratic control odds range from 64% to 79%. The full results are on the project page.",
+      "Its final run on October 30, 2026 gave Democrats a 79.5% chance of controlling the Senate, with 53 Democratic seats the most likely outcome and 80% of simulations between 49 and 56. It runs 50,000 simulations on 576 polls from 28 states, blends them with a fundamentals estimate for each state, and is tested on 322 statewide races from 2020 and 2022.",
+      "Democrats won the Senate, and on November 5 Dr. Adler announced that Team 3's model came the closest of the four in the group. As of mid-November it had the right winner in 32 of the 34 called races. The two misses were South Carolina and Mississippi, both Democratic upsets. The full results are on the project page.",
+    ],
+  },
+  {
+    id: "living-draft",
+    question: "What is The Living Draft?",
+    keywords: ["living", "draft", "hackumass", "hackathon", "journal", "memory", "memories", "diary", "voice", "notebook", "demo", "app"],
+    answer: [
+      "The Living Draft is a private, voice-first journal for your whole life that Rishav's team built at HackUMass XIV. You say or type a memory from any age, in any order. It keeps your exact words, writes a readable version, estimates roughly when it happened without inventing a date, notices who was there, and files it in the right chapter of your life.",
+      "If you tell a memory again, both tellings are kept and the changes are labeled. A rule-based TypeScript engine reads every memory instantly, and an optional writing helper adds a language model, either Qwen3 4B on your own computer or a hosted model with your own key.",
+      "There's a live demo on his site that runs entirely in the browser, with a made-up sample notebook to explore. The code is public on GitHub.",
     ],
   },
 ];
