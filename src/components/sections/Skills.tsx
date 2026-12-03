@@ -43,14 +43,19 @@ export default function Skills() {
           margin-top: 1.25rem;
         }
 
+        /* Flex instead of grid so a short last row stretches to fill the
+           width rather than leaving one card alone with empty space beside
+           it: five across on wide screens, three and two below that. */
         .skills__grid {
           margin-top: clamp(2.5rem, 6vh, 4rem);
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+          display: flex;
+          flex-wrap: wrap;
           gap: 1rem;
         }
 
         .skills__group {
+          flex: 1 1 100%;
+          min-width: 0;
           padding: 1.5rem 1.5rem 1.6rem;
           border: 1px solid var(--line);
           border-radius: 1rem;
@@ -81,6 +86,22 @@ export default function Skills() {
           border-radius: 99px;
           border: 1px solid var(--line-strong);
           color: var(--text-dim);
+        }
+
+        @media (min-width: 640px) {
+          .skills__group {
+            flex-basis: calc(50% - 0.5rem);
+          }
+        }
+        @media (min-width: 960px) {
+          .skills__group {
+            flex-basis: calc(33.333% - 0.667rem);
+          }
+        }
+        @media (min-width: 1360px) {
+          .skills__group {
+            flex-basis: 0;
+          }
         }
       `}</style>
     </section>

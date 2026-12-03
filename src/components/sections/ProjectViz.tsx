@@ -240,8 +240,10 @@ export default function ProjectViz({
             const v = Math.exp(-0.5 * z * z) * amp;
             ctx!.lineTo(X(u), Y(1 - v * 0.8 - 0.06));
           }
-          ctx!.lineTo(X(1), Y(0.06));
-          ctx!.lineTo(X(0), Y(0.06));
+          /* Close along the baseline. Closing along the top filled the space
+             above the curves and drew a box around the card. */
+          ctx!.lineTo(X(1), Y(0.94));
+          ctx!.lineTo(X(0), Y(0.94));
           ctx!.closePath();
         };
 

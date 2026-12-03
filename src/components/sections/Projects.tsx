@@ -34,11 +34,9 @@ export default function Projects() {
             proudest of.
           </h2>
           <p className="t-body proj__intro">
-            Every project here is public: a repository you can read and run,
-            or a published write-up. The graphic on each card is drawn from
-            the method the project used, so it&rsquo;s an illustration, not a
-            result. Click a card to read the write-up, where the real numbers
-            are.
+            Each of these has public code you can read and run. The graphic
+            on a card shows how the project worked, not what it found. Click a
+            card for the write-up and the real numbers.
           </p>
         </header>
 
@@ -210,9 +208,9 @@ export default function Projects() {
 
         .card__meta {
           display: flex;
+          flex-wrap: wrap;
           gap: 0.5rem;
-          font-family: var(--mono);
-          font-size: 0.6875rem;
+          font-size: 0.8125rem;
           color: var(--text-faint);
         }
 
@@ -220,26 +218,26 @@ export default function Projects() {
           font-family: var(--display);
           font-weight: 600;
           font-size: 1.375rem;
-          letter-spacing: -0.03em;
+          letter-spacing: -0.018em;
         }
 
         .card__result {
           display: flex;
-          align-items: baseline;
-          gap: 0.6rem;
+          flex-direction: column;
+          gap: 0.35rem;
         }
         .card__result b {
           font-family: var(--display);
           font-weight: 600;
           font-size: 2.25rem;
           line-height: 1;
-          letter-spacing: -0.04em;
+          letter-spacing: -0.024em;
           color: rgb(var(--hue));
         }
         .card__result i {
           font-style: normal;
-          font-family: var(--mono);
-          font-size: 0.6875rem;
+          font-size: 0.8125rem;
+          line-height: 1.45;
           color: var(--text-faint);
         }
 
@@ -259,9 +257,8 @@ export default function Projects() {
           gap: 0.4rem;
         }
         .card__stack li {
-          font-family: var(--mono);
-          font-size: 0.6875rem;
-          padding: 0.25rem 0.55rem;
+          font-size: 0.75rem;
+          padding: 0.25rem 0.6rem;
           border-radius: 99px;
           border: 1px solid var(--line);
           color: var(--text-faint);
@@ -305,8 +302,8 @@ export default function Projects() {
         }
 
         .card__links :global(a.card__second) {
-          font-family: var(--mono);
-          font-size: 0.75rem;
+          font-size: 0.875rem;
+          font-weight: 500;
           color: var(--text-dim);
           white-space: nowrap;
           transition: color 0.3s var(--ease);

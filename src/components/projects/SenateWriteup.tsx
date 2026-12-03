@@ -324,7 +324,7 @@ export default function SenateWriteup() {
           font-family: var(--display);
           font-weight: 600;
           font-size: clamp(1.5rem, 3.5vw, 2rem);
-          letter-spacing: -0.035em;
+          letter-spacing: -0.021em;
           margin-bottom: 1.1rem;
         }
         .sw__sec > p {

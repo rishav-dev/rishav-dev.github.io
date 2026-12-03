@@ -9,6 +9,18 @@ import { PROJECTS } from "@/data/profile";
    the same colour. */
 const HUES = ["--cyan", "--indigo"];
 
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** "2026-09" to "2026-10" reads as "Sep to Oct 2026". */
+function span(when: { from: string; to?: string }) {
+  const [fy, fm] = when.from.split("-").map(Number);
+  if (!when.to || when.to === when.from) return `${MONTHS[fm - 1]} ${fy}`;
+  const [ty, tm] = when.to.split("-").map(Number);
+  return fy === ty
+    ? `${MONTHS[fm - 1]} to ${MONTHS[tm - 1]} ${ty}`
+    : `${MONTHS[fm - 1]} ${fy} to ${MONTHS[tm - 1]} ${ty}`;
+}
+
 export function generateStaticParams() {
   return PROJECTS.map((p) => ({ slug: p.slug }));
 }
@@ -45,15 +57,15 @@ export default async function ProjectDetail({
   return (
     <Detail
       hue={HUES[index % HUES.length]}
-      eyebrow={`${project.context} · ${project.year}`}
+      eyebrow="Project"
       title={project.name}
       subtitle={project.summary}
       backHref="/#projects"
       backLabel="All projects"
       meta={[
         { label: "Context", value: project.context },
-        { label: "Year", value: project.year },
-        { label: "Method", value: project.stack[0] ?? "n/a" },
+        { label: "When", value: span(project.when) },
+        { label: "Main tool", value: project.stack[0] ?? "n/a" },
       ]}
       metrics={project.metrics ?? (project.result ? [project.result] : [])}
       did={project.did}

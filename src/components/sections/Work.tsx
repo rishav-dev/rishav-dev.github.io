@@ -22,11 +22,10 @@ export default function Work() {
           <p className="t-label">Experience</p>
           <h2 className="t-section">Where I&rsquo;ve worked.</h2>
           <p className="t-body work__intro">
-            Analytics and digital strategy consulting, behavioral data work in
-            a clinical setting, a data analytics internship in Qatar, and
-            product management for a medical device capstone. The industries
-            differ, but the work is the same: find the pattern in the data,
-            then turn it into something people can use.
+            I&rsquo;ve done analytics and strategy consulting, recorded
+            behavioral data in ABA therapy, interned in data analytics in
+            Qatar, and I&rsquo;m now the product manager on a medical device
+            capstone. Each row opens a page with more detail.
           </p>
         </header>
 
@@ -179,7 +178,7 @@ export default function Work() {
           font-family: var(--display);
           font-weight: 600;
           font-size: clamp(1.125rem, 2.2vw, 1.5rem);
-          letter-spacing: -0.025em;
+          letter-spacing: -0.015em;
         }
 
         .row__tag {
@@ -215,30 +214,27 @@ export default function Work() {
         .row__did {
           display: flex;
           flex-direction: column;
-          gap: 0.4rem;
-          padding-top: 0.4rem;
-          text-align: right;
-          max-width: 22rem;
+          gap: 0.55rem;
+          padding-top: 0.55rem;
+          max-width: 21rem;
         }
         .row__did span {
-          font-family: var(--mono);
-          font-size: 0.6875rem;
-          line-height: 1.5;
-          color: var(--text-faint);
+          font-size: 0.875rem;
+          line-height: 1.45;
+          color: var(--text-dim);
           position: relative;
-          padding-right: 0.9rem;
+          padding-left: 1rem;
+          text-wrap: pretty;
         }
-        /* A small tick before each line. Reads as a checklist of things done
-           rather than a list of claims. */
         .row__did span::after {
           content: "";
           position: absolute;
-          right: 0;
-          top: 0.42em;
+          left: 0;
+          top: 0.55em;
           width: 5px;
           height: 5px;
           border-radius: 50%;
-          background: rgb(var(--cyan) / 0.55);
+          background: rgb(var(--cyan) / 0.6);
         }
 
         .row__go {
@@ -273,17 +269,8 @@ export default function Work() {
           }
           .row__did {
             grid-area: metrics;
-            text-align: left;
             max-width: none;
             margin-top: 0.5rem;
-          }
-          .row__did span {
-            padding-right: 0;
-            padding-left: 0.9rem;
-          }
-          .row__did span::after {
-            right: auto;
-            left: 0;
           }
           .row__go {
             grid-area: go;

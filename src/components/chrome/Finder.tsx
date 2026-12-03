@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { GROUP_ORDER, SITE_INDEX, searchIndex, type IndexItem } from "@/data/siteIndex";
+import { useAskKey } from "@/lib/keys";
 
 /**
  * Find anything on the site.
@@ -30,6 +31,7 @@ export default function Finder({
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState("");
+  const askKey = useAskKey();
 
   /* Open and close the native dialog from React state. */
   useEffect(() => {
@@ -133,7 +135,7 @@ export default function Finder({
         </span>
         <span className="fd__meta">
           {showGroup && <span className="fd__group">{item.group}</span>}
-          {item.tag && <span className="fd__tag">{item.tag}</span>}
+          {item.tag && <span className="fd__tag">{item.tag === "⌘K" ? askKey : item.tag}</span>}
           {item.external && <span className="fd__ext" aria-label="opens in a new tab">↗</span>}
         </span>
       </>
@@ -250,7 +252,7 @@ export default function Finder({
           <kbd>Esc</kbd> close
         </span>
         <span>
-          <kbd>⌘K</kbd> ask the assistant
+          <kbd>{askKey}</kbd> ask the assistant
         </span>
       </p>
 
@@ -310,7 +312,7 @@ export default function Finder({
           font-family: var(--display);
           font-size: 1rem;
           font-weight: 600;
-          letter-spacing: -0.02em;
+          letter-spacing: -0.012em;
         }
         .fd__h span {
           font-family: var(--mono);

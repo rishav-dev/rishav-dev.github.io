@@ -218,7 +218,7 @@ export default function ResumeDoc() {
           font-family: var(--display);
           font-weight: 600;
           font-size: clamp(1.75rem, 4vw, 2.5rem);
-          letter-spacing: -0.035em;
+          letter-spacing: -0.021em;
         }
         .doc__head p {
           margin-top: 0.4rem;
@@ -271,7 +271,7 @@ export default function ResumeDoc() {
           font-family: var(--display);
           font-weight: 600;
           font-size: 1.0625rem;
-          letter-spacing: -0.02em;
+          letter-spacing: -0.012em;
         }
         .doc__row h4 .doc__role {
           font-family: var(--ui);

@@ -248,7 +248,7 @@ export default function Hero() {
           font-weight: 600;
           font-size: clamp(1.5rem, 2.6vw, 2.125rem);
           line-height: 1;
-          letter-spacing: -0.035em;
+          letter-spacing: -0.021em;
           transition: color 0.35s var(--ease);
         }
 

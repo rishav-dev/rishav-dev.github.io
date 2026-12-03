@@ -87,7 +87,7 @@ export default function Thesis() {
           font-weight: 600;
           font-size: clamp(1.75rem, 4.6vw, 4rem);
           line-height: 1.08;
-          letter-spacing: -0.035em;
+          letter-spacing: -0.021em;
           max-width: 22ch;
           text-wrap: balance;
         }

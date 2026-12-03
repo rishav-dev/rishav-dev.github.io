@@ -15,7 +15,7 @@ const LANG: Record<string, string> = {
 /**
  * The code.
  *
- * Five repositories, every one of them real and public, checked, not assumed.
+ * Seven repositories, every one of them real and public, checked, not assumed.
  * A portfolio that links to a private or missing repo is worse than one that
  * links to nothing, because the recruiter who clicks finds a 404 with your name
  * on it.
@@ -29,14 +29,15 @@ export default function Repos() {
       <div className="shell">
         <header className="code__head" data-reveal>
           <p className="t-label">On GitHub</p>
-          <h2 className="t-section">All my public code.</h2>
+          <h2 className="t-section">Code you can read.</h2>
           <p className="t-body code__intro">
-            This is everything public on{" "}
+            The repositories behind the work on this site. The ones with a
+            write-up here link to it. Older coursework and everything else
+            public is on{" "}
             <a href={PERSON.github} target="_blank" rel="noreferrer">
               @rishav-dev
             </a>
-            , including coursework, not just the highlights. The bigger
-            projects have write-ups here, and the rest you can just read.
+            .
           </p>
         </header>
 
@@ -202,8 +203,8 @@ export default function Repos() {
         }
 
         .repo__meta :global(a.repo__write) {
-          font-family: var(--mono);
-          font-size: 0.75rem;
+          font-weight: 500;
+          font-size: 0.875rem;
           color: rgb(var(--lime));
           white-space: nowrap;
           transition: opacity 0.3s var(--ease);

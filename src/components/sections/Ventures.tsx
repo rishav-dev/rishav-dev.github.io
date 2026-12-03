@@ -40,7 +40,11 @@ export default function Ventures() {
           </h2>
 
           <p className="kin__line" data-reveal style={{ ["--reveal-delay" as string]: "90ms" }}>
-            {KINNOVATION.line}
+            Seven ventures I&rsquo;ve started with my co-founder,{" "}
+            <a href={KINNOVATION.cofounder.href} target="_blank" rel="noreferrer">
+              {KINNOVATION.cofounder.name}
+            </a>
+            .
           </p>
 
           <p className="t-body kin__body" data-reveal style={{ ["--reveal-delay" as string]: "160ms" }}>
@@ -54,12 +58,6 @@ export default function Ventures() {
                 <path d="M4 10L10 4M10 4H5.5M10 4v4.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </a>
-            <span className="kin__cofounder">
-              with{" "}
-              <a href={KINNOVATION.cofounder.href} target="_blank" rel="noreferrer">
-                {KINNOVATION.cofounder.name}
-              </a>
-            </span>
           </div>
         </header>
 
@@ -76,10 +74,6 @@ export default function Ventures() {
             >
               <Tilt className="vent__tilt" max={5}>
                 <article className="vent">
-                  {/* The whole card is the link. The overlay below sits above
-                      the content so the hit area is the full card, while the
-                      text underneath stays selectable up to the moment you
-                      click. */}
                   <div className="vent__top">
                     <h3 className="vent__name">{v.name}</h3>
                     <span className="vent__stage">{v.stage}</span>
@@ -183,7 +177,7 @@ export default function Ventures() {
           font-weight: 700;
           font-size: clamp(2.5rem, 8.5vw, 7.5rem);
           line-height: 0.86;
-          letter-spacing: -0.055em;
+          letter-spacing: -0.033em;
           background: linear-gradient(96deg, rgb(var(--cyan)), rgb(var(--indigo)));
           -webkit-background-clip: text;
           background-clip: text;
@@ -196,7 +190,7 @@ export default function Ventures() {
           font-weight: 500;
           font-size: clamp(1.125rem, 2.4vw, 1.75rem);
           line-height: 1.3;
-          letter-spacing: -0.025em;
+          letter-spacing: -0.015em;
           max-width: 30ch;
           text-wrap: balance;
         }
@@ -213,17 +207,11 @@ export default function Ventures() {
           margin-top: 2.25rem;
         }
 
-        .kin__cofounder {
-          font-size: 0.9375rem;
-          color: var(--text-dim);
-        }
-        .kin__cofounder a {
-          color: var(--text);
+        .kin__line a {
           border-bottom: 1px solid rgb(var(--magenta) / 0.6);
-          padding-bottom: 1px;
           transition: border-color 0.3s var(--ease);
         }
-        .kin__cofounder a:hover {
+        .kin__line a:hover {
           border-bottom-color: rgb(var(--magenta));
         }
 
@@ -352,8 +340,8 @@ export default function Ventures() {
           display: inline-flex;
           align-items: center;
           gap: 0.35rem;
-          font-family: var(--mono);
-          font-size: 0.75rem;
+          font-weight: 500;
+          font-size: 0.875rem;
           color: rgb(var(--hue));
           transition: opacity 0.3s var(--ease);
         }
@@ -373,7 +361,7 @@ export default function Ventures() {
           font-family: var(--display);
           font-weight: 600;
           font-size: 1.375rem;
-          letter-spacing: -0.03em;
+          letter-spacing: -0.018em;
           color: rgb(var(--hue));
         }
 
@@ -408,8 +396,7 @@ export default function Ventures() {
              and two auto margins in one flex column means the first one eats
              all the space and the second does nothing. */
           margin-top: 0.4rem;
-          font-family: var(--mono);
-          font-size: 0.6875rem;
+          font-size: 0.8125rem;
           line-height: 1.4;
           color: rgb(var(--amber));
         }

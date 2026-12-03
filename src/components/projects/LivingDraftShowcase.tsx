@@ -109,7 +109,7 @@ export default function LivingDraftShowcase() {
           font-family: var(--display);
           font-weight: 600;
           font-size: clamp(1.5rem, 3.5vw, 2rem);
-          letter-spacing: -0.035em;
+          letter-spacing: -0.021em;
         }
         .lvd__try p:last-child {
           margin-top: 0.8rem;
@@ -143,7 +143,7 @@ export default function LivingDraftShowcase() {
           font-family: var(--display);
           font-weight: 600;
           font-size: clamp(1.5rem, 3.5vw, 2rem);
-          letter-spacing: -0.035em;
+          letter-spacing: -0.021em;
         }
         .lvd__grid {
           list-style: none;

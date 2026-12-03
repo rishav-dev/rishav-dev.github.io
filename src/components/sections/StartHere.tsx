@@ -5,18 +5,19 @@ import PathLine from "@/components/sections/PathLine";
 import { DEGREES, PERSON } from "@/data/profile";
 import { RESUME } from "@/data/resume";
 import { SITE_INDEX } from "@/data/siteIndex";
+import { useAskKey } from "@/lib/keys";
 
 const READS = [
   {
     href: "/projects/senate-forecast-2026/",
     title: "The 2026 Senate forecast",
-    text: "How four of us forecast all 35 races, and how it did: 33 of 35 right, and the group's challenge won.",
+    text: "How four of us forecast all 35 races. We got 33 right and won the group’s challenge.",
     time: "8 min read",
   },
   {
     href: "/work/prodose/",
     title: "ProDose",
-    text: "The medication dispenser I'm product manager for, and the simulator we used to choose its design.",
+    text: "The medication dispenser I’m product manager for, and the simulator we used to pick its design.",
     time: "1 min read, then try the simulator",
   },
   {
@@ -28,7 +29,7 @@ const READS = [
   {
     href: "/projects/reddit-mental-health/",
     title: "Mental health on Reddit",
-    text: "About 26,000 posts and comments, three sentiment tools and three classifiers, compared.",
+    text: "More than 10,000 posts and comments. After mental health itself, the biggest topics were politics and social media.",
     time: "1 min read",
   },
 ];
@@ -45,6 +46,7 @@ const TRY = SITE_INDEX.filter((i) => i.group === "Try something");
  */
 export default function StartHere() {
   const { ask, find } = useChrome();
+  const askKey = useAskKey();
   const umass = DEGREES[0];
 
   return (
@@ -145,7 +147,7 @@ export default function StartHere() {
               ))}
               <li>
                 <button type="button" onClick={() => ask()}>
-                  <span className="sh__tag">⌘K</span>
+                  <span className="sh__tag">{askKey}</span>
                   <strong>Ask the assistant anything</strong>
                   <span className="sh__readText">It answers from what&rsquo;s on this site and says when it doesn&rsquo;t know.</span>
                 </button>
@@ -199,11 +201,17 @@ export default function StartHere() {
           color: rgb(var(--cyan));
         }
 
+        /* The short version runs the full width on top, the two lists sit
+           side by side under it. Three equal columns left a tall empty gap
+           in the short version, which has less in it than the lists. */
         .sh__grid {
           margin-top: clamp(2.5rem, 6vh, 4rem);
           display: grid;
-          grid-template-columns: repeat(3, minmax(0, 1fr));
+          grid-template-columns: repeat(2, minmax(0, 1fr));
           gap: 1rem;
+        }
+        .sh__col:first-child {
+          grid-column: 1 / -1;
         }
         .sh__col {
           display: flex;
@@ -220,7 +228,7 @@ export default function StartHere() {
           font-family: var(--display);
           font-weight: 600;
           font-size: 1.25rem;
-          letter-spacing: -0.025em;
+          letter-spacing: -0.015em;
         }
         .sh__time span {
           font-family: var(--mono);
@@ -302,26 +310,43 @@ export default function StartHere() {
         }
         .sh__reads em {
           font-style: normal;
-          font-family: var(--mono);
-          font-size: 0.6875rem;
+          font-weight: 500;
+          font-size: 0.8125rem;
           color: rgb(var(--cyan));
         }
         .sh__tag {
           align-self: flex-start;
-          font-family: var(--mono);
-          font-size: 0.625rem;
+          font-weight: 500;
+          font-size: 0.6875rem;
           padding: 0.15rem 0.45rem;
           border-radius: 99px;
           border: 1px solid rgb(var(--cyan) / 0.5);
           color: rgb(var(--cyan));
         }
 
-        @media (max-width: 1080px) {
-          .sh__grid {
-            grid-template-columns: 1fr 1fr;
+        @media (min-width: 701px) {
+          .sh__col:first-child .sh__facts {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.25rem 2rem;
           }
+        }
+        @media (min-width: 1081px) {
           .sh__col:first-child {
-            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: 12rem minmax(0, 1fr);
+            column-gap: 2.5rem;
+          }
+          .sh__col:first-child .sh__time {
+            grid-row: 1 / span 2;
+          }
+          .sh__col:first-child .sh__facts {
+            margin-top: 0;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+          }
+          .sh__col:first-child .sh__actions {
+            grid-column: 2;
+            margin-top: 0;
           }
         }
         @media (max-width: 700px) {

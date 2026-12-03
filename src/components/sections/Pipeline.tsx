@@ -199,7 +199,7 @@ export default function Pipeline() {
           font-family: var(--display);
           font-weight: 500;
           font-size: 0.9375rem;
-          letter-spacing: -0.02em;
+          letter-spacing: -0.012em;
         }
         .pipe__nodes li[data-state="on"] .pipe__name {
           color: rgb(var(--hue));
@@ -262,8 +262,7 @@ export default function Pipeline() {
           border: 1px solid rgb(var(--hue) / 0.3);
           background: rgb(var(--hue) / 0.08);
           color: rgb(var(--hue));
-          font-family: var(--mono);
-          font-size: 0.75rem;
+          font-size: 0.8125rem;
           animation: rise 0.5s var(--ease) both;
           animation-delay: calc(0.1s + var(--i) * 0.05s);
         }

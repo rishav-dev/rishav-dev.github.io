@@ -67,11 +67,11 @@ chunks.push({
     `Computer Science minor from Virginia Tech and worked as a Behavioral Health Technician, collecting and ` +
     `analyzing behavioral data under clinical supervision and HIPAA. He pairs it with formal training: a ` +
     `Postgraduate Diploma in Data Science and Business Analytics from UT Austin and the DACSS master's at ` +
-    `UMass Amherst. His experience spans data analysis, business and digital strategy consulting, ` +
-    `behavioral analysis and product development. His projects are public: seven public repositories, ` +
-    `including an NLP analysis of 25,886 Reddit posts and comments with the raw data to re-run it. He is ` +
+    `UMass Amherst. He has done data analysis, business and digital strategy consulting, ` +
+    `behavioral analysis and product development. His projects are public: the site links seven repositories, ` +
+    `including an NLP analysis of 10,360 Reddit posts and comments with the raw data to re-run it. He is ` +
     `also a co-founder of Kinnovation Group, whose seven ventures are at concept, prototype or in-development ` +
-    `stages, and three of which have won pitch competitions. ` +
+    `stages, and four of which have won pitch competitions. ` +
     `Note on numbers: this site deliberately does not quote performance percentages from his consulting ` +
     `work. Those figures were real but they were internal to private companies and no visitor can verify ` +
     `them, so they were removed in favor of claims anyone can click through and check.`,
@@ -114,7 +114,7 @@ chunks.push({
     `Rishav's roles, most recent first: ` +
     [...ROLES]
       .sort((a, b) => b.order - a.order)
-      .map((r) => `${r.title} at ${r.org} (${r.start}–${r.end}, ${r.place})`)
+      .map((r) => `${r.title} at ${r.org} (${r.start} to ${r.end}, ${r.place})`)
       .join("; ") +
     `.`,
 });

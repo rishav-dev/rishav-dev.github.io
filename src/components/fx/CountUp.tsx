@@ -84,7 +84,7 @@ export default function CountUp({
   }, [value, duration]);
 
   return (
-    <span ref={ref} className={className}>
+    <span ref={ref} className={className} style={{ fontVariantNumeric: "tabular-nums" }}>
       {shown}
     </span>
   );

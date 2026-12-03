@@ -141,7 +141,7 @@ export const RESUME = {
       title: "Mental Health Signal on Reddit",
       dates: "2026",
       bullets: [
-        "Analyzed 25,886 mental-health Reddit posts with NLP classifiers and topic modeling, then built an interactive Plotly Dash dashboard to make the patterns accessible.",
+        "Analyzed 10,360 mental-health Reddit posts and comments with NLP classifiers and topic modeling, then built an interactive Plotly Dash dashboard to make the patterns accessible.",
       ],
     },
   ] as ResumeEntry[],

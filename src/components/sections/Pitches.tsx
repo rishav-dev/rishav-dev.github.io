@@ -1,12 +1,14 @@
 "use client";
 
 import CountUp from "@/components/fx/CountUp";
-import { KINNOVATION, PITCHES, PITCH_TOTAL } from "@/data/profile";
+import { PITCHES, PITCH_TOTAL } from "@/data/profile";
+
+const WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
 
 /**
  * The pitch record.
  *
- * Six prizes and the same two names on all of them. This sits inside the
+ * Every prize Kinjal and I have won pitching a venture. This sits inside the
  * Kinnovation block rather than in the awards list because a prize is only
  * interesting next to the thing that won it.
  *
@@ -25,18 +27,16 @@ export default function Pitches() {
       <header className="pitch__head" data-reveal>
         <p className="t-label">Awards</p>
         <h3 className="pitch__title" id="pitch-heading">
-          {PITCHES.length} pitch wins.
+          {WORDS[PITCHES.length] ?? PITCHES.length} pitch prizes.
         </h3>
         <p className="pitch__total">
           <b>
             <CountUp value={PITCH_TOTAL} duration={1800} />
           </b>
           <span>
-            in prize money across two universities, all won with{" "}
-            <a href={KINNOVATION.cofounder.href} target="_blank" rel="noreferrer">
-              {KINNOVATION.cofounder.name}
-            </a>
-            . ProDose alone won ${prodose.toLocaleString("en-US")} in Fall 2026.
+            in prize money at UMass Amherst and Virginia Tech, all of it won
+            with Kinjal. ProDose won ${prodose.toLocaleString("en-US")} of that
+            in Fall 2026.
           </span>
         </p>
       </header>
@@ -131,15 +131,15 @@ export default function Pitches() {
           font-family: var(--display);
           font-weight: 600;
           font-size: clamp(1.5rem, 3.4vw, 2.5rem);
-          letter-spacing: -0.035em;
+          letter-spacing: -0.021em;
           line-height: 1.05;
         }
 
         .pitch__total {
           display: flex;
-          align-items: baseline;
+          align-items: center;
           flex-wrap: wrap;
-          gap: 0.85rem;
+          gap: 0.6rem 1.25rem;
           margin-top: 1.35rem;
         }
         .pitch__total b {
@@ -147,23 +147,14 @@ export default function Pitches() {
           font-weight: 600;
           font-size: clamp(2.25rem, 5vw, 3.5rem);
           line-height: 1;
-          letter-spacing: -0.045em;
+          letter-spacing: -0.027em;
           color: rgb(var(--cyan));
         }
         .pitch__total span {
           font-size: 1rem;
           line-height: 1.6;
           color: var(--text-dim);
-          max-width: 34ch;
-        }
-        .pitch__total a {
-          color: var(--text);
-          border-bottom: 1px solid rgb(var(--magenta) / 0.55);
-          padding-bottom: 1px;
-          transition: border-color 0.3s var(--ease);
-        }
-        .pitch__total a:hover {
-          border-bottom-color: rgb(var(--magenta));
+          max-width: 40ch;
         }
 
         /* --- the photos -------------------------------------------------- */
@@ -210,8 +201,7 @@ export default function Pitches() {
         .pitch__photos p span {
           display: block;
           margin-top: 0.2rem;
-          font-family: var(--mono);
-          font-size: 0.6875rem;
+          font-size: 0.8125rem;
           color: var(--text-faint);
         }
         @media (max-width: 760px) {
@@ -267,7 +257,7 @@ export default function Pitches() {
           font-weight: 600;
           font-size: clamp(1.75rem, 3.4vw, 2.5rem);
           line-height: 1;
-          letter-spacing: -0.04em;
+          letter-spacing: -0.024em;
           color: rgb(var(--hue));
         }
         .win__amount em {
@@ -285,7 +275,7 @@ export default function Pitches() {
           font-family: var(--display);
           font-weight: 600;
           font-size: 1.125rem;
-          letter-spacing: -0.025em;
+          letter-spacing: -0.015em;
         }
         .win__body h4 span {
           color: rgb(var(--hue));
@@ -300,8 +290,7 @@ export default function Pitches() {
 
         .win__when {
           text-align: right;
-          font-family: var(--mono);
-          font-size: 0.75rem;
+          font-size: 0.8125rem;
           white-space: nowrap;
         }
         .win__when time {

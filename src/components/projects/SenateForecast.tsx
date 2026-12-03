@@ -300,7 +300,7 @@ export function ForecastStyles() {
           font-family: var(--display);
           font-weight: 600;
           font-size: 1.0625rem;
-          letter-spacing: -0.02em;
+          letter-spacing: -0.012em;
         }
         .sf figcaption span {
           font-size: 0.875rem;
@@ -459,7 +459,7 @@ export function ForecastStyles() {
           font-family: var(--display);
           font-weight: 600;
           font-size: 1.0625rem;
-          letter-spacing: -0.02em;
+          letter-spacing: -0.012em;
         }
 
         .rt__tools {

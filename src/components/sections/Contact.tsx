@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useChrome } from "@/components/chrome/SiteChrome";
-import { AVAILABILITY, KINNOVATION, PERSON } from "@/data/profile";
+import { AVAILABILITY, PERSON } from "@/data/profile";
 import { RESUME } from "@/data/resume";
 
 /**
@@ -69,14 +69,7 @@ export default function Contact() {
 
         <div className="ct__base">
           <p>
-            © {new Date().getFullYear()} {PERSON.name} · {PERSON.location} ·{" "}
-            <a href={KINNOVATION.site} target="_blank" rel="noreferrer">
-              {KINNOVATION.name}
-            </a>{" "}
-            with{" "}
-            <a href={KINNOVATION.cofounder.href} target="_blank" rel="noreferrer">
-              {KINNOVATION.cofounder.name}
-            </a>
+            © {new Date().getFullYear()} {PERSON.name} · {PERSON.location}
           </p>
           <p className="ct__colophon">
             <button type="button" className="ct__find" onClick={() => find()}>
@@ -134,7 +127,7 @@ export default function Contact() {
           font-weight: 600;
           font-size: clamp(1.25rem, 3.4vw, 2.5rem);
           line-height: 1;
-          letter-spacing: -0.045em;
+          letter-spacing: -0.027em;
           /* Break at the @ rather than overflowing on a phone. */
           overflow-wrap: anywhere;
           color: var(--text);
@@ -194,8 +187,7 @@ export default function Contact() {
           margin-top: 4rem;
           padding-top: 1.75rem;
           border-top: 1px solid var(--line);
-          font-family: var(--mono);
-          font-size: 0.6875rem;
+          font-size: 0.8125rem;
           color: var(--text-faint);
         }
 

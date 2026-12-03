@@ -22,14 +22,14 @@ export default function Education() {
                   </a>
                 </h3>
                 <span className="edu__years">
-                  {d.start} – {d.end}
+                  {d.start} to {d.end}
                 </span>
               </div>
               <p className="edu__field">
                 {d.credential} · {d.field}
                 {d.grade && <span className="edu__grade">{d.grade}</span>}
               </p>
-              <p className="edu__note">{d.note}</p>
+              {d.note && <p className="edu__note">{d.note}</p>}
               <div className="edu__course">
                 <p className="t-label">Relevant coursework</p>
                 <ul>
@@ -45,7 +45,7 @@ export default function Education() {
 
       <style jsx>{`
         .edu {
-          padding-block: clamp(3rem, 8vh, 5rem) clamp(6rem, 14vh, 11rem);
+          padding-block: clamp(3rem, 8vh, 5rem) clamp(4rem, 10vh, 7rem);
         }
 
         .edu__grade {
@@ -70,11 +70,13 @@ export default function Education() {
           max-width: 52rem;
         }
 
-        .edu__list li {
+        /* Direct children only. The coursework chips are list items too, and
+           a descendant selector here stripped the first chip's border. */
+        .edu__list > li {
           padding-block: 1.9rem;
           border-top: 1px solid var(--line);
         }
-        .edu__list li:first-child {
+        .edu__list > li:first-child {
           border-top: 0;
           padding-top: 0;
         }
@@ -91,7 +93,7 @@ export default function Education() {
           font-family: var(--display);
           font-weight: 600;
           font-size: 1.25rem;
-          letter-spacing: -0.02em;
+          letter-spacing: -0.012em;
         }
         .edu__row h3 a {
           border-bottom: 1px solid rgb(255 255 255 / 0.18);
@@ -111,8 +113,7 @@ export default function Education() {
 
         .edu__field {
           margin-top: 0.4rem;
-          font-family: var(--mono);
-          font-size: 0.75rem;
+          font-size: 0.875rem;
           color: rgb(var(--cyan) / 0.85);
         }
 

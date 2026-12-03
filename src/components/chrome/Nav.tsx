@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useChrome } from "@/components/chrome/SiteChrome";
+import { useAskKey } from "@/lib/keys";
 import { useScrolled } from "@/lib/scroll";
 
 /* Hash links work from the index; from a detail page they need the leading
@@ -70,6 +71,7 @@ function useActiveSection(enabled: boolean) {
 export default function Nav() {
   const scrolled = useScrolled(40);
   const { ask, find } = useChrome();
+  const askKey = useAskKey();
   const pathname = usePathname();
   const home = pathname === "/";
   const spied = useActiveSection(home);
@@ -137,7 +139,7 @@ export default function Nav() {
             <span className="nav__pulse" aria-hidden="true" />
             <span className="nav__askLabel">Ask about me</span>
             <span className="nav__askShort">Ask</span>
-            <kbd aria-hidden="true">⌘K</kbd>
+            <kbd aria-hidden="true">{askKey}</kbd>
           </button>
         </div>
       </div>
@@ -189,7 +191,7 @@ export default function Nav() {
           font-family: var(--display);
           font-weight: 600;
           font-size: 0.95rem;
-          letter-spacing: -0.02em;
+          letter-spacing: -0.012em;
         }
 
         .nav__links {

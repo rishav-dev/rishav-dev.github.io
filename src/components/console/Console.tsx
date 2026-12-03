@@ -375,7 +375,7 @@ export default function Console({
           font-family: var(--display);
           font-weight: 600;
           font-size: 0.9375rem;
-          letter-spacing: -0.02em;
+          letter-spacing: -0.012em;
         }
 
         .cx__mode {

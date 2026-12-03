@@ -15,11 +15,11 @@ import { TIMELINE_ITEMS, type IndexItem, type Lane } from "@/data/siteIndex";
  * so. Marks that would overlap stack into extra rows within their lane.
  */
 
-const LANES: { key: Lane; label: string; noun: string }[] = [
-  { key: "study", label: "Study", noun: "degree" },
-  { key: "work", label: "Work", noun: "role" },
-  { key: "build", label: "Projects", noun: "project" },
-  { key: "win", label: "Awards", noun: "award" },
+const LANES: { key: Lane; label: string }[] = [
+  { key: "study", label: "Study" },
+  { key: "work", label: "Work" },
+  { key: "build", label: "Projects" },
+  { key: "win", label: "Awards" },
 ];
 
 /* Time, as fractional years. */
@@ -59,12 +59,23 @@ interface Placed {
   point: boolean;
   /** Where the past ends inside the bar, 0 to 1, for things still running. */
   pastUntil: number;
+  /** The name, if the mark gets one, and whether it fits inside the bar. */
+  name: string | null;
+  inside: boolean;
 }
+
+/* Rough width of a label in pixels at 11px Inter, medium weight. Only used to
+   decide whether a name fits inside its bar and how much room it needs
+   beside the bar when it doesn't. */
+const textPx = (t: string) => t.length * 6.3 + 4;
+/* Space between a bar and a name set outside it, in pixels. */
+const OUT_GAP = 6;
 
 /* Built from the content as of this deploy; replaced with the real date on load. */
 const BUILT_NOW = "2026-12";
 
-function place(now: number) {
+/** `ppu` is pixels per packing unit, measured from the rendered line. */
+function place(now: number, ppu: number) {
   const lanes = new Map<Lane, Placed[]>();
   for (const lane of LANES) lanes.set(lane.key, []);
 
@@ -83,7 +94,12 @@ function place(now: number) {
       x1 = x0 + POINT;
     }
     const pastUntil = to <= now ? 1 : Math.max(0, Math.min(1, (xOf(now) * W - x0) / (x1 - x0)));
-    lanes.get(item.lane)?.push({ item, lane: item.lane, row: 0, x0, x1, point, pastUntil });
+    /* Every bar and project gets its name: inside the bar when it fits, just
+       after it when it doesn't. Award diamonds stay bare, since several land
+       in the same month and the readout names them. */
+    const name = item.lane === "win" ? null : (item.short ?? item.title);
+    const inside = !!name && !point && (x1 - x0) * ppu >= textPx(name) + 14;
+    lanes.get(item.lane)?.push({ item, lane: item.lane, row: 0, x0, x1, point, pastUntil, name, inside });
   }
 
   /* Greedy rows: each mark takes the first row where it fits. */
@@ -97,7 +113,8 @@ function place(now: number) {
         r = ends.length;
         ends.push(0);
       }
-      ends[r] = m.x1;
+      /* A name set outside the bar takes up room on the row as well. */
+      ends[r] = m.name && !m.inside ? m.x1 + (OUT_GAP + textPx(m.name)) / ppu : m.x1;
       m.row = r;
     }
     rows.set(lane, Math.max(1, ends.length));
@@ -109,6 +126,8 @@ export default function PathLine() {
   const [nowYm, setNowYm] = useState(BUILT_NOW);
   const [active, setActive] = useState<string | null>(null);
   const [narrow, setNarrow] = useState(false);
+  /* Pixels per packing unit. 1.15 is the desktop width, corrected on load. */
+  const [ppu, setPpu] = useState(1.15);
   const scrollRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLDivElement>(null);
   const nowRef = useRef<HTMLDivElement>(null);
@@ -127,6 +146,9 @@ export default function PathLine() {
     if (!el || !canvas) return;
     let aimed = false;
     const measure = () => {
+      const pad = parseFloat(getComputedStyle(canvas).paddingLeft) || 0;
+      const area = canvas.clientWidth - pad;
+      if (area > 0) setPpu(Math.round((area / W) * 100) / 100);
       const over = el.scrollWidth > el.clientWidth + 4;
       setNarrow(over);
       if (over && !aimed && nowRef.current) {
@@ -146,7 +168,7 @@ export default function PathLine() {
   }, []);
 
   const now = toYear(nowYm) + 0.5 / 12;
-  const { lanes, rows } = useMemo(() => place(now), [now]);
+  const { lanes, rows } = useMemo(() => place(now, ppu), [now, ppu]);
   const nowX = xOf(now);
 
   const all = useMemo(() => [...lanes.values()].flat(), [lanes]);
@@ -208,6 +230,7 @@ export default function PathLine() {
                 {(lanes.get(lane.key) ?? []).map((p) => (
                   <li
                     key={p.item.id}
+                    data-on={active === p.item.id ? "" : undefined}
                     style={{
                       left: `${(p.x0 / W) * 100}%`,
                       width: `${((p.x1 - p.x0) / W) * 100}%`,
@@ -225,8 +248,13 @@ export default function PathLine() {
                       onMouseEnter={() => setActive(p.item.id)}
                       onFocus={() => setActive(p.item.id)}
                     >
-                      {!p.point && p.x1 - p.x0 > 62 && <span className="pl__name">{p.item.short ?? p.item.title}</span>}
+                      {p.inside && <span className="pl__name">{p.name}</span>}
                     </a>
+                    {p.name && !p.inside && (
+                      <span className="pl__out" aria-hidden="true">
+                        {p.name}
+                      </span>
+                    )}
                   </li>
                 ))}
               </ol>
@@ -257,10 +285,8 @@ export default function PathLine() {
           </>
         ) : (
           <>
-            <p className="pl__kicker">
-              {all.length} marks · {LANES.map((l) => `${counts[l.key]} ${l.noun}${counts[l.key] === 1 ? "" : "s"}`).join(", ")}
-            </p>
-            <p className="pl__title">Point at anything on the line.</p>
+            <p className="pl__kicker">2021 to Fall 2027</p>
+            <p className="pl__title">Pick any mark on the line.</p>
             <p className="pl__text">
               The years before 2025 are squeezed so the last two, where most of this happened, have room. The shaded part
               is what&rsquo;s next: finishing the M.S. in Fall 2027.
@@ -281,7 +307,7 @@ export default function PathLine() {
           font-family: var(--display);
           font-weight: 600;
           font-size: clamp(1.375rem, 2.6vw, 1.875rem);
-          letter-spacing: -0.03em;
+          letter-spacing: -0.018em;
         }
         .pl__head p {
           margin-top: 0.5rem;
@@ -293,8 +319,7 @@ export default function PathLine() {
 
         .pl__hint {
           margin-top: 1.25rem;
-          font-family: var(--mono);
-          font-size: 0.6875rem;
+          font-size: 0.8125rem;
           color: var(--text-faint);
         }
         .pl__hint + .pl__scroll {
@@ -311,7 +336,7 @@ export default function PathLine() {
         }
 
         .pl__canvas {
-          --row: 24px;
+          --row: 27px;
           --label: 6.5rem;
           position: relative;
           min-width: 860px;
@@ -370,6 +395,9 @@ export default function PathLine() {
           z-index: 3;
           left: calc(-1 * var(--label));
           top: 0;
+          /* Full lane height, so names set beside bars that have scrolled
+             off to the left slide under it instead of poking out below. */
+          bottom: 0;
           width: calc(var(--label) - 0.75rem);
           padding-right: 0.75rem;
           box-sizing: content-box;
@@ -417,8 +445,8 @@ export default function PathLine() {
           display: flex;
           align-items: center;
           width: 100%;
-          height: 15px;
-          padding: 0 0.4rem;
+          height: 16px;
+          padding: 0 0.5rem;
           border-radius: 99px;
           overflow: hidden;
           /* Solid up to now, hatched after: the part of a degree still ahead.
@@ -455,18 +483,34 @@ export default function PathLine() {
           box-shadow: 0 0 0 1px rgb(255 255 255 / 0.25);
         }
 
-        .pl__name {
-          font-family: var(--mono);
-          font-size: 0.625rem;
+        .pl__name,
+        .pl__out {
+          font-size: 0.6875rem;
+          font-weight: 500;
           line-height: 1;
           white-space: nowrap;
+        }
+        .pl__name {
           overflow: hidden;
           text-overflow: ellipsis;
           color: #fff;
-          text-shadow: 0 1px 2px rgb(0 0 0 / 0.6);
         }
         .pl__lane--study .pl__name {
           color: var(--text);
+        }
+        /* A name too long for its bar sits just after it. */
+        .pl__out {
+          position: absolute;
+          left: calc(100% + 6px);
+          color: var(--text-dim);
+          pointer-events: none;
+          transition: opacity 0.25s var(--ease), color 0.25s var(--ease);
+        }
+        .pl__marks li[data-on] .pl__out {
+          color: var(--text);
+        }
+        .pl__canvas[data-dim] .pl__marks li:not([data-on]) .pl__out {
+          opacity: 0.32;
         }
 
         .pl__canvas[data-dim] .pl__mark:not([data-on]) {
@@ -543,7 +587,7 @@ export default function PathLine() {
           font-family: var(--display);
           font-weight: 600;
           font-size: 1.125rem;
-          letter-spacing: -0.02em;
+          letter-spacing: -0.012em;
         }
         .pl__text {
           margin-top: 0.3rem;
@@ -555,6 +599,16 @@ export default function PathLine() {
           -webkit-line-clamp: 2;
           -webkit-box-orient: vertical;
           overflow: hidden;
+        }
+        /* Narrow screens fit fewer words per line, so allow more lines
+           instead of cutting the sentence off. */
+        @media (max-width: 700px) {
+          .pl__readout {
+            min-height: 10rem;
+          }
+          .pl__text {
+            -webkit-line-clamp: 5;
+          }
         }
       `}</style>
     </figure>

@@ -53,7 +53,7 @@ export default async function WorkDetail({
       backLabel="All work"
       meta={[
         { label: "Role", value: role.title },
-        { label: "Dates", value: `${role.start} – ${role.end}` },
+        { label: "Dates", value: `${role.start} to ${role.end}` },
         { label: "Location", value: role.place },
       ]}
       did={role.did}

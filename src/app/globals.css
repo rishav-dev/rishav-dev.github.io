@@ -128,8 +128,9 @@
     font-size: 1rem;
     line-height: 1.6;
     overflow-x: clip;
-    /* Numerals line up in tables, metrics and the console. */
-    font-variant-numeric: tabular-nums;
+    /* Tabular figures are set only where numbers need to line up (tables,
+       counters). On the body, Inter's tabular set also widens the hyphen,
+       which made words like "write-up" read as "write - up". */
     font-feature-settings: "cv11", "ss01";
   }
 
@@ -234,7 +235,7 @@
     font-family: var(--display);
     font-weight: 600;
     line-height: 0.92;
-    letter-spacing: -0.04em;
+    letter-spacing: -0.024em;
     text-wrap: balance;
   }
 
@@ -243,7 +244,7 @@
     font-weight: 600;
     font-size: clamp(2.75rem, 9.5vw, 9rem);
     line-height: 0.88;
-    letter-spacing: -0.05em;
+    letter-spacing: -0.03em;
     text-wrap: balance;
   }
 
@@ -252,7 +253,7 @@
     font-weight: 600;
     font-size: clamp(2rem, 5.5vw, 4.25rem);
     line-height: 0.95;
-    letter-spacing: -0.04em;
+    letter-spacing: -0.024em;
     text-wrap: balance;
   }
 

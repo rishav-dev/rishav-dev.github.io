@@ -1,36 +1,14 @@
 "use client";
 
-import { CERTIFICATIONS, HONORS, PITCHES } from "@/data/profile";
+import { CERTIFICATIONS, HONORS } from "@/data/profile";
 
 /**
- * Awards, programs and certifications. Education has its own section below.
- *
- * The ticker along the top is the only place the awards are shouted; the list
- * underneath is where they are actually explained.
+ * Recognition that isn't a pitch prize, and the certification. The pitch
+ * prizes sit with the ventures that won them, just above this.
  */
 export default function Recognition() {
-  /* Every award on the site, pitch wins included. Duplicated so the strip can
-     loop seamlessly: the animation translates by exactly -50%, which lands the
-     copy where the original started. */
-  const names = [
-    ...HONORS.map((h) => h.name),
-    ...PITCHES.map((p) => `${p.venture}, ${p.competition ?? "award"} ${p.amount}`),
-  ];
-  const strip = [...names, ...names];
-
   return (
     <section className="rec" id="recognition">
-      <div className="rec__ticker" aria-hidden="true">
-        <div className="rec__track">
-          {strip.map((name, i) => (
-            <span key={`${name}-${i}`}>
-              {name}
-              <i>◆</i>
-            </span>
-          ))}
-        </div>
-      </div>
-
       <div className="shell rec__inner">
         <div className="rec__col">
           <p className="t-label" data-reveal>
@@ -57,92 +35,46 @@ export default function Recognition() {
               </li>
             ))}
           </ol>
+        </div>
 
-          <div className="rec__certs" data-reveal>
-            <p className="t-label">Certification</p>
-            {CERTIFICATIONS.map((c) => (
-              <p className="rec__cert" key={c.name}>
-                <a href={c.href} target="_blank" rel="noreferrer">
-                  {c.name}
-                </a>{" "}
-                <span>{c.by}</span>
-              </p>
-            ))}
-          </div>
+        <div className="rec__certs" data-reveal>
+          <p className="t-label">Certification</p>
+          {CERTIFICATIONS.map((c) => (
+            <p className="rec__cert" key={c.name}>
+              <a href={c.href} target="_blank" rel="noreferrer">
+                {c.name}
+              </a>{" "}
+              <span>{c.by}</span>
+            </p>
+          ))}
         </div>
       </div>
 
       <style jsx>{`
         .rec {
           padding-block: clamp(4rem, 10vh, 7rem) clamp(3rem, 8vh, 5rem);
+          border-top: 1px solid var(--line);
         }
         .rec__col {
           max-width: 52rem;
-        }
-
-        /* --- ticker ------------------------------------------------------ */
-
-        .rec__ticker {
-          overflow: hidden;
-          border-block: 1px solid var(--line);
-          padding-block: 1.1rem;
-          margin-bottom: clamp(3rem, 8vh, 5.5rem);
-          /* Fade the ends so the loop point is never visible at the edges. */
-          mask-image: linear-gradient(
-            90deg,
-            transparent,
-            #000 8%,
-            #000 92%,
-            transparent
-          );
-          -webkit-mask-image: linear-gradient(
-            90deg,
-            transparent,
-            #000 8%,
-            #000 92%,
-            transparent
-          );
-        }
-
-        .rec__track {
-          display: flex;
-          width: max-content;
-          gap: 2.5rem;
-          animation: marquee 110s linear infinite;
-        }
-        .rec__ticker:hover .rec__track {
-          animation-play-state: paused;
-        }
-
-        .rec__track span {
-          display: inline-flex;
-          align-items: center;
-          gap: 2.5rem;
-          font-family: var(--display);
-          font-weight: 500;
-          font-size: clamp(1rem, 2vw, 1.5rem);
-          letter-spacing: -0.025em;
-          color: var(--text-faint);
-          white-space: nowrap;
-        }
-        .rec__track i {
-          font-style: normal;
-          font-size: 0.5em;
-          color: rgb(var(--amber) / 0.85);
-        }
-
-        @keyframes marquee {
-          to {
-            transform: translateX(-50%);
-          }
         }
 
         /* --- lists ------------------------------------------------------- */
 
         .rec__inner {
           display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(21rem, 1fr));
-          gap: clamp(2.5rem, 6vw, 5rem);
+          grid-template-columns: minmax(0, 1fr);
+          gap: 2.5rem;
+        }
+        @media (min-width: 1000px) {
+          .rec__inner {
+            grid-template-columns: minmax(0, 52rem) minmax(14rem, 1fr);
+            gap: clamp(3rem, 6vw, 6rem);
+          }
+          .rec__inner .rec__certs {
+            border-top: 0;
+            padding-top: 0;
+          }
         }
 
         .rec__list {
@@ -173,7 +105,7 @@ export default function Recognition() {
           font-family: var(--display);
           font-weight: 600;
           font-size: 1.0625rem;
-          letter-spacing: -0.02em;
+          letter-spacing: -0.012em;
           text-wrap: balance;
         }
 
@@ -196,8 +128,7 @@ export default function Recognition() {
 
         .rec__by {
           margin-top: 0.4rem;
-          font-family: var(--mono);
-          font-size: 0.75rem;
+          font-size: 0.8125rem;
           color: rgb(var(--cyan) / 0.85);
         }
 
@@ -227,9 +158,11 @@ export default function Recognition() {
         }
 
         .rec__certs {
-          margin-top: 2.5rem;
           padding-top: 1.75rem;
           border-top: 1px solid var(--line);
+        }
+        .rec__certs .t-label + .rec__cert {
+          margin-top: 1.75rem;
         }
 
         .rec__cert {

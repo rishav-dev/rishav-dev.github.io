@@ -49,7 +49,7 @@ export const ENTRIES: Entry[] = [
     answer: [
       "A few things stand out. He has formal quantitative training from UT Austin and the UMass DACSS program, and consulting experience analyzing customer and operational data, building KPI dashboards and supporting digital strategy at Steve Fisher Consulting and Simple Coaching.",
       "He also has a behavioral background: a psychology degree with a computer science minor, and behavioral data work at Intercare Therapy under HIPAA. He works in Python, SQL, R and Power BI.",
-      "His projects are public, so you can check them. He has seven public repositories, including a 2026 Senate forecast that called 33 of 35 races right and won his UMass forecasting group's challenge, The Living Draft from HackUMass XIV, and an NLP analysis of 25,886 Reddit posts and comments with raw data included so you can re-run it.",
+      "His projects are public, so you can check them. The site links seven of his repositories, including a 2026 Senate forecast that called 33 of 35 races right and won his UMass forecasting group's challenge, The Living Draft from HackUMass XIV, and an NLP analysis of 10,360 Reddit posts and comments with raw data included so you can re-run it.",
     ],
   },
   {
@@ -91,7 +91,7 @@ export const ENTRIES: Entry[] = [
     answer: [
       "The newest is The Living Draft, which he built with Kinjal Pandey at HackUMass XIV in November 2026: a private, voice-first journal for your whole life that keeps your words, estimates when each memory happened without inventing a date, and files it in the right chapter. There's a live demo on his site that runs entirely in the browser.",
       "Before that came a forecast of the 2026 U.S. Senate races, built with three teammates for UMass's election forecasting group and published on Dr. Brian Adler's Substack. It gave Democrats a 79.5% chance of controlling the Senate, they won it, it picked the winner in 33 of 35 races, and it won the group's challenge.",
-      "The one to start with for data analysis is his Reddit analysis. He collected 25,886 posts and comments from three mental health subreddits, scored them with three sentiment methods, and compared logistic regression, a linear SVM and a random forest. The topics that came out were mostly about money and housing, not mental health directly.",
+      "The one to start with for data analysis is his Reddit analysis. He collected 10,360 posts and comments from mental health subreddits, scored them with three sentiment methods, and compared logistic regression, a linear SVM and a random forest. Apart from mental health itself, the biggest topics were news and politics and social media, and money and housing came up too.",
       "He also built an interactive scroll story with D3 and Three.js on how the Billboard Hot 100 changed between 2000 and 2023, using chart data joined to Spotify audio features.",
       "Two more are public too: a set of scrapers that combines campus safety alerts from ten universities into one dataset (519 documents, with the source recorded for every row), and a misere Nim agent that uses minimax with alpha-beta pruning and stays inside a one-second move limit.",
     ],
@@ -105,7 +105,7 @@ export const ENTRIES: Entry[] = [
       "tensorflow", "deep", "neural", "predictive", "algorithm",
     ],
     answer: [
-      "Supervised and unsupervised, applied rather than research-track. The clearest example is public: TF-IDF features into logistic regression, a linear SVM and a random forest over 25,886 Reddit records, with three separate sentiment methods underneath. Logistic regression and the random forest tied at 91.25 percent accuracy and 0.871 F1. Every figure is in the repository.",
+      "Supervised and unsupervised, applied rather than research-track. The clearest example is public: TF-IDF features into logistic regression, a linear SVM and a random forest over 10,360 Reddit records, with three separate sentiment methods underneath. Logistic regression and the random forest tied at 91.25 percent accuracy and 0.871 F1. Every figure is in the repository.",
       "Beyond that: ERGMs for network data, ANOVA against designed experiments, clustering on financial time series, and classical adversarial search in the Nim agent. He tends to run more than one method and report where they disagree.",
     ],
   },
@@ -118,7 +118,7 @@ export const ENTRIES: Entry[] = [
       "co-founder", "entrepreneur", "company", "kinjal", "pandey",
     ],
     answer: [
-      "Kinnovation Group is a venture studio Rishav co-founded with Kinjal Pandey. It is not an incubator or a consultancy.",
+      "Kinnovation Group is a venture studio Rishav co-founded with Kinjal Pandey. It's what the two of them work on outside jobs and classes.",
       "Seven ventures, none of them a launched product. Karnah (an in-kind donation platform in development), CalendAI (a scheduling app in development), AsmiTrace (research on using machine learning to match neurodivergent kids with therapies that worked for similar cases), ProDose (a smart medication dispenser in development), NutriNavigator (a nutrition app prototype in Flutter), Trendify AI (a concept) and Witness (a concept). Four of them have won pitch prizes.",
       "None has disclosed revenue or users, and none is fundraising.",
     ],

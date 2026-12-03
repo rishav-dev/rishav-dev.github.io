@@ -422,15 +422,14 @@ export default function Detail(props: DetailProps) {
           font-weight: 600;
           font-size: clamp(2.5rem, 6vw, 4rem);
           line-height: 1;
-          letter-spacing: -0.045em;
+          letter-spacing: -0.027em;
           color: rgb(var(--hue));
         }
         .dt__metrics i {
           display: block;
           margin-top: 0.5rem;
           font-style: normal;
-          font-family: var(--mono);
-          font-size: 0.75rem;
+          font-size: 0.8125rem;
           color: var(--text-faint);
         }
 
@@ -472,8 +471,7 @@ export default function Detail(props: DetailProps) {
           gap: 0.5rem;
         }
         .dt__stack li {
-          font-family: var(--mono);
-          font-size: 0.75rem;
+          font-size: 0.8125rem;
           padding: 0.35rem 0.7rem;
           border-radius: 99px;
           border: 1px solid rgb(var(--hue) / 0.28);
@@ -521,7 +519,7 @@ export default function Detail(props: DetailProps) {
           font-family: var(--display);
           font-weight: 600;
           font-size: 1.0625rem;
-          letter-spacing: -0.02em;
+          letter-spacing: -0.012em;
         }
       `}</style>
     </>
