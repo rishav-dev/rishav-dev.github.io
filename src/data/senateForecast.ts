@@ -502,25 +502,30 @@ export const FORECAST_RACES: ForecastRace[] = [
 ];
 
 /**
- * What happened. From Dr. Adler's announcement on November 5, 2026 and the AP race calls since.
- * Every called race went to the side the model favored except South Carolina and Mississippi,
- * which Democrats won. Alaska was still being counted in mid-November.
+ * What happened. From Dr. Adler's announcement on November 5, 2026 and the AP race calls.
+ * Every race went to the side the model favored except South Carolina and Mississippi,
+ * which Democrats won. The AP called the last one, Alaska, for Mary Peltola on November 17.
  */
-export const FORECAST_OUTCOME = {
-  asOf: "November 16, 2026",
+export const FORECAST_OUTCOME: {
+  asOf: string;
   /** Races won by the other side from the one the model favored. */
-  misses: ["SC", "MS"],
+  misses: readonly string[];
   /** Races not called yet. */
-  pending: ["AK"],
-  /** Democratic-caucus seats already won. */
-  demSeatsAtLeast: 55,
-} as const;
+  pending: readonly string[];
+  /** Democratic-caucus seats after the election. */
+  demSeats: number;
+} = {
+  asOf: "November 17, 2026",
+  misses: ["SC", "MS"],
+  pending: [],
+  demSeats: 56,
+};
 
 export type RaceOutcome = "dem" | "rep" | "pending";
 
 export function outcomeOf(race: ForecastRace): RaceOutcome {
-  if ((FORECAST_OUTCOME.pending as readonly string[]).includes(race.abbr)) return "pending";
+  if (FORECAST_OUTCOME.pending.includes(race.abbr)) return "pending";
   const favoredDem = race.demProb >= 0.5;
-  const missed = (FORECAST_OUTCOME.misses as readonly string[]).includes(race.abbr);
+  const missed = FORECAST_OUTCOME.misses.includes(race.abbr);
   return favoredDem !== missed ? "dem" : "rep";
 }

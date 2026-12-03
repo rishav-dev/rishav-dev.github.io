@@ -1,11 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useEffect } from "react";
 import BootSequence from "@/components/boot/BootSequence";
-import Console from "@/components/console/Console";
-import Nav from "@/components/chrome/Nav";
+import SiteChrome from "@/components/chrome/SiteChrome";
 import Cursor from "@/components/fx/Cursor";
 import Hero from "@/components/sections/Hero";
+import StartHere from "@/components/sections/StartHere";
 import Thesis from "@/components/sections/Thesis";
 import Pipeline from "@/components/sections/Pipeline";
 import Work from "@/components/sections/Work";
@@ -21,34 +21,16 @@ import { useReveal } from "@/lib/reveal";
 /**
  * The index.
  *
- * One page, in the order a hiring manager reads it: hero, about, experience,
- * projects, skills and code, ventures, recognition, education, and a footer
- * that is also the contact page.
+ * One page, in the order a hiring manager reads it: hero, a "start here" that
+ * says where everything is, then about, experience, projects, skills and code,
+ * ventures and awards, recognition, education, and a footer that is also the
+ * contact page.
  *
- * The old site had seven routes that each restated the index in a card grid.
- * Everything here appears exactly once; the detail pages under /work and
- * /projects are the only places that go deeper, and they are reached from here.
+ * The detail pages under /work and /projects are the only places that go
+ * deeper. Everything on the site is also one search away: press / anywhere.
  */
 export default function Home() {
-  const [consoleOpen, setConsoleOpen] = useState(false);
-
   useReveal();
-
-  const openConsole = useCallback(() => setConsoleOpen(true), []);
-  const closeConsole = useCallback(() => setConsoleOpen(false), []);
-
-  /* ⌘K / Ctrl-K from anywhere. Bound at the document so it works whether or
-     not focus is inside a section. */
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        setConsoleOpen((v) => !v);
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
 
   /* Arriving with a hash, following "Projects" from a detail page, or a
      shared deep link, lands in the wrong place. The browser jumps as soon as
@@ -73,13 +55,13 @@ export default function Home() {
   }, []);
 
   return (
-    <>
+    <SiteChrome>
       <BootSequence />
       <Cursor />
-      <Nav onOpenConsole={openConsole} />
 
-      <main>
+      <main id="main" tabIndex={-1}>
         <Hero />
+        <StartHere />
         <Thesis />
         <Pipeline />
         <Work />
@@ -91,9 +73,7 @@ export default function Home() {
         <Education />
       </main>
 
-      <Contact onOpenConsole={openConsole} />
-
-      <Console open={consoleOpen} onClose={closeConsole} />
-    </>
+      <Contact />
+    </SiteChrome>
   );
 }

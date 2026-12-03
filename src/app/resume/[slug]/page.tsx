@@ -1,36 +1,20 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import ResumeDoc from "@/components/resume/ResumeDoc";
+import ResumeMoved from "@/components/resume/ResumeMoved";
 import { PERSON } from "@/data/profile";
-import { RESUMES, resumeBySlug } from "@/data/resumes";
+import { RETIRED_RESUME_SLUGS } from "@/data/resume";
 
+/* The old one-resume-per-focus-area addresses. Each one now forwards to the
+   single resume, so links already sent out keep working. */
 export function generateStaticParams() {
-  return RESUMES.map((r) => ({ slug: r.slug }));
+  return RETIRED_RESUME_SLUGS.map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
-  const { slug } = await params;
-  const resume = resumeBySlug(slug);
-  if (!resume) return { title: "Not found" };
+export const metadata: Metadata = {
+  title: "Resume",
+  robots: { index: false, follow: true },
+  alternates: { canonical: `${PERSON.site}/resume/` },
+};
 
-  return {
-    title: `${resume.title} resume`,
-    description: `${PERSON.name} resume, ${resume.title}. ${resume.description}`,
-    alternates: { canonical: `${PERSON.site}/resume/${resume.slug}` },
-  };
-}
-
-export default async function ResumeVariantPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
-  const { slug } = await params;
-  const resume = resumeBySlug(slug);
-  if (!resume) notFound();
-  return <ResumeDoc variant={resume} />;
+export default function RetiredResumePage() {
+  return <ResumeMoved />;
 }

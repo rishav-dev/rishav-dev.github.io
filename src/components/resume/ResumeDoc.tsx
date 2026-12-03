@@ -1,10 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import ResumeFrame from "@/components/resume/ResumeFrame";
-import { PERSON } from "@/data/profile";
-import { RESUMES, type ResumeVariant } from "@/data/resumes";
+import { RESUME, type ResumeEntry } from "@/data/resume";
 
 /** Turns a contact item from the resume header into a link where it can be one. */
 function contactHref(item: string): string | null {
@@ -14,65 +12,70 @@ function contactHref(item: string): string | null {
   return null;
 }
 
-/** One resume, rendered as a page, with the focus-area switcher and downloads. */
-export default function ResumeDoc({ variant }: { variant: ResumeVariant }) {
-  const router = useRouter();
+function Entry({ e }: { e: ResumeEntry }) {
+  return (
+    <div className="doc__entry">
+      <div className="doc__row">
+        <h4>
+          {e.title}
+          {e.role && <span className="doc__role"> | {e.role}</span>}
+        </h4>
+        <span>{e.dates}</span>
+      </div>
+      <ul className="doc__bullets">
+        {e.bullets.map((b) => (
+          <li key={b}>{b}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
+/** The resume, as a page, with the downloads at the top. */
+export default function ResumeDoc() {
   return (
     <ResumeFrame>
       <div className="shell rd">
-        <Link className="rd__back" href="/resume/">
+        <Link className="rd__back" href="/">
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M13 8H3M7 3L2 8l5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
-          All resumes
+          Back to the site
         </Link>
 
         <header className="rd__head">
           <div className="rd__headText">
-            <p className="t-label">
-              Resume · {variant.number} of {RESUMES.length}
+            <p className="t-label">Resume · updated {RESUME.updated}</p>
+            <h1 className="t-display rd__title">My resume.</h1>
+            <p className="rd__sub">
+              One page. It&rsquo;s the same thing as the PDF, so you can read it here or download it. Every project and
+              job on it has a longer write-up somewhere on this site.
             </p>
-            <h1 className="t-display rd__title">{variant.title}</h1>
-            <p className="rd__sub">{variant.description}</p>
           </div>
 
           <div className="rd__tools">
-            <label className="rd__switch">
-              <span className="t-label">Focus area</span>
-              <select
-                value={variant.slug}
-                onChange={(e) => router.push(`/resume/${e.target.value}/`)}
-                aria-label="Switch to a resume for a different focus area"
-              >
-                {RESUMES.map((r) => (
-                  <option key={r.slug} value={r.slug}>
-                    {r.number} · {r.title}
-                  </option>
-                ))}
-              </select>
-            </label>
-
             <div className="rd__downloads">
-              <a className="btn btn--primary" href={variant.pdf} download>
-                <span>PDF</span>
+              <a className="btn btn--primary" href={RESUME.pdf} download>
+                <span>Download PDF</span>
                 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <path d="M8 2v9m0 0L4.5 7.5M8 11l3.5-3.5M2.5 13.5h11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </a>
-              <a className="btn" href={variant.docx} download>
+              <a className="btn" href={RESUME.docx} download>
                 Word
+              </a>
+              <a className="btn" href={RESUME.pdf} target="_blank" rel="noreferrer">
+                Open PDF
               </a>
             </div>
           </div>
         </header>
 
-        <article className="doc">
+        <article className="doc" aria-label="Resume">
           <header className="doc__head">
-            <h2>{PERSON.name}</h2>
-            <p>{variant.header.location}</p>
+            <h2>{RESUME.header.name}</h2>
             <ul className="doc__contact">
-              {variant.header.contact.map((c) => {
+              {RESUME.header.contact.map((c) => {
                 const href = contactHref(c);
                 return (
                   <li key={c}>
@@ -91,70 +94,27 @@ export default function ResumeDoc({ variant }: { variant: ResumeVariant }) {
 
           <section>
             <h3>Education</h3>
-            {variant.education.map((e) => (
+            {RESUME.education.map((e) => (
               <div className="doc__entry" key={e.school}>
                 <div className="doc__row">
                   <h4>{e.school}</h4>
                   <span>{e.dates}</span>
                 </div>
                 <p className="doc__sub">
-                  {e.degree} · {e.place}
+                  {e.degree}
+                  {e.detail && <> | {e.detail}</>}
                 </p>
               </div>
             ))}
-          </section>
-
-          <section>
-            <h3>Relevant coursework</h3>
-            <ul className="doc__chips">
-              {variant.coursework.map((c) => (
-                <li key={c}>{c}</li>
-              ))}
-            </ul>
-          </section>
-
-          <section>
-            <h3>Experience</h3>
-            {variant.experience.map((e) => (
-              <div className="doc__entry" key={`${e.org}-${e.dates}`}>
-                <div className="doc__row">
-                  <h4>{e.org}</h4>
-                  <span>{e.dates}</span>
-                </div>
-                <p className="doc__sub">
-                  {e.role} · {e.place}
-                </p>
-                <ul className="doc__bullets">
-                  {e.bullets.map((b) => (
-                    <li key={b}>{b}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </section>
-
-          <section>
-            <h3>Projects</h3>
-            {variant.projects.map((p) => (
-              <div className="doc__entry" key={p.name}>
-                <div className="doc__row">
-                  <h4>{p.name}</h4>
-                  <span>{p.context}</span>
-                </div>
-                <p className="doc__sub">{p.tools}</p>
-                <ul className="doc__bullets">
-                  {p.bullets.map((b) => (
-                    <li key={b}>{b}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+            <p className="doc__course">
+              <b>Relevant coursework:</b> {RESUME.coursework.join(", ")}
+            </p>
           </section>
 
           <section>
             <h3>Technical skills</h3>
             <dl className="doc__skills">
-              {variant.skills.map((s) => (
+              {RESUME.skills.map((s) => (
                 <div key={s.label}>
                   <dt>{s.label}</dt>
                   <dd>{s.items}</dd>
@@ -164,10 +124,24 @@ export default function ResumeDoc({ variant }: { variant: ResumeVariant }) {
           </section>
 
           <section>
+            <h3>Professional experience</h3>
+            {RESUME.experience.map((e) => (
+              <Entry key={`${e.title}-${e.dates}`} e={e} />
+            ))}
+          </section>
+
+          <section>
+            <h3>Selected projects</h3>
+            {RESUME.projects.map((e) => (
+              <Entry key={`${e.title}-${e.dates}`} e={e} />
+            ))}
+          </section>
+
+          <section>
             <h3>Honors and awards</h3>
-            {variant.honors.map((h) => (
-              <p className="doc__honor" key={h.name}>
-                <b>{h.name}:</b> {h.text}
+            {RESUME.honors.map((h) => (
+              <p className="doc__honor" key={h.lead}>
+                <b>{h.lead}:</b> {h.text}
               </p>
             ))}
           </section>
@@ -217,37 +191,6 @@ export default function ResumeDoc({ variant }: { variant: ResumeVariant }) {
           flex-direction: column;
           align-items: flex-start;
           gap: 1.1rem;
-        }
-
-        .rd__switch {
-          display: flex;
-          flex-direction: column;
-          gap: 0.5rem;
-        }
-        .rd__switch select {
-          appearance: none;
-          min-width: 16rem;
-          max-width: 100%;
-          padding: 0.65rem 2.4rem 0.65rem 1.1rem;
-          border-radius: 999px;
-          border: 1px solid var(--line-strong);
-          background-color: rgb(255 255 255 / 0.03);
-          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 4.5L6 8l3.5-3.5' stroke='%23b9b9c6' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-          background-repeat: no-repeat;
-          background-position: right 1rem center;
-          color: var(--text);
-          font: inherit;
-          font-size: 0.9375rem;
-          cursor: pointer;
-          transition: border-color 0.3s var(--ease);
-        }
-        .rd__switch select:hover,
-        .rd__switch select:focus-visible {
-          border-color: rgb(var(--cyan) / 0.6);
-        }
-        .rd__switch option {
-          background: #0b0b11;
-          color: #f3f3f7;
         }
 
         .rd__downloads {
@@ -330,11 +273,29 @@ export default function ResumeDoc({ variant }: { variant: ResumeVariant }) {
           font-size: 1.0625rem;
           letter-spacing: -0.02em;
         }
-        .doc__row span {
+        .doc__row h4 .doc__role {
+          font-family: var(--ui);
+          font-weight: 400;
+          font-size: 0.9375rem;
+          letter-spacing: 0;
+          color: var(--text-dim);
+          white-space: normal;
+        }
+        .doc__row > span {
           font-family: var(--mono);
           font-size: 0.75rem;
           color: var(--text-faint);
           white-space: nowrap;
+        }
+        .doc__course {
+          margin-top: 1.1rem;
+          font-size: 0.9375rem;
+          line-height: 1.6;
+          color: var(--text-dim);
+        }
+        .doc__course b {
+          font-weight: 500;
+          color: var(--text);
         }
         .doc__sub {
           margin-top: 0.25rem;

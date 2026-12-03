@@ -64,19 +64,18 @@ export default function SenateWriteup() {
         <h2>How it did</h2>
         <p>
           Democrats won the Senate. On November 5, two days after the election, Dr. Adler announced that our team&rsquo;s
-          model came the closest of the four models in the group.
+          model came the closest of the four models in the group, so we won the group&rsquo;s challenge.
         </p>
         <p>
-          As of mid-November, {called} of the 35 races have been called, and we had the right winner in {right} of them.
-          The two we missed were both Democratic upsets: South Carolina, where we gave Annie Andrews a 36% chance, and
-          Mississippi, where we gave Scott Colom 14%. Alaska is still being counted, and Mary Peltola, who we had at 66%,
-          is ahead.
+          We had the right winner in {right} of the {called} races. The two we missed were both Democratic upsets: South
+          Carolina, where we gave Annie Andrews a 36% chance, and Mississippi, where we gave Scott Colom 14%. Alaska was
+          the last race called, on November 17, and it went to Mary Peltola, who we had at 66%.
         </p>
         <OutcomeStrip />
         <p>
-          Democrats have at least {FORECAST_OUTCOME.demSeatsAtLeast} seats so far, and 56 if Peltola wins. Our most likely
-          outcome was 53 and the top of our 80% range was 56, so the result landed at the high end of what the model
-          expected. Both misses went the same way, toward Democrats, which fits with that.
+          Democrats ended up with {FORECAST_OUTCOME.demSeats} seats. Our most likely outcome was 53 and the top of our 80%
+          range was 56, so the result landed right at the high end of what the model expected. Both misses went the same
+          way, toward Democrats, which fits with that.
         </p>
         <p>
           The numbers below are the forecast as we published it on October 30.
@@ -86,9 +85,9 @@ export default function SenateWriteup() {
       <section id="result" className="sw__sec">
         <h2>The forecast</h2>
         <p>
-          There are 35 Senate seats on the ballot this year. Democrats already hold {demHoldovers}
-          {" "}seats that aren&rsquo;t up and Republicans hold {repHoldovers}, so the question is whether Democrats can win enough of the 35 to get to{" "}
-          {seatsNeeded}. They need {seatsNeeded} because the vice president is a Republican and breaks ties.
+          There were 35 Senate seats on the ballot in 2026. Democrats already held {demHoldovers}
+          {" "}seats that weren&rsquo;t up and Republicans held {repHoldovers}, so the question was whether Democrats could win enough of the 35 to get to{" "}
+          {seatsNeeded}. They needed {seatsNeeded} because the vice president is a Republican and breaks ties.
         </p>
         <SeatBar />
         <p>

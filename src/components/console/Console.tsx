@@ -28,9 +28,14 @@ interface Message {
 export default function Console({
   open,
   onClose,
+  seed = null,
+  onSeedUsed,
 }: {
   open: boolean;
   onClose: () => void;
+  /** A question to ask as soon as the console opens, e.g. from the site search. */
+  seed?: string | null;
+  onSeedUsed?: () => void;
 }) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [draft, setDraft] = useState("");
@@ -163,6 +168,13 @@ export default function Console({
     },
     [draft, thinking, push, scroll],
   );
+
+  /* A question handed over from the site search gets asked straight away. */
+  useEffect(() => {
+    if (!open || !seed) return;
+    onSeedUsed?.();
+    void submit(seed);
+  }, [open, seed, onSeedUsed, submit]);
 
   /* Arrow keys walk previously asked questions, like a shell. */
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {

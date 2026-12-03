@@ -59,7 +59,7 @@ export function TileMap() {
         <b>Every race on a map</b>
         <span>
           One tile per state. The number is the chance the Democrat wins, or the independent in the four states where
-          there is one. Gray tiles don&rsquo;t have a Senate race this year.
+          there is one. Gray tiles didn&rsquo;t have a Senate race in 2026.
         </span>
       </figcaption>
 
@@ -597,19 +597,20 @@ export function ChanceSpread() {
 
 /* --- forecast against what happened ---------------------------------------- */
 
+/* The "not called yet" row only appears while a race is still being counted. */
 const OUTCOME_ROWS: { key: RaceOutcome; label: string }[] = [
-  { key: "dem", label: "Democrat won" },
-  { key: "rep", label: "Republican won" },
-  { key: "pending", label: "Not called yet" },
-];
+  { key: "dem" as RaceOutcome, label: "Democrat won" },
+  { key: "rep" as RaceOutcome, label: "Republican won" },
+  { key: "pending" as RaceOutcome, label: "Not called yet" },
+].filter((row) => row.key !== "pending" || FORECAST_OUTCOME.pending.length > 0);
 
 export function OutcomeStrip() {
   const W = 760;
-  const H = 250;
+  const rowH = 58;
+  const H = 76 + rowH * OUTCOME_ROWS.length;
   const left = 150;
   const right = 24;
   const top = 26;
-  const rowH = 58;
   const x = (p: number) => left + p * (W - left - right);
 
   /* Spread out dots that would sit on top of each other. */
@@ -647,12 +648,12 @@ export function OutcomeStrip() {
           viewBox={`0 0 ${W} ${H}`}
           className="fc__wide"
           role="img"
-          aria-label="Strip chart of the 35 races by the chance the model gave the Democrat, split by who won. Every called race went the way the model favored except South Carolina and Mississippi. Alaska is still being counted."
+          aria-label="Strip chart of the 35 races by the chance the model gave the Democrat, split by who won. Every race went the way the model favored except South Carolina and Mississippi."
         >
           {[0, 0.25, 0.5, 0.75, 1].map((t) => (
             <g key={t}>
-              <line x1={x(t)} x2={x(t)} y1={top - 8} y2={top + rowH * 3 - 18} className={t === 0.5 ? "fc__mid" : "fc__grid"} />
-              <text x={x(t)} y={top + rowH * 3} textAnchor="middle" className="fc__tick">
+              <line x1={x(t)} x2={x(t)} y1={top - 8} y2={top + rowH * OUTCOME_ROWS.length - 18} className={t === 0.5 ? "fc__mid" : "fc__grid"} />
+              <text x={x(t)} y={top + rowH * OUTCOME_ROWS.length} textAnchor="middle" className="fc__tick">
                 {Math.round(t * 100)}%
               </text>
             </g>
@@ -671,7 +672,7 @@ export function OutcomeStrip() {
             const cx = x(race.demProb);
             const cy = top + row * rowH + 12 + dy;
             const kind = OUTCOME_ROWS[row].key;
-            const miss = (FORECAST_OUTCOME.misses as readonly string[]).includes(race.abbr);
+            const miss = FORECAST_OUTCOME.misses.includes(race.abbr);
             return (
               <g key={race.abbr}>
                 <title>{`${race.state}: we gave ${race.dem} ${pct(race.demProb)}. ${

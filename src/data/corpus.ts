@@ -49,7 +49,7 @@ chunks.push({
   ],
   text:
     `${PERSON.name} is a master's student in Data Analytics and Computational Social Science (DACSS) at ` +
-    `UMass Amherst, graduating May 2027, based in ${PERSON.location}. He works on data analytics, ` +
+    `UMass Amherst, graduating in Fall 2027 (December), based in ${PERSON.location}. He works on data analytics, ` +
     `business and product analytics, and applied data science. ${THESIS.body} ` +
     `He is also co-founder of Kinnovation Group, a venture studio. ` +
     `Reach him at ${PERSON.email}.`,
@@ -132,7 +132,7 @@ chunks.push({
   text:
     DEGREES.map(
       (d) =>
-        `${d.credential} in ${d.field}, ${d.school} (${d.start} to ${d.end}, ${d.place}). ${d.note} ` +
+        `${d.credential} in ${d.field}, ${d.school} (${d.start} to ${d.end}, ${d.place}). ${d.grade ? `GPA: ${d.grade}. ` : ""}${d.note} ` +
         `Relevant coursework: ${d.coursework.join(", ")}.`,
     ).join(" ") +
     ` Certification: ${CERTIFICATIONS.map((c) => `${c.name} (${c.by})`).join(", ")}.`,
@@ -209,8 +209,9 @@ chunks.push({
     "awards", "grant", "funding", "cash", "total",
   ],
   text:
-    `Rishav and Kinjal Pandey have won three pitch competitions together, ${PITCH_TOTAL} in total prize ` +
-    `money across two universities. Every one was won jointly; neither of them pitches alone. ` +
+    `Rishav and Kinjal Pandey have won ${PITCHES.length} pitch prizes together, ${PITCH_TOTAL} in total ` +
+    `across two universities. All of them were won as a team. Three came in Fall 2026 for ProDose, ` +
+    `$3,500 in all, and the site has photos of those checks. ` +
     PITCHES.map(
       (p) =>
         `${p.venture}: ${p.amount}${p.placing ? `, ${p.placing}` : ""}` +
@@ -261,7 +262,8 @@ chunks.push({
     `${AVAILABILITY.status} He is interested in: ${AVAILABILITY.interests.join(", ")}. ` +
     `He is based in ${PERSON.location}. ` +
     `Email ${PERSON.email}. LinkedIn ${PERSON.linkedin}. GitHub ${PERSON.github}. ` +
-    `Resumes in several focus areas (data analyst, data science, product, research, consulting and more) are on the Resume page of this site, each with PDF and Word downloads.`,
+    `His resume is on the Resume page of this site, with PDF and Word downloads. ` +
+    `Anything on the site can be found with the search: press / on any page, or tap Menu on a phone.`,
 });
 
 export const CORPUS: Chunk[] = chunks;

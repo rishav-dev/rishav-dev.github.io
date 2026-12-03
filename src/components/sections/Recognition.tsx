@@ -1,6 +1,6 @@
 "use client";
 
-import { CERTIFICATIONS, HONORS } from "@/data/profile";
+import { CERTIFICATIONS, HONORS, PITCHES } from "@/data/profile";
 
 /**
  * Awards, programs and certifications. Education has its own section below.
@@ -9,17 +9,22 @@ import { CERTIFICATIONS, HONORS } from "@/data/profile";
  * underneath is where they are actually explained.
  */
 export default function Recognition() {
-  /* Duplicated so the strip can loop seamlessly, the animation translates by
-     exactly -50%, which lands the copy where the original started. */
-  const strip = [...HONORS, ...HONORS];
+  /* Every award on the site, pitch wins included. Duplicated so the strip can
+     loop seamlessly: the animation translates by exactly -50%, which lands the
+     copy where the original started. */
+  const names = [
+    ...HONORS.map((h) => h.name),
+    ...PITCHES.map((p) => `${p.venture}, ${p.competition ?? "award"} ${p.amount}`),
+  ];
+  const strip = [...names, ...names];
 
   return (
     <section className="rec" id="recognition">
       <div className="rec__ticker" aria-hidden="true">
         <div className="rec__track">
-          {strip.map((h, i) => (
-            <span key={`${h.name}-${i}`}>
-              {h.name}
+          {strip.map((name, i) => (
+            <span key={`${name}-${i}`}>
+              {name}
               <i>◆</i>
             </span>
           ))}
@@ -103,7 +108,10 @@ export default function Recognition() {
           display: flex;
           width: max-content;
           gap: 2.5rem;
-          animation: marquee 46s linear infinite;
+          animation: marquee 110s linear infinite;
+        }
+        .rec__ticker:hover .rec__track {
+          animation-play-state: paused;
         }
 
         .rec__track span {

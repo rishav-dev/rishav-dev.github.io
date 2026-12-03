@@ -28,8 +28,11 @@
 
     /* --- ink ------------------------------------------------------------- */
     --text: #f3f3f7;
-    --text-dim: rgb(243 243 247 / 0.58);
-    --text-faint: rgb(243 243 247 / 0.34);
+    /* Dim and faint were 0.58 and 0.34. Faint failed contrast for the small
+       labels it is mostly used on (about 2.8:1); at 0.52 it clears 4.5:1 on
+       --void, and dim moves up to keep the step between them. */
+    --text-dim: rgb(243 243 247 / 0.68);
+    --text-faint: rgb(243 243 247 / 0.52);
     --text-ghost: rgb(243 243 247 / 0.16);
 
     --line: rgb(255 255 255 / 0.08);
@@ -45,6 +48,8 @@
        everything lands on the same two colours. */
     --indigo: 98 88 255;
     --cyan: 34 217 255;
+    /* Indigo lifted for small text, where the full-strength one is too dark to read on --void. */
+    --indigo-soft: 150 140 255;
     --violet: var(--indigo);
     --magenta: var(--indigo);
     --lime: var(--cyan);
@@ -173,6 +178,31 @@
     outline: 2px solid rgb(var(--accent-2) / 0.9);
     outline-offset: 3px;
     border-radius: 4px;
+  }
+
+  /* The landmark a skip link lands on: focusable, but no ring around the whole page. */
+  main[tabindex="-1"]:focus {
+    outline: none;
+  }
+
+  /* First thing a keyboard reaches on every page. Hidden until focused. */
+  .skip {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 100;
+    padding: 0.7rem 1.1rem;
+    border-radius: 99px;
+    background: rgb(var(--cyan));
+    color: var(--void);
+    font-weight: 600;
+    font-size: 0.875rem;
+    transform: translateY(-160%);
+    transition: transform 0.25s var(--ease);
+  }
+  .skip:focus-visible {
+    transform: none;
+    outline-color: #fff;
   }
 
   ::-webkit-scrollbar {

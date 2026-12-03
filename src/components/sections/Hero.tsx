@@ -1,7 +1,8 @@
 "use client";
 
 import Field from "@/components/fx/Field";
-import { HERO, PERSON } from "@/data/profile";
+import { HERO, HERO_PROOF, PERSON } from "@/data/profile";
+import { RESUME } from "@/data/resume";
 import { splitChars } from "@/lib/reveal";
 
 /**
@@ -73,11 +74,14 @@ export default function Hero() {
         </p>
 
         <div className="hero__actions" data-reveal style={{ ["--reveal-delay" as string]: "760ms" }}>
-          <a className="btn btn--primary" href="#work">
-            <span>See the work</span>
+          <a className="btn btn--primary" href="#start">
+            <span>Start here</span>
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-              <path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M7 1v12M2 8l5 5 5-5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
+          </a>
+          <a className="btn" href={RESUME.pdf} download>
+            Resume (PDF)
           </a>
           <a className="btn" href={PERSON.linkedin} target="_blank" rel="noreferrer">
             LinkedIn
@@ -88,11 +92,11 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Where a decorative scroll hairline used to be. Three claims, each one
-          a link to the thing that backs it. If a number cannot be checked it
+      {/* Where a decorative scroll hairline used to be. Four claims, each one
+          a link to the page that backs it. If a number cannot be checked it
           does not belong in the first screen of a portfolio. */}
       <ul className="hero__proof" data-reveal style={{ ["--reveal-delay" as string]: "900ms" }}>
-        {HERO.proof.map((p) => (
+        {HERO_PROOF.map((p) => (
           <li key={p.label}>
             <a href={p.href}>
               <b>{p.value}</b>
@@ -259,18 +263,20 @@ export default function Hero() {
 
         /* Each one gets its own step of the same ramp the rest of the site
            uses, so the strip reads as a set rather than three loose numbers. */
-        .hero__proof li:nth-child(1) b {
+        .hero__proof li:nth-child(odd) b {
           color: rgb(var(--cyan));
         }
-        .hero__proof li:nth-child(2) b {
-          color: rgb(var(--amber));
-        }
-        .hero__proof li:nth-child(3) b {
-          color: rgb(var(--lime));
+        .hero__proof li:nth-child(even) b {
+          color: rgb(var(--indigo-soft, 150 140 255));
         }
 
         .hero__proof a:hover span {
           color: var(--text);
+        }
+        .hero__proof a:hover b {
+          text-decoration: underline;
+          text-decoration-thickness: 1px;
+          text-underline-offset: 0.18em;
         }
 
         @media (max-width: 640px) {

@@ -260,6 +260,7 @@
   function togglePause() { paused = !paused; $('btnPause').textContent = paused ? 'Resume' : 'Pause'; $('btnPause').classList.toggle('on', paused); }
   window.addEventListener('keydown', (e) => {
     if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName) && e.target.type !== 'range') return;
+    if (e.target.closest && e.target.closest('dialog, [role="dialog"]')) return; // the site search or the assistant is open
     if (e.code === 'Space') { e.preventDefault(); togglePause(); }
     else if (e.key === 'd') $('btnDock').click();
     else if (e.key === 'Enter') $('btnDispense').click();

@@ -6,21 +6,26 @@ import { KINNOVATION, PITCHES, PITCH_TOTAL } from "@/data/profile";
 /**
  * The pitch record.
  *
- * Three competitions, three cheques, and the same two names on all of them.
- * This sits inside the Kinnovation block rather than in the awards list because
- * a prize is only interesting next to the thing that won it, "second place,
- * $750" says nothing; "second place for a donation-matching platform, judged
- * against everything else in the room" says quite a lot.
+ * Six prizes and the same two names on all of them. This sits inside the
+ * Kinnovation block rather than in the awards list because a prize is only
+ * interesting next to the thing that won it.
  *
- * Every figure is read off the presentation cheque. Where a cheque names no
- * competition, CalendAI's does not, none is claimed.
+ * The three ProDose wins come with the photo of the check, which is the
+ * record: amount, date and competition are all readable on it.
  */
 export default function Pitches() {
+  const photos = PITCHES.filter((p) => p.photo);
+  const prodose = PITCHES.filter((p) => p.ventureSlug === "prodose").reduce(
+    (n, p) => n + Number(p.amount.replace(/[^0-9.]/g, "")),
+    0,
+  );
+
   return (
-    <section className="pitch" aria-labelledby="pitch-heading">
+    <section className="pitch" id="awards" aria-labelledby="pitch-heading">
       <header className="pitch__head" data-reveal>
+        <p className="t-label">Awards</p>
         <h3 className="pitch__title" id="pitch-heading">
-          Three pitch competitions.
+          {PITCHES.length} pitch wins.
         </h3>
         <p className="pitch__total">
           <b>
@@ -31,19 +36,52 @@ export default function Pitches() {
             <a href={KINNOVATION.cofounder.href} target="_blank" rel="noreferrer">
               {KINNOVATION.cofounder.name}
             </a>
-            . We pitch together every time.
+            . ProDose alone won ${prodose.toLocaleString("en-US")} in Fall 2026.
           </span>
         </p>
       </header>
 
+      {photos.length > 0 && (
+        <ul className="pitch__photos" aria-label="Photos of the ProDose award checks">
+          {photos.map((p, i) => (
+            <li
+              key={p.id}
+              data-reveal
+              style={{
+                ["--hue" as string]: `var(${p.hue})`,
+                ["--reveal-delay" as string]: `${i * 90}ms`,
+              }}
+            >
+              <a href={p.photo?.src} target="_blank" rel="noreferrer" className="pitch__shot">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={p.photo?.src}
+                  alt={p.photo?.alt}
+                  width={p.photo?.width}
+                  height={p.photo?.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <p>
+                <b>{p.amount}</b> {p.competition}
+                <span>
+                  {p.placing} · {p.dateLabel}
+                </span>
+              </p>
+            </li>
+          ))}
+        </ul>
+      )}
+
       <ol className="pitch__list">
         {PITCHES.map((p, i) => (
           <li
-            key={p.ventureSlug}
+            key={p.id}
             data-reveal
             style={{
               ["--hue" as string]: `var(${p.hue})`,
-              ["--reveal-delay" as string]: `${i * 90}ms`,
+              ["--reveal-delay" as string]: `${i * 70}ms`,
             }}
           >
             <article className="win">
@@ -85,6 +123,10 @@ export default function Pitches() {
           margin-bottom: 2.5rem;
         }
 
+        .pitch__head .t-label {
+          margin-bottom: 1rem;
+        }
+
         .pitch__title {
           font-family: var(--display);
           font-weight: 600;
@@ -122,6 +164,60 @@ export default function Pitches() {
         }
         .pitch__total a:hover {
           border-bottom-color: rgb(var(--magenta));
+        }
+
+        /* --- the photos -------------------------------------------------- */
+
+        .pitch__photos {
+          list-style: none;
+          margin: 0 0 2.5rem;
+          padding: 0;
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 1rem;
+        }
+        .pitch__shot {
+          display: block;
+          aspect-ratio: 16 / 9;
+          border-radius: 0.9rem;
+          overflow: hidden;
+          border: 1px solid var(--line);
+          background: var(--lift);
+          transition: border-color 0.3s var(--ease);
+        }
+        .pitch__shot:hover {
+          border-color: rgb(var(--hue) / 0.6);
+        }
+        .pitch__shot img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          transition: transform 0.6s var(--ease);
+        }
+        .pitch__shot:hover img {
+          transform: scale(1.03);
+        }
+        .pitch__photos p {
+          margin-top: 0.7rem;
+          font-size: 0.9375rem;
+          line-height: 1.45;
+          color: var(--text);
+        }
+        .pitch__photos p b {
+          color: rgb(var(--hue));
+          font-weight: 600;
+        }
+        .pitch__photos p span {
+          display: block;
+          margin-top: 0.2rem;
+          font-family: var(--mono);
+          font-size: 0.6875rem;
+          color: var(--text-faint);
+        }
+        @media (max-width: 760px) {
+          .pitch__photos {
+            grid-template-columns: 1fr;
+          }
         }
 
         /* --- the wins ---------------------------------------------------- */

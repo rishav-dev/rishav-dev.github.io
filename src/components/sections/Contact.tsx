@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { useChrome } from "@/components/chrome/SiteChrome";
 import { AVAILABILITY, KINNOVATION, PERSON } from "@/data/profile";
+import { RESUME } from "@/data/resume";
 
 /**
  * Contact, and the stack, and the footer.
@@ -13,7 +15,8 @@ import { AVAILABILITY, KINNOVATION, PERSON } from "@/data/profile";
  * The email is a real mailto and is set at display size, because the single
  * most common reason someone reaches the bottom of a portfolio is to find it.
  */
-export default function Contact({ onOpenConsole }: { onOpenConsole: () => void }) {
+export default function Contact() {
+  const { ask, find } = useChrome();
   return (
     <footer className="ct" id="contact">
       <div className="ct__light" aria-hidden="true">
@@ -35,13 +38,16 @@ export default function Contact({ onOpenConsole }: { onOpenConsole: () => void }
             </p>
 
             <div className="ct__actions" data-reveal style={{ ["--reveal-delay" as string]: "180ms" }}>
-              <Link className="btn btn--primary" href="/resume">
-                <span>Resumes</span>
+              <a className="btn btn--primary" href={RESUME.pdf} download>
+                <span>Resume (PDF)</span>
                 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M3 8h10M9 3l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="M8 2v9m0 0L4.5 7.5M8 11l3.5-3.5M2.5 13.5h11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
+              </a>
+              <Link className="btn" href="/resume/">
+                Resume page
               </Link>
-              <button className="btn" onClick={onOpenConsole}>
+              <button type="button" className="btn" onClick={() => ask()}>
                 Ask the assistant
               </button>
               <a className="btn" href={PERSON.linkedin} target="_blank" rel="noreferrer">
@@ -73,6 +79,10 @@ export default function Contact({ onOpenConsole }: { onOpenConsole: () => void }
             </a>
           </p>
           <p className="ct__colophon">
+            <button type="button" className="ct__find" onClick={() => find()}>
+              See everything on this site
+            </button>{" "}
+            ·{" "}
             <a
               href="https://github.com/rishav-dev/rishav-dev.github.io"
               target="_blank"
@@ -86,6 +96,15 @@ export default function Contact({ onOpenConsole }: { onOpenConsole: () => void }
       </div>
 
       <style jsx>{`
+        .ct__find {
+          color: var(--text-dim);
+          border-bottom: 1px solid rgb(255 255 255 / 0.2);
+          font: inherit;
+        }
+        .ct__find:hover {
+          color: rgb(var(--cyan));
+        }
+
         .ct {
           position: relative;
           padding-block: clamp(6rem, 14vh, 10rem) 3rem;

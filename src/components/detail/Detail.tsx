@@ -1,9 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
-import Console from "@/components/console/Console";
-import Nav from "@/components/chrome/Nav";
+import SiteChrome from "@/components/chrome/SiteChrome";
 import CountUp from "@/components/fx/CountUp";
 import { useReveal } from "@/lib/reveal";
 
@@ -39,27 +37,12 @@ export interface DetailProps {
  * lives here, and both come from the same entry in profile.ts.
  */
 export default function Detail(props: DetailProps) {
-  const [consoleOpen, setConsoleOpen] = useState(false);
   useReveal();
-
-  const openConsole = useCallback(() => setConsoleOpen(true), []);
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        setConsoleOpen((v) => !v);
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
 
   return (
     <>
-      <Nav onOpenConsole={openConsole} />
-
-      <main className="dt" style={{ ["--hue" as string]: `var(${props.hue})` }}>
+    <SiteChrome>
+      <main id="main" tabIndex={-1} className="dt" style={{ ["--hue" as string]: `var(${props.hue})` }}>
         <div className="dt__light" aria-hidden="true">
           <span
             className="bloom"
@@ -222,8 +205,7 @@ export default function Detail(props: DetailProps) {
           </nav>
         </div>
       </main>
-
-      <Console open={consoleOpen} onClose={() => setConsoleOpen(false)} />
+    </SiteChrome>
 
       <style jsx>{`
         .dt {

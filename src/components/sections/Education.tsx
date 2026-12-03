@@ -27,6 +27,7 @@ export default function Education() {
               </div>
               <p className="edu__field">
                 {d.credential} · {d.field}
+                {d.grade && <span className="edu__grade">{d.grade}</span>}
               </p>
               <p className="edu__note">{d.note}</p>
               <div className="edu__course">
@@ -45,6 +46,17 @@ export default function Education() {
       <style jsx>{`
         .edu {
           padding-block: clamp(3rem, 8vh, 5rem) clamp(6rem, 14vh, 11rem);
+        }
+
+        .edu__grade {
+          margin-left: 0.7rem;
+          padding: 0.15rem 0.5rem;
+          border-radius: 99px;
+          border: 1px solid rgb(var(--cyan) / 0.45);
+          color: rgb(var(--cyan));
+          font-family: var(--mono);
+          font-size: 0.6875rem;
+          white-space: nowrap;
         }
 
         .edu__head .t-section {

@@ -1,8 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import Console from "@/components/console/Console";
-import Nav from "@/components/chrome/Nav";
+import { useEffect } from "react";
+import SiteChrome from "@/components/chrome/SiteChrome";
 import { LAB_PAGES, type LabPage } from "@/lab/pages";
 import "./lab.css";
 
@@ -37,20 +36,6 @@ function loadScript(src: string): Promise<void> {
  * running behind the next page.
  */
 export default function LabShell({ page, html }: { page: LabPage; html: string }) {
-  const [consoleOpen, setConsoleOpen] = useState(false);
-  const openConsole = useCallback(() => setConsoleOpen(true), []);
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        setConsoleOpen((v) => !v);
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
-
   useEffect(() => {
     let cancelled = false;
     (async () => {
@@ -71,9 +56,8 @@ export default function LabShell({ page, html }: { page: LabPage; html: string }
 
   return (
     <>
-      <Nav onOpenConsole={openConsole} />
-
-      <main className="lp">
+      <SiteChrome>
+      <main id="main" tabIndex={-1} className="lp">
         <div className="shell lp__inner">
           <div className="lp__top">
             <a className="lp__back" href="/work/prodose/">
@@ -104,8 +88,7 @@ export default function LabShell({ page, html }: { page: LabPage; html: string }
           />
         </div>
       </main>
-
-      <Console open={consoleOpen} onClose={() => setConsoleOpen(false)} />
+      </SiteChrome>
 
       <style jsx>{`
         .lp {

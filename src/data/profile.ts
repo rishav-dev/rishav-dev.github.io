@@ -8,7 +8,7 @@
  * gone. They were real, but they were internal figures from private companies
  * with no public record, and a portfolio full of numbers nobody can verify is
  * worth less than a portfolio of repositories anyone can open. What is
- * left is code you can read, datasets you can download, cheques that were
+ * left is code you can read, datasets you can download, checks that were
  * photographed, and degrees that can be confirmed.
  *
  * Voice: first person, plain, no em dashes. Write it the way he would say it out loud.
@@ -45,18 +45,9 @@ export const HERO = {
   lines: ["Data, behavior,", "and better decisions."],
   kicker:
     "I'm pursuing an M.S. in Data Analytics & Computational Social Science at UMass Amherst, graduating " +
-    "in May 2027. My work spans analytics, research, product development, and behavioral data using " +
+    "in Fall 2027. My work spans analytics, research, product development, and behavioral data using " +
     "Python, SQL, R, Power BI, and statistical methods.",
   role: "Data Analytics · Business & Product Analytics · Applied Data Science",
-  /**
-   * The proof strip under the hero. Three claims, each one clickable through
-   * to the thing that backs it. Nothing goes here that cannot be checked.
-   */
-  proof: [
-    { value: "25,886", label: "posts and comments analyzed", href: "#projects" },
-    { value: "519", label: "safety documents across 10 universities", href: "#projects" },
-    { value: "$1,550", label: "in pitch competition awards", href: "#ventures" },
-  ],
 } as const;
 
 /* ==========================================================================
@@ -160,23 +151,29 @@ export const ROLES: Role[] = [
     order: 202609,
     place: "Amherst, MA",
     summary:
-      "Product manager for a smart medication dispenser in development, working with a five-person senior capstone team. There's a physics simulation of eight dispensing concepts you can try here.",
+      "Product manager for a smart medication dispenser, working with a five-person engineering capstone team. I built a physics simulator of eight dispensing designs, and you can try it here.",
     detail: [
-      "ProDose is a smart medication dispensing system in development, designed to automate scheduled " +
-        "dispensing of tablets and capsules. I lead product development with a five-person UMass Amherst " +
-        "Mechanical & Industrial Engineering senior capstone team.",
-      "I translate product requirements into design and prototype decisions, and coordinate CAD, " +
-        "3D-printed prototyping, testing, design refinement and manufacturability review. The site also " +
-        "has a design lab you can try: a physics simulation of eight dispensing concepts, with a test " +
-        "bench and a comparison of the concepts.",
+      "ProDose is a smart medication dispenser in development, designed to dispense scheduled tablets and " +
+        "capsules on its own. I lead product development with a five-person UMass Amherst Mechanical & " +
+        "Industrial Engineering senior capstone team.",
+      "Before anything got built, I wrote a physics simulator for eight dispensing designs and ran 2,067 " +
+        "simulated dispense trials, counting jams, double drops, missed pills and damaged pills. We used " +
+        "those results to compare the mechanisms and decide what to prototype. The whole design lab is on " +
+        "this site: the simulator, the test bench and the comparison.",
+      "Day to day, I turn product requirements and simulation results into decisions about the dispensing " +
+        "mechanism, sensing and verification, CAD, 3D-printed prototypes, testing, manufacturability and " +
+        "the user experience.",
+      "ProDose won $3,500 across three UMass competitions in Fall 2026: second place at the Food Innovation " +
+        "Challenge, second place at the Tech Challenge and third place at Minute Pitch.",
     ],
     did: [
-      "Lead product development for a smart medication dispenser",
-      "Translate requirements into design and prototype decisions",
-      "Coordinate CAD, 3D-printed prototyping, testing and design refinement",
-      "Manufacturability review with a five-person capstone team",
+      "Lead product development with a five-person engineering capstone team",
+      "Built a physics simulator for eight dispensing designs",
+      "Ran 2,067 simulated trials for jams, double drops, misses and damage",
+      "Turn requirements and test results into hardware decisions",
+      "$3,500 from three UMass competitions in Fall 2026",
     ],
-    stack: ["CAD", "3D printing", "Prototyping", "Product management"],
+    stack: ["Simulation", "Product management", "CAD", "3D printing", "Prototyping"],
     kind: "work",
     links: [
       { label: "Design lab", href: "/work/prodose/simulation/", kind: "demo" },
@@ -197,21 +194,22 @@ export const ROLES: Role[] = [
     end: "Apr 2026",
     order: 202505,
     place: "Menifee, CA",
-    summary: "Analyzed client and operational data, built KPI dashboards and supported digital strategy for a legal services firm.",
+    summary:
+      "Found where prospective clients dropped out of intake, built KPI dashboards and predictive models, and automated the firm's intake and reporting.",
     detail: [
-      "I analyzed client engagement, retention and conversion data to identify patterns and support " +
-        "business and digital strategy decisions.",
-      "I built KPI dashboards for marketing, operations and customer behavior, and developed predictive " +
-        "models to identify patterns and opportunities for targeted interventions.",
-      "I applied statistical and behavioral analysis to improve workflows, outreach and client-facing " +
-        "experiences, and evaluated the use of AI-enabled tools with an emphasis on transparency, trust " +
-        "and user needs.",
+      "Steve Fisher Consulting is a construction litigation consulting firm. I analyzed inquiry, engagement, " +
+        "retention and conversion data to find where prospective clients were dropping out of the intake " +
+        "process.",
+      "I built KPI dashboards for client acquisition and operations, and predictive models that flag matters " +
+        "likely to need attention earlier.",
+      "I also rebuilt the firm's website and automated the recurring intake, scheduling and reporting work " +
+        "that used to be done by hand.",
     ],
     did: [
-      "Analysis of client engagement, retention and conversion data",
-      "KPI dashboards for marketing, operations and customer behavior",
-      "Predictive models to identify patterns and opportunities",
-      "Evaluation of AI-enabled tools for transparency and user needs",
+      "Found where prospective clients dropped out of intake",
+      "KPI dashboards for client acquisition and operations",
+      "Predictive models to flag matters that need attention early",
+      "Rebuilt the website and automated intake, scheduling and reporting",
     ],
     stack: ["Python", "SQL", "Power BI", "Statistical analysis", "Predictive modeling"],
     kind: "work",
@@ -220,25 +218,27 @@ export const ROLES: Role[] = [
     slug: "simple-coaching",
     org: "Simple Coaching Inc.",
     title: "Digital Strategy & Analytics Consultant",
-    start: "Mar 2025",
+    start: "May 2025",
     end: "Aug 2025",
-    order: 202503,
-    place: "Boston, MA",
-    summary: "Used customer journey and performance data to support digital strategy for a wellness practice.",
+    order: 202504.5,
+    place: "Boston, MA (remote)",
+    summary:
+      "Kept working with a coaching and wellness business after the LISC Digital Growth Accelerator, on its analytics, website and customer experience.",
     detail: [
-      "I analyzed customer behavior and client journeys to improve service pages, digital strategy and " +
-        "the customer experience, and used SEO and performance analytics to evaluate traffic, " +
-        "engagement and conversion.",
-      "I worked with leadership on new service offerings, including wellness workshops and other client " +
-        "programs, and conducted digital audits that supported website improvements, content strategy " +
-        "and digital outreach.",
-      "I also helped develop internship roles for graphic design and social media support.",
+      "I first worked with Simple Coaching through the LISC Digital Growth Accelerator in spring 2025, where " +
+        "I received the Action Taker Award. After the program ended I kept working with them directly on " +
+        "digital strategy, analytics and the customer experience.",
+      "I analyzed customer journeys, website traffic, engagement and conversion data to find where people " +
+        "were getting stuck on the service pages and in outreach, and used SEO and performance data to decide " +
+        "which website changes and content to do first.",
+      "I also worked with leadership on how to position and roll out new offerings, including wellness " +
+        "workshops and client programs.",
     ],
     did: [
-      "Customer behavior and client journey analysis",
-      "SEO and performance analytics on traffic, engagement and conversion",
-      "Digital audits, website and content improvements",
-      "Input on new service offerings with leadership",
+      "Customer journey, traffic and conversion analysis",
+      "SEO and performance data to set website and content priorities",
+      "Positioning and rollout of new workshops and client programs",
+      "Action Taker Award from the LISC Digital Growth Accelerator",
     ],
     stack: ["SEO", "Analytics", "Customer journey analysis", "Content strategy"],
     kind: "work",
@@ -258,10 +258,8 @@ export const ROLES: Role[] = [
       "I collected and analyzed behavioral data during Applied Behavior Analysis sessions and used " +
         "client progress to inform session-level adjustments under clinical supervision.",
       "I implemented reinforcement schedules, prompt fading, task analysis and other evidence-based ABA " +
-        "interventions, and worked with caregivers and clinical staff to support consistency across home " +
-        "and community settings.",
-      "I used de-escalation and crisis-management techniques when needed, while maintaining HIPAA and " +
-        "organizational requirements.",
+        "interventions, and worked with caregivers and clinical staff while following HIPAA and the " +
+        "organization's requirements.",
     ],
     did: [
       "Behavioral data collection and session-level adjustments",
@@ -363,6 +361,8 @@ export interface Degree {
   place: string;
   note: string;
   coursework: string[];
+  /** Only where it appears on the resume too. */
+  grade?: string;
 }
 
 export const DEGREES: Degree[] = [
@@ -372,17 +372,21 @@ export const DEGREES: Degree[] = [
     credential: "M.S.",
     field: "Data Analytics & Computational Social Science",
     start: "Sep 2025",
-    end: "May 2027 (expected)",
+    end: "Dec 2027 (expected)",
     place: "Amherst, MA",
+    grade: "4.0 GPA",
     note:
-      "A program that combines data analytics with social science methods, including network analysis, " +
-      "experimental design and causal inference.",
+      "Graduate work in applied statistics, machine learning, computational social science, data " +
+      "visualization and quantitative research methods. I graduate in Fall 2027.",
     coursework: [
-      "Network analysis",
-      "Experimental design",
-      "Causal inference",
-      "Data visualization",
-      "Data collection and web scraping",
+      "Machine Learning for Social Scientists",
+      "Causal Inference",
+      "Text as Data",
+      "Network Inference",
+      "Quantitative Analysis",
+      "Data Science Fundamentals",
+      "Research Design",
+      "Social Media Analysis",
     ],
   },
   {
@@ -393,9 +397,8 @@ export const DEGREES: Degree[] = [
     start: "Jan 2024",
     end: "Sep 2024",
     place: "Austin, TX",
-    note: "An applied data science and business analytics program, completed while finishing at Virginia Tech.",
+    note: "An applied data science and business analytics program, which I finished alongside my last year at Virginia Tech.",
     coursework: [
-      "Python for Data Science",
       "Applied Statistics",
       "Exploratory Data Analysis",
       "Data Visualization",
@@ -403,6 +406,7 @@ export const DEGREES: Degree[] = [
       "Machine Learning",
       "Time Series Forecasting",
       "SQL & Database Management",
+      "Python for Data Science",
       "Model Tuning & Validation",
     ],
   },
@@ -415,7 +419,17 @@ export const DEGREES: Degree[] = [
     end: "May 2024",
     place: "Blacksburg, VA",
     note: "A psychology degree with a computer science minor.",
-    coursework: ["Programming in Java", "Software design and testing", "Data structures"],
+    coursework: [
+      "Software Design",
+      "Data Structures & Algorithms",
+      "Human-Computer Interaction",
+      "Computer Organization",
+      "Computational Thinking",
+      "Problem Solving in Computer Science",
+      "Statistics for Social Science",
+      "Discrete Mathematics",
+      "Calculus",
+    ],
   },
 ];
 
@@ -451,30 +465,34 @@ export interface Project {
   links?: { label: string; href: string }[];
   /** A working version people can open and use. */
   demo?: { label: string; href: string };
+  /** Year and month it ran, for the timeline. */
+  when: { from: string; to?: string };
 }
 
 export const PROJECTS: Project[] = [
   {
     slug: "senate-forecast-2026",
     name: "2026 U.S. Senate Forecast",
+    when: { from: "2026-09", to: "2026-10" },
     context: "UMass Amherst, Election Forecasting Group",
     year: "2026",
     result: { value: "79.5%", label: "chance Democrats win the Senate. They did." },
     summary:
-      "I built a forecast of all 35 U.S. Senate races on the 2026 ballot with three teammates for Dr. Brian Adler's election forecasting group at UMass. It gave Democrats a 79.5% chance of winning the Senate, they won it, and ours was the closest of the group's four models.",
+      "I built a forecast of all 35 U.S. Senate races on the 2026 ballot with three teammates for Dr. Brian Adler's election forecasting group at UMass. It gave Democrats a 79.5% chance of winning the Senate, they won it, it picked the winner in 33 of 35 races, and our team won the group's challenge.",
     detail: [
       "Isaiah Wood, Jake Wilkinson, Xiaowen Guo and I built this for the election forecasting group Dr. Adler " +
-        "started at UMass this fall. He published it on his Substack, The YIMBY Manifesto, as the first of " +
+        "started at UMass in Fall 2026. He published it on his Substack, The YIMBY Manifesto, as the first of " +
         "several Senate forecasts. Our final run on October 30 gave Democrats a 79.5% chance of controlling " +
-        "the Senate, and they won it. Two days after the election, Dr. Adler announced that our model came " +
-        "the closest of the four in the group.",
+        "the Senate, and they won it. It picked the winner in 33 of the 35 races. Two days after the " +
+        "election, Dr. Adler announced that our model came the closest of the four in the group, which made " +
+        "us the winning team.",
     ],
     stack: ["Python", "pandas", "NumPy", "SciPy", "statsmodels", "Monte Carlo simulation"],
     viz: "forecast",
     repo: "https://github.com/rishav-dev/senate-forecast-2026",
     metrics: [
       { value: "79.5%", label: "chance Democrats control the Senate" },
-      { value: "32 of 34", label: "called races where we picked the winner" },
+      { value: "33 of 35", label: "races where we picked the winner" },
       { value: "53", label: "most likely Democratic seats (80% range: 49 to 56)" },
       { value: "576", label: "polls, from 28 states" },
     ],
@@ -486,15 +504,17 @@ export const PROJECTS: Project[] = [
   {
     slug: "living-draft",
     name: "The Living Draft",
+    when: { from: "2026-11" },
     context: "HackUMass XIV",
     year: "2026",
     result: null,
     summary:
       "A private journal for your whole life that you can talk to. You say a memory from any age, in any order, and it keeps your words, works out roughly when it happened, notices who was there and files it in the right chapter. We built it at HackUMass XIV, and you can try it in your browser.",
     detail: [
-      "We built The Living Draft at HackUMass XIV. The idea is a journal for your whole life that you don't " +
-        "have to fill in from the beginning. You say or type a memory from any age, in any order, and it " +
-        "finds where it belongs.",
+      "I built The Living Draft with Kinjal Pandey at HackUMass XIV in November 2026, and I designed the " +
+        "journal and the way you search your memories. The idea is a journal for your whole life that you " +
+        "don't have to fill in from the beginning. You say or type a memory from any age, in any order, and " +
+        "it finds where it belongs.",
       "It keeps your exact words and also writes a cleaned-up version you'd want to read later. It works out " +
         "roughly when something happened without making up a date, so \"I was eight or nine\" stays a range " +
         "and \"I don't know when\" stays an open question. It notices who was there and what they were to " +
@@ -529,7 +549,7 @@ export const PROJECTS: Project[] = [
     ],
     table: {
       caption:
-        "How the rule-based engine did on a small, made-up, hand-labelled test set (docs/evaluation.md in the repo). It's a sanity check, not a benchmark.",
+        "How the rule-based engine did on a small, made-up, hand-labeled test set (docs/evaluation.md in the repo). It's a sanity check, not a benchmark.",
       head: ["Check", "Result", "Rate"],
       rows: [
         ["Memories placed at the right age", "17 of 17", "100%"],
@@ -543,6 +563,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "reddit-mental-health",
     name: "What People Say About Mental Health on Reddit",
+    when: { from: "2026-01", to: "2026-05" },
     context: "UMass Amherst",
     year: "2026",
     result: { value: "25,886", label: "posts and comments analyzed" },
@@ -578,6 +599,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "campus-safety-corpus",
     name: "Campus Safety Alerts Dataset",
+    when: { from: "2026-01", to: "2026-05" },
     context: "UMass Amherst, DACSS 758",
     year: "2026",
     result: { value: "519", label: "safety documents from 10 universities" },
@@ -614,6 +636,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "billboard-hot-100",
     name: "How Pop Music Changed, 2000 to 2023",
+    when: { from: "2025-09", to: "2025-12" },
     context: "UMass Amherst, DACSS 690S",
     year: "Fall 2025",
     result: { value: "24", label: "years of Billboard charts" },
@@ -641,6 +664,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "nim-agent",
     name: "Misere Nim Game Agent",
+    when: { from: "2026-05", to: "2026-08" },
     context: "UMass Amherst",
     year: "2026",
     result: { value: "0.82s", label: "search time per move" },
@@ -742,11 +766,11 @@ export const KINNOVATION = {
   role: "Co-founder",
   cofounder: { name: "Kinjal Pandey", href: "https://kinjalpandey.com/" },
   site: "https://kinnovationgroup.com",
-  line: "Seven ventures, from concept to prototype, and three pitch prizes, built with my co-founder Kinjal Pandey.",
+  line: "Seven ventures, from concept to prototype, and six pitch wins, built with my co-founder Kinjal Pandey.",
   body:
     "Kinnovation Group is what Kinjal Pandey and I work on outside our jobs and classes. We're not an " +
     "incubator or a consultancy. None of the ventures below is a launched product: each is labeled as a " +
-    "concept, a prototype or in development. The three pitch prizes were all won together.",
+    "concept, a prototype or in development. We won all six pitch prizes together.",
 } as const;
 
 export interface Venture {
@@ -767,6 +791,24 @@ export interface Venture {
 
 export const VENTURES: Venture[] = [
   {
+    slug: "prodose",
+    name: "ProDose",
+    line: "A smart medication dispenser in development.",
+    stage: "In development",
+    award: "$3,500 from three UMass competitions, Fall 2026",
+    featured: true,
+    body:
+      "ProDose is a smart medication dispenser in development that dispenses scheduled doses straight from " +
+      "the original bottles. I'm the product manager, working with a five-person UMass Amherst senior " +
+      "capstone team. I built the physics simulator we used to pick a dispensing design, and you can try it " +
+      "on this site.",
+    hue: "--cyan",
+    internal: [
+      { label: "Read more", href: "/work/prodose/" },
+      { label: "Try the simulator", href: "/work/prodose/simulation/simulator/" },
+    ],
+  },
+  {
     slug: "karnah",
     name: "Karnah",
     line: "An in-kind donation platform in development.",
@@ -774,10 +816,10 @@ export const VENTURES: Venture[] = [
     award: "$750, second place at UPitch Spring 2026",
     featured: true,
     body:
-      "Karnah is an in-kind donation platform in development. Planned features include AI-based checks " +
-      "of an item's condition and fair market value from photos, matching items with charities that need " +
-      "them, and an audit-ready tax receipt for donors. The goal is to reduce donations that charities " +
-      "cannot use.",
+      "Karnah is an in-kind donation platform in development that matches usable donated goods with what " +
+      "nonprofits actually need, and makes donations easier to trace. Through the MIT I-Corps Spark program " +
+      "we interviewed donors and nonprofits about where donations get stuck, and used what we heard to narrow " +
+      "the target market and the product requirements.",
     hue: "--indigo",
     href: "https://kinnovationgroup.com/karnah",
   },
@@ -786,7 +828,7 @@ export const VENTURES: Venture[] = [
     name: "CalendAI",
     line: "A scheduling app in development that adapts to changes in your day.",
     stage: "In development",
-    award: "$500, Apex Center for Entrepreneurs",
+    award: "$500 KickStart VT seed grant",
     featured: true,
     body:
       "CalendAI is a calendar app in development that aims to schedule based on behavioral modeling " +
@@ -796,47 +838,30 @@ export const VENTURES: Venture[] = [
     href: "https://kinnovationgroup.com/calendai",
   },
   {
-    slug: "measmi",
-    name: "MeAsmi",
-    line: "A planned platform for finding which therapies worked for children with similar symptoms.",
+    slug: "asmitrace",
+    name: "AsmiTrace",
+    line: "Research on using machine learning to match neurodivergent kids with therapies that worked for similar cases.",
     stage: "In development",
     featured: true,
     body:
-      "MeAsmi is a machine learning platform for neurodivergent support that is still in development. I " +
-      "co-led the interdisciplinary team exploring clustering and supervised methods to identify which " +
-      "therapies worked for children with similar symptoms. It is a planned product and has not been " +
-      "released.",
+      "AsmiTrace is an interdisciplinary project on how machine learning could support more individual " +
+      "approaches to neurodivergent care. We use clustering and supervised learning on behavioral data to " +
+      "look at how individual traits, the therapy chosen and the outcome relate, and whether similar cases " +
+      "point to useful options. It's research, not a released product.",
     hue: "--indigo",
     href: "https://kinnovationgroup.com/measmi",
   },
   {
-    slug: "prodose",
-    name: "ProDose",
-    line: "A smart medication dispenser in development.",
-    stage: "In development",
-    featured: true,
-    body:
-      "ProDose is a smart medication dispensing system in development, designed to automate scheduled " +
-      "dispensing of tablets and capsules. I'm the product manager, working with a five-person UMass " +
-      "Amherst senior capstone team on the physical design, CAD and 3D-printed prototypes. The site has " +
-      "a design lab that simulates eight dispensing concepts, which you can try.",
-    hue: "--cyan",
-    internal: [
-      { label: "Read more", href: "/work/prodose/" },
-      { label: "Try the simulation", href: "/work/prodose/simulation/simulator/" },
-    ],
-  },
-  {
     slug: "trendify",
     name: "Trendify AI",
-    line: "A concept for finding clips in your own photo and video library.",
+    line: "A concept for matching social media trends with clips already in your photo library.",
     stage: "Concept",
-    award: "$300, Minute Pitch winner",
+    award: "$300 Future Founder Startup Award, Minute Pitch",
     body:
       "Trendify AI is a concept with no working product yet. The idea is to track what is trending, " +
       "index a user's existing photo and video library, and match the two. The main technical challenge " +
       "would be finding the right few seconds inside tens of thousands of files.",
-    hue: "--indigo",
+    hue: "--cyan",
     /* No href on purpose. Trendify is the one venture with no page on
        kinnovationgroup.com yet, and a "Read more" that lands on a 404 is worse
        than no link at all. Add the URL here once the page is published. */
@@ -847,10 +872,10 @@ export const VENTURES: Venture[] = [
     line: "A nutrition app prototype that plans meals around your schedule and location.",
     stage: "Prototype",
     body:
-      "NutriNavigator is a nutrition guidance app prototype built in Dart and Flutter. Planned features " +
-      "focus on constraints rather than recommendations: what is healthy, open, affordable and close " +
-      "enough to reach in the time you have.",
-    hue: "--cyan",
+      "NutriNavigator is a nutrition guidance app prototype. I built the Flutter and Dart client. It plans " +
+      "around the things that actually get in the way of eating well: what is healthy, open, affordable and " +
+      "close enough to reach in the time you have.",
+    hue: "--indigo",
     href: "https://kinnovationgroup.com/nutri-navigator",
     repo: "https://github.com/rishav-dev/nutri-navigator-app",
   },
@@ -863,7 +888,7 @@ export const VENTURES: Venture[] = [
       "Witness is a concept and has not been built. The idea is to store witness accounts while they are " +
       "still fresh and release them only with consent from everyone involved, as a neutral evidence " +
       "vault rather than a reputation database.",
-    hue: "--indigo",
+    hue: "--cyan",
     href: "https://kinnovationgroup.com/witness-platform",
   },
 ];
@@ -871,13 +896,13 @@ export const VENTURES: Venture[] = [
 /* --------------------------------------------------------------------------
    Pitch wins
 
-   Every figure is read off the presentation cheque in the photograph: the
-   issuing centre, the amount, the date, and the competition name where the
-   cheque states one. The CalendAI cheque names no competition, so none is
-   claimed here.
+   Every figure is read off the presentation check in the photograph where
+   there is one: the amount, the date and the competition. Placings come from
+   the published results. Newest first.
    -------------------------------------------------------------------------- */
 
 export interface Pitch {
+  id: string;
   ventureSlug: string;
   venture: string;
   amount: string;
@@ -889,10 +914,73 @@ export interface Pitch {
   date: string;
   dateLabel: string;
   hue: string;
+  /** The check being handed over. */
+  photo?: { src: string; alt: string; width: number; height: number };
 }
 
 export const PITCHES: Pitch[] = [
   {
+    id: "prodose-food",
+    ventureSlug: "prodose",
+    venture: "ProDose",
+    amount: "$1,500",
+    placing: "Second place",
+    competition: "Food Innovation Challenge (Advanced)",
+    center: "Berthiaume Center for Entrepreneurship",
+    school: "Isenberg School of Management",
+    institution: "UMass Amherst",
+    date: "2026-11-19",
+    dateLabel: "November 2026",
+    hue: "--cyan",
+    photo: {
+      src: "/images/awards/prodose-food-innovation.webp",
+      alt: "ProDose receiving a $1,500 check for the Advanced track of the Food Innovation Challenge, November 19, 2026",
+      width: 836,
+      height: 471,
+    },
+  },
+  {
+    id: "prodose-tech",
+    ventureSlug: "prodose",
+    venture: "ProDose",
+    amount: "$1,500",
+    placing: "Second place",
+    competition: "Tech Challenge",
+    center: "Berthiaume Center for Entrepreneurship",
+    school: "Isenberg School of Management",
+    institution: "UMass Amherst",
+    date: "2026-11-19",
+    dateLabel: "November 2026",
+    hue: "--indigo",
+    photo: {
+      src: "/images/awards/prodose-tech-challenge.webp",
+      alt: "ProDose receiving a $1,500 check at the UMass Amherst Technology Challenge, November 19, 2026",
+      width: 1600,
+      height: 798,
+    },
+  },
+  {
+    id: "prodose-minute",
+    ventureSlug: "prodose",
+    venture: "ProDose",
+    amount: "$500",
+    placing: "Third place of 30",
+    competition: "Minute Pitch",
+    center: "Berthiaume Center for Entrepreneurship",
+    school: "Isenberg School of Management",
+    institution: "UMass Amherst",
+    date: "2026-10-13",
+    dateLabel: "October 2026",
+    hue: "--cyan",
+    photo: {
+      src: "/images/awards/prodose-minute-pitch.webp",
+      alt: "ProDose receiving a $500 check at the Minute Pitch competition, October 13, 2026",
+      width: 1255,
+      height: 697,
+    },
+  },
+  {
+    id: "karnah-upitch",
     ventureSlug: "karnah",
     venture: "Karnah",
     amount: "$750",
@@ -906,9 +994,11 @@ export const PITCHES: Pitch[] = [
     hue: "--indigo",
   },
   {
+    id: "trendify-minute",
     ventureSlug: "trendify",
     venture: "Trendify AI",
     amount: "$300",
+    placing: "Future Founder Startup Award",
     competition: "Minute Pitch",
     center: "Berthiaume Center for Entrepreneurship",
     school: "Isenberg School of Management",
@@ -918,9 +1008,12 @@ export const PITCHES: Pitch[] = [
     hue: "--cyan",
   },
   {
+    id: "calendai-kickstart",
     ventureSlug: "calendai",
     venture: "CalendAI",
     amount: "$500",
+    placing: "Seed grant",
+    competition: "KickStart VT",
     center: "Apex Center for Entrepreneurs",
     school: "Pamplin College of Business",
     institution: "Virginia Tech",
@@ -936,6 +1029,17 @@ export const PITCH_TOTAL = `$${PITCHES.reduce(
   0,
 ).toLocaleString("en-US")}`;
 
+/**
+ * The proof strip under the hero. Each claim links to the page that backs it,
+ * and nothing goes here that cannot be checked there.
+ */
+export const HERO_PROOF = [
+  { value: "33 of 35", label: "Senate races called right", href: "/projects/senate-forecast-2026/#how-it-did" },
+  { value: "2,067", label: "simulated dispenser trials", href: "/work/prodose/simulation/bench/" },
+  { value: PITCH_TOTAL, label: "in pitch competition awards", href: "/#awards" },
+  { value: "25,886", label: "Reddit posts and comments analyzed", href: "/projects/reddit-mental-health/" },
+];
+
 /* ==========================================================================
    Recognition
    ========================================================================== */
@@ -946,35 +1050,42 @@ export interface Honor {
   by: string;
   byHref?: string;
   year: string;
+  /** Year and month, for the timeline. */
+  date: string;
   prize?: string;
 }
 
-/** Individual recognition. The three pitch wins live in their own section. */
+/** Recognition outside the pitch wins, which live with the ventures. Newest first. */
 export const HONORS: Honor[] = [
   {
-    name: "The Action Taker Award",
-    body: "Awarded for leading the digital upgrades through the LISC Digital Growth Accelerator.",
-    by: "LISC Massachusetts and the IXL Center",
-    byHref: "https://www.lisc.org/massachusetts/",
-    year: "2025",
+    name: "Winning Team, Senate Forecast Challenge",
+    body:
+      "Our 2026 U.S. Senate forecast won the challenge in Dr. Brian Adler's election forecasting group at " +
+      "UMass Amherst. It came the closest of the four models and picked the winner in 33 of 35 races.",
+    by: "Dr. Brian Adler, UMass Amherst",
+    byHref: "https://yimbymanifesto.substack.com/p/the-first-of-several-us-senate-forecasts",
+    year: "2026",
+    date: "2026-11",
   },
   {
     name: "Entrepreneurs Accelerator Program",
     body:
-      "Selected for the Spring 2026 cohort (March to May 2026), a program of entrepreneurial training, " +
-      "mentorship and feedback for early-stage ventures.",
+      "Selected for the Spring 2026 cohort (March to May 2026), a program of business strategy, market " +
+      "positioning, mentorship and venture planning for early-stage ventures.",
     by: "Franklin County CDC",
     byHref: "https://www.fccdc.org/",
     year: "2026",
+    date: "2026-05",
   },
   {
-    name: "Closest Senate Forecast",
+    name: "The Action Taker Award",
     body:
-      "Our team's 2026 U.S. Senate forecast came the closest of the four models in Dr. Brian Adler's " +
-      "election forecasting group at UMass Amherst.",
-    by: "UMass Amherst Election Forecasting Group",
-    byHref: "https://yimbymanifesto.substack.com/p/the-first-of-several-us-senate-forecasts",
-    year: "2026",
+      "Awarded during the LISC Digital Growth Accelerator for carrying out the digital upgrades and analytics " +
+      "work for Simple Coaching, including the customer journey, website and digital strategy changes.",
+    by: "LISC Massachusetts and the IXL Center",
+    byHref: "https://www.lisc.org/massachusetts/",
+    year: "2025",
+    date: "2025-05",
   },
 ];
 
