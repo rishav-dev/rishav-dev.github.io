@@ -19,7 +19,7 @@ export const RESUME = {
     contact: [
       "Amherst, MA",
       "443-214-4881",
-      "rishavchakra@umass.edu",
+      "rishavchakravarty18@gmail.com",
       "linkedin.com/in/rishav-dsc",
       "github.com/rishav-dev",
       "rishavchakravarty.com",
