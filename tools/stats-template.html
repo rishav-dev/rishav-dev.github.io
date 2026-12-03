@@ -16,7 +16,8 @@
   .b2{width:380px;height:380px;left:44%;top:-140px;background:radial-gradient(circle,rgba(255,176,46,.24),transparent 68%)}
   .b3{width:380px;height:380px;right:-60px;bottom:-160px;background:radial-gradient(circle,rgba(178,255,62,.22),transparent 68%)}
   .cell{flex:1;padding-left:28px;border-left:1px solid rgba(255,255,255,.14)}
-  .cell:first-child{padding-left:0;border-left:0}
+  /* The blooms come first in the body, so :first-child never matched a cell. */
+  div.cell:first-of-type{padding-left:0;border-left:0}
   b{display:block;font-weight:600;font-size:58px;line-height:1;letter-spacing:-.045em}
   span{display:block;margin-top:12px;font-family:"IBM Plex Mono",monospace;font-size:13px;
        letter-spacing:.14em;text-transform:uppercase;color:rgba(243,243,247,.42)}
