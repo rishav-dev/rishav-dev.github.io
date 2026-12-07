@@ -462,11 +462,18 @@ export interface Project {
   demo?: { label: string; href: string };
   /** Year and month it ran, for the timeline. */
   when: { from: string; to?: string };
+  /** The three-line summary at the top of the project page. */
+  tldr: { problem: string; approach: string; result: string };
 }
 
 export const PROJECTS: Project[] = [
   {
     slug: "senate-forecast-2026",
+    tldr: {
+      problem: "Forecast all 35 U.S. Senate races on the 2026 ballot, and who would control the Senate.",
+      approach: "Weighted 576 polls, built a starting guess from past results, blended the two and ran 50,000 linked simulations in Python.",
+      result: "79.5% for Democratic control, and they won it. The winner in 33 of 35 races, and our team won the group’s challenge.",
+    },
     name: "2026 U.S. Senate Forecast",
     when: { from: "2026-09", to: "2026-10" },
     context: "UMass Amherst, Election Forecasting Group",
@@ -495,6 +502,11 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "living-draft",
+    tldr: {
+      problem: "Journals expect you to start at the beginning, but memories don’t come back in order.",
+      approach: "A rule-based TypeScript engine reads each memory for age, people and feelings, with an optional language model on top. Built with Kinjal Pandey.",
+      result: "A working app with a live demo. On a small test set, the engine placed 17 of 17 memories at the right age.",
+    },
     name: "The Living Draft",
     when: { from: "2026-11" },
     context: "HackUMass XIV",
@@ -551,6 +563,11 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "reddit-mental-health",
+    tldr: {
+      problem: "What do people talk about in online mental health communities, and do sentiment tools agree on it?",
+      approach: "Collected 10,360 posts and comments with the Reddit API, scored each three ways, trained three classifiers and ran BERTopic.",
+      result: "The methods disagree sharply: 70%, 41% and 22% negative. The classifiers reached 91.25% accuracy, and the biggest other topics were politics and social media.",
+    },
     name: "What People Say About Mental Health on Reddit",
     when: { from: "2026-01", to: "2026-05" },
     context: "UMass Amherst",
@@ -589,6 +606,11 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "campus-safety-corpus",
+    tldr: {
+      problem: "Every university publishes its crime alerts differently, so there’s no dataset you can compare across campuses.",
+      approach: "A scraper for each of ten schools, with retries, rate limits and a fallback to annual reports, recording the source of every row.",
+      result: "519 documents in one dataset, every row traceable to the page it came from.",
+    },
     name: "Campus Safety Alerts Dataset",
     when: { from: "2026-01", to: "2026-05" },
     context: "UMass Amherst, DACSS 758",
@@ -626,6 +648,11 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "billboard-hot-100",
+    tldr: {
+      problem: "How did pop music change from 2000 to 2023?",
+      approach: "Joined Billboard Hot 100 entries to Spotify audio features and built a guided scroll story in D3 and Three.js.",
+      result: "An interactive story with yearly trends, a 3D view of the audio features and artist pages.",
+    },
     name: "How Pop Music Changed, 2000 to 2023",
     when: { from: "2025-09", to: "2025-12" },
     context: "UMass Amherst, DACSS 690S",
@@ -654,6 +681,11 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "nim-agent",
+    tldr: {
+      problem: "Play misere Nim well with only one second per move.",
+      approach: "Iterative-deepening minimax with alpha-beta pruning, a transposition table and move ordering from an evaluation function written for misere play.",
+      result: "It always answers in time, stopping at 0.82 seconds with a safe move already worked out.",
+    },
     name: "Misere Nim Game Agent",
     when: { from: "2026-05", to: "2026-08" },
     context: "UMass Amherst",

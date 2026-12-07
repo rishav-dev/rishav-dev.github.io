@@ -266,6 +266,27 @@ chunks.push({
     `Anything on the site can be found with the search: press / on any page, or tap Menu on a phone.`,
 });
 
+chunks.push({
+  id: "skills-in-action",
+  title: "Skills you can see on the site",
+  tags: [
+    "sql", "pandas", "query", "queries", "dashboard", "dashboards", "power", "bi", "kpi", "a/b", "ab",
+    "test", "testing", "experiment", "regression", "monte", "carlo", "simulation", "statistics",
+    "nlp", "sentiment", "visualization", "charts", "prove", "evidence", "can", "skills", "methods",
+  ],
+  text:
+    `The site shows his methods working, not just listed. The "Methods, live" section on the home page runs ` +
+    `a Monte Carlo re-run of the 2026 Senate forecast (20,000 runs from the published state chances, with a ` +
+    `slider for how much states move together), a least-squares regression of forecast uncertainty on poll ` +
+    `counts, and a working A/B test calculator with a p-value, a 95% interval and the sample size needed. ` +
+    `Each project page has a dashboard counted from the files in its repository, and every chart has a ` +
+    `"Show the query" button with the SQL and the pandas that produce it. The Reddit project has an ` +
+    `interactive explorer of 10,360 scored items: on the same text, the transformer labels 69.8% negative, ` +
+    `VADER 40.5% and TextBlob 21.5%. The campus project has a heatmap of how far back each university's ` +
+    `archive goes. In Start here, a "Hiring for" switch points data analyst, product analyst and data ` +
+    `scientist recruiters to the strongest evidence for each role.`,
+});
+
 export const CORPUS: Chunk[] = chunks;
 
 /* ==========================================================================

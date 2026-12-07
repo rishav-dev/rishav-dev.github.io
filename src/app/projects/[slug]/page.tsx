@@ -39,7 +39,14 @@ export async function generateMetadata({
   return {
     title: project.name,
     description: project.summary,
-    openGraph: { title: project.name, description: project.summary },
+    /* Each project has its own preview image with its headline numbers,
+       made by tools/make-project-og.mjs. */
+    openGraph: {
+      title: project.name,
+      description: project.summary,
+      images: [{ url: `/og/${project.slug}.png`, width: 1200, height: 630, alt: `${project.name}, with its headline numbers` }],
+    },
+    twitter: { card: "summary_large_image", images: [`/og/${project.slug}.png`] },
   };
 }
 
@@ -72,6 +79,7 @@ export default async function ProjectDetail({
       metrics={project.metrics ?? (project.result ? [project.result] : [])}
       dashboard={DASHBOARDS[project.slug] ? <Dashboard data={DASHBOARDS[project.slug]} /> : undefined}
       did={project.did}
+      tldr={project.tldr}
       body={project.detail}
       table={project.table}
       stack={project.stack}

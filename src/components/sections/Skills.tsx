@@ -1,6 +1,7 @@
 "use client";
 
 import { STACK } from "@/data/profile";
+import { rolesFor } from "@/data/roles";
 
 /**
  * Skills, grouped the way a recruiter searches: the analytics methods first,
@@ -26,7 +27,9 @@ export default function Skills() {
               <h3>{g.label}</h3>
               <ul>
                 {g.items.map((item) => (
-                  <li key={item}>{item}</li>
+                  <li key={item} data-roles={rolesFor(item) || undefined}>
+                    {item}
+                  </li>
                 ))}
               </ul>
             </div>
@@ -80,7 +83,26 @@ export default function Skills() {
           gap: 0.5rem;
         }
 
+        /* With a role picked in Start here, its skills light up and the
+           rest step back. */
+        :global(:root[data-role="analyst"]) .skills__group li[data-roles~="analyst"],
+        :global(:root[data-role="product"]) .skills__group li[data-roles~="product"],
+        :global(:root[data-role="science"]) .skills__group li[data-roles~="science"] {
+          color: #050509;
+          background: rgb(var(--cyan));
+          border-color: transparent;
+        }
+        :global(:root[data-role="analyst"]) .skills__group li:not([data-roles~="analyst"]),
+        :global(:root[data-role="product"]) .skills__group li:not([data-roles~="product"]),
+        :global(:root[data-role="science"]) .skills__group li:not([data-roles~="science"]) {
+          opacity: 0.4;
+        }
         .skills__group li {
+          transition:
+            color 0.3s var(--ease),
+            background-color 0.3s var(--ease),
+            border-color 0.3s var(--ease),
+            opacity 0.3s var(--ease);
           font-size: 0.875rem;
           padding: 0.35rem 0.75rem;
           border-radius: 99px;

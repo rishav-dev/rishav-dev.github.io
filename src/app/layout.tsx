@@ -18,6 +18,7 @@ import "@fontsource/ibm-plex-mono/latin-400.css";
 import "@fontsource/ibm-plex-mono/latin-500.css";
 
 import "./globals.css";
+import StyledJsxRegistry from "@/components/StyleRegistry";
 
 const TITLE = `${PERSON.name} | Data Analytics, Applied Data Science & Product Analytics`;
 
@@ -126,7 +127,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
         />
         <div className="grain" aria-hidden="true" />
-        {children}
+        <StyledJsxRegistry>{children}</StyledJsxRegistry>
       </body>
     </html>
   );

@@ -180,10 +180,10 @@ export default function Finder({
       {...{ closedby: "any" }}
     >
       <div className="fd__head">
-        <h1 id="fd-title" className="fd__h">
+        <h2 id="fd-title" className="fd__h">
           Everything on this site
           <span>{SITE_INDEX.length} pages, demos and downloads</span>
-        </h1>
+        </h2>
         <form method="dialog">
           <button className="fd__close" aria-label="Close">
             esc

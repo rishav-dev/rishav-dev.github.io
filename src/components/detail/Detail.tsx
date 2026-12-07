@@ -23,6 +23,8 @@ export interface DetailProps {
   extra?: React.ReactNode;
   /** A data dashboard. Its headline tiles take the place of `metrics`. */
   dashboard?: React.ReactNode;
+  /** Problem, approach and result, in a line each. */
+  tldr?: { problem: string; approach: string; result: string };
   /** Previous/next within the same collection, for reading straight through. */
   siblings: { href: string; label: string; dir: "prev" | "next" }[];
   backHref: string;
@@ -120,6 +122,23 @@ export default function Detail(props: DetailProps) {
                 ),
               )}
             </div>
+          )}
+
+          {props.tldr && (
+            <dl className="dt__tldr" data-reveal>
+              {(
+                [
+                  ["Problem", props.tldr.problem],
+                  ["Approach", props.tldr.approach],
+                  ["Result", props.tldr.result],
+                ] as const
+              ).map(([k, v]) => (
+                <div key={k}>
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
           )}
 
           {props.dashboard}
@@ -428,6 +447,39 @@ export default function Detail(props: DetailProps) {
           line-height: 1;
           letter-spacing: -0.027em;
           color: rgb(var(--hue));
+        }
+        /* Problem, approach, result: three short columns a recruiter can
+           read before deciding whether to scroll. */
+        .dt__tldr {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 0.75rem;
+          margin: clamp(2rem, 5vh, 3rem) 0 0;
+        }
+        .dt__tldr > div {
+          padding: 1rem 1.1rem;
+          border-radius: 0.9rem;
+          border: 1px solid var(--line);
+          border-top: 2px solid rgb(var(--hue) / 0.7);
+          background: rgb(255 255 255 / 0.025);
+        }
+        .dt__tldr dt {
+          font-family: var(--mono);
+          font-size: 0.6875rem;
+          letter-spacing: 0.14em;
+          text-transform: uppercase;
+          color: rgb(var(--hue));
+        }
+        .dt__tldr dd {
+          margin: 0.45rem 0 0;
+          font-size: 0.9375rem;
+          line-height: 1.55;
+          color: var(--text);
+        }
+        @media (max-width: 760px) {
+          .dt__tldr {
+            grid-template-columns: 1fr;
+          }
         }
         .dt__metrics i {
           display: block;

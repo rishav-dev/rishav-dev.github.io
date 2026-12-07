@@ -5,6 +5,7 @@ import { useChrome } from "@/components/chrome/SiteChrome";
 import Scramble from "@/components/fx/Scramble";
 import PathLine from "@/components/sections/PathLine";
 import CommandBar from "@/components/sections/start/CommandBar";
+import RoleLens from "@/components/sections/start/RoleLens";
 import Glyph, { type GlyphKind } from "@/components/sections/start/Glyph";
 import TimeDial, { fmt, type Plan, type PlanStep, STOPS } from "@/components/sections/start/TimeDial";
 import { DEGREES, PERSON } from "@/data/profile";
@@ -139,6 +140,8 @@ export default function StartHere() {
             <CommandBar />
           </div>
         </div>
+
+        <RoleLens />
 
         <TimeDial index={stop} onIndex={setStop} plan={plan} />
 

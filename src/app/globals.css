@@ -109,6 +109,9 @@
   }
 
   html {
+    /* Space for the scrollbar is always reserved, so a page that grows
+       taller after it loads doesn't shove everything sideways. */
+    scrollbar-gutter: stable;
     background: var(--void);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;

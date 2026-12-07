@@ -1,6 +1,7 @@
 "use client";
 
 import CountUp from "@/components/fx/CountUp";
+import PrizeChart from "@/components/viz/PrizeChart";
 import { PITCHES, PITCH_TOTAL } from "@/data/profile";
 
 const WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
@@ -24,22 +25,27 @@ export default function Pitches() {
 
   return (
     <section className="pitch" id="awards" aria-labelledby="pitch-heading">
-      <header className="pitch__head" data-reveal>
-        <p className="t-label">Awards</p>
-        <h3 className="pitch__title" id="pitch-heading">
-          {WORDS[PITCHES.length] ?? PITCHES.length} pitch prizes.
-        </h3>
-        <p className="pitch__total">
-          <b>
-            <CountUp value={PITCH_TOTAL} duration={1800} />
-          </b>
-          <span>
-            in prize money at UMass Amherst and Virginia Tech, all of it won
-            with Kinjal. ProDose won ${prodose.toLocaleString("en-US")} of that
-            in Fall 2026.
-          </span>
-        </p>
-      </header>
+      <div className="pitch__top">
+        <header className="pitch__head" data-reveal>
+          <p className="t-label">Awards</p>
+          <h3 className="pitch__title" id="pitch-heading">
+            {WORDS[PITCHES.length] ?? PITCHES.length} pitch prizes.
+          </h3>
+          <p className="pitch__total">
+            <b>
+              <CountUp value={PITCH_TOTAL} duration={1800} />
+            </b>
+            <span>
+              in prize money at UMass Amherst and Virginia Tech, all of it won
+              with Kinjal. ProDose won ${prodose.toLocaleString("en-US")} of that
+              in Fall 2026.
+            </span>
+          </p>
+        </header>
+        <div data-reveal style={{ ["--reveal-delay" as string]: "120ms" }}>
+          <PrizeChart />
+        </div>
+      </div>
 
       {photos.length > 0 && (
         <ul className="pitch__photos" aria-label="Photos of the ProDose award checks">
@@ -118,9 +124,21 @@ export default function Pitches() {
           border-top: 1px solid var(--line);
         }
 
+        /* The headline on the left, the money over time on the right. */
+        .pitch__top {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+          gap: clamp(1.5rem, 4vw, 3rem);
+          align-items: end;
+          margin-bottom: 2.5rem;
+        }
+        @media (max-width: 900px) {
+          .pitch__top {
+            grid-template-columns: 1fr;
+          }
+        }
         .pitch__head {
           max-width: 46rem;
-          margin-bottom: 2.5rem;
         }
 
         .pitch__head .t-label {

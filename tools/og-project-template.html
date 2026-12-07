@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>project og</title>
+<style>
+  /* The link preview for each project page, 1200x630. Open it as
+     og-project-template.html?p=<slug>; tools/make-project-og.mjs renders every
+     project into public/og/<slug>.png. The numbers below match each
+     project's dashboard and write-up. */
+  @font-face {
+    font-family: "Inter Tight Variable";
+    src: url("./fonts/inter-tight.woff2") format("woff2-variations");
+    font-weight: 100 900;
+  }
+  @font-face {
+    font-family: "IBM Plex Mono";
+    src: url("./fonts/plex-mono.woff2") format("woff2");
+    font-weight: 500;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    padding: 64px 72px;
+    background: #050509;
+    color: #f3f3f7;
+    font-family: "Inter Tight Variable", system-ui, sans-serif;
+  }
+  .bloom { position: absolute; border-radius: 50%; filter: blur(80px); z-index: -1; }
+  .b1 { width: 560px; height: 560px; left: -160px; top: -220px; background: radial-gradient(circle, rgba(98,88,255,.45), transparent 68%); }
+  .b2 { width: 520px; height: 520px; right: -140px; bottom: -260px; background: radial-gradient(circle, rgba(34,217,255,.28), transparent 68%); }
+  .top { display: flex; justify-content: space-between; align-items: center; }
+  .eyebrow, .site { font-family: "IBM Plex Mono", monospace; font-size: 18px; letter-spacing: .16em; text-transform: uppercase; color: #22d9ff; }
+  .site { color: rgba(243,243,247,.55); letter-spacing: .08em; text-transform: none; }
+  h1 { margin-top: 48px; font-weight: 650; font-size: 76px; line-height: .98; letter-spacing: -.035em; max-width: 980px; }
+  .sub { margin-top: 20px; font-size: 26px; line-height: 1.35; color: rgba(243,243,247,.72); max-width: 900px; }
+  .kpis { margin-top: auto; display: flex; gap: 0; }
+  .kpi { flex: 1; padding-left: 28px; border-left: 1px solid rgba(255,255,255,.16); }
+  .kpi:first-child { padding-left: 0; border-left: 0; }
+  .kpi b { display: block; font-weight: 650; font-size: 54px; letter-spacing: -.03em; line-height: 1; }
+  .kpi:nth-child(1) b { color: #22d9ff; }
+  .kpi:nth-child(2) b { color: #968cff; }
+  .kpi:nth-child(3) b { color: #f3f3f7; }
+  .kpi span { display: block; margin-top: 10px; font-family: "IBM Plex Mono", monospace; font-size: 16px; letter-spacing: .08em; text-transform: uppercase; color: rgba(243,243,247,.55); }
+</style>
+</head>
+<body>
+  <span class="bloom b1"></span><span class="bloom b2"></span>
+  <div class="top"><p class="eyebrow" id="eyebrow"></p><p class="site">rishavchakravarty.com</p></div>
+  <h1 id="title"></h1>
+  <p class="sub" id="sub"></p>
+  <div class="kpis" id="kpis"></div>
+<script>
+  const P = {
+    "senate-forecast-2026": ["Election forecasting", "2026 U.S. Senate Forecast", "A four-person forecast of all 35 races for a UMass forecasting group. It won the group's challenge.", [["79.5%", "forecast chance of control"],["33 of 35", "races called right"], ["576", "polls weighted"]]],
+    "living-draft": ["HackUMass XIV", "The Living Draft", "A journal for your whole life that you can talk to, with a live demo you can try.", [["48", "sample memories"], ["17 of 17", "placed at the right age"], ["28", "feelings it can name"]]],
+    "reddit-mental-health": ["NLP and sentiment", "Mental Health on Reddit", "Three sentiment methods compared on the same 10,360 posts and comments, plus three classifiers.", [["10,360", "items scored"], ["91.25%", "classifier accuracy"], ["70 / 41 / 22%", "negative, by method"]]],
+    "campus-safety-corpus": ["Data collection", "Campus Safety Alerts Dataset", "A scraper for each of ten universities, combined into one dataset you can compare.", [["519", "documents"], ["10", "universities"], ["100%", "rows traceable"]]],
+    "billboard-hot-100": ["Data visualization", "How Pop Music Changed, 2000 to 2023", "A guided scroll story of the Billboard Hot 100 in D3 and Three.js.", [["3,397", "chart entries"], ["24", "years"], ["486", "with audio features"]]],
+    "nim-agent": ["Search and game AI", "Misere Nim Game Agent", "Minimax with alpha-beta pruning that always answers inside the one-second limit.", [["0.82 s", "search cutoff"], ["1.00 s", "server limit"], ["180 ms", "kept in reserve"]]],
+  };
+  const slug = new URLSearchParams(location.search).get("p") || "senate-forecast-2026";
+  const [eyebrow, title, sub, kpis] = P[slug];
+  document.getElementById("eyebrow").textContent = eyebrow;
+  document.getElementById("title").textContent = title;
+  document.getElementById("sub").textContent = sub;
+  const box = document.getElementById("kpis");
+  for (const [v, l] of kpis) {
+    const d = document.createElement("div");
+    d.className = "kpi";
+    const b = document.createElement("b");
+    b.textContent = v;
+    const s = document.createElement("span");
+    s.textContent = l;
+    d.append(b, s);
+    box.append(d);
+  }
+  window.__slugs = Object.keys(P);
+</script>
+</body>
+</html>

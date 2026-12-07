@@ -1,9 +1,14 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import Console from "@/components/console/Console";
-import Finder from "@/components/chrome/Finder";
 import Nav from "@/components/chrome/Nav";
+
+/* The assistant and the search carry the site's whole knowledge base and
+   search index, and most visits never open them. They load on their own:
+   quietly once the page is idle, or straight away when someone opens one. */
+const Console = dynamic(() => import("@/components/console/Console"), { ssr: false });
+const Finder = dynamic(() => import("@/components/chrome/Finder"), { ssr: false });
 
 interface Chrome {
   /** Open the assistant, optionally with a question already asked. */
@@ -32,6 +37,14 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
   const [seed, setSeed] = useState<string | null>(null);
   const [finderOpen, setFinderOpen] = useState(false);
   const [finderSeed, setFinderSeed] = useState("");
+  const [warm, setWarm] = useState(false);
+
+  useEffect(() => {
+    const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 2500));
+    const cancel = window.cancelIdleCallback ?? window.clearTimeout;
+    const id = idle(() => setWarm(true), { timeout: 4000 });
+    return () => cancel(id);
+  }, []);
 
   const ask = useCallback((question?: string) => {
     setFinderOpen(false);
@@ -71,8 +84,10 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
       </a>
       <Nav />
       {children}
-      <Console open={consoleOpen} seed={seed} onSeedUsed={() => setSeed(null)} onClose={() => setConsoleOpen(false)} />
-      <Finder open={finderOpen} initial={finderSeed} onClose={() => setFinderOpen(false)} onAsk={ask} />
+      {(warm || consoleOpen) && (
+        <Console open={consoleOpen} seed={seed} onSeedUsed={() => setSeed(null)} onClose={() => setConsoleOpen(false)} />
+      )}
+      {(warm || finderOpen) && <Finder open={finderOpen} initial={finderSeed} onClose={() => setFinderOpen(false)} onAsk={ask} />}
     </ChromeContext.Provider>
   );
 }
