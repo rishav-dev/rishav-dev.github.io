@@ -11,6 +11,7 @@ import Pipeline from "@/components/sections/Pipeline";
 import Work from "@/components/sections/Work";
 import Projects from "@/components/sections/Projects";
 import Skills from "@/components/sections/Skills";
+import Methods from "@/components/sections/Methods";
 import Repos from "@/components/sections/Repos";
 import Ventures from "@/components/sections/Ventures";
 import Recognition from "@/components/sections/Recognition";
@@ -67,6 +68,7 @@ export default function Home() {
         <Work />
         <Projects />
         <Skills />
+        <Methods />
         <Repos />
         <Ventures />
         <Recognition />

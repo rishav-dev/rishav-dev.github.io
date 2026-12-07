@@ -21,6 +21,8 @@ export interface DetailProps {
   table?: { caption: string; head: string[]; rows: (string | number)[][] };
   /** A project's own results or demo, shown after the write-up. */
   extra?: React.ReactNode;
+  /** A data dashboard. Its headline tiles take the place of `metrics`. */
+  dashboard?: React.ReactNode;
   /** Previous/next within the same collection, for reading straight through. */
   siblings: { href: string; label: string; dir: "prev" | "next" }[];
   backHref: string;
@@ -120,7 +122,9 @@ export default function Detail(props: DetailProps) {
             </div>
           )}
 
-          {props.metrics && props.metrics.length > 0 && (
+          {props.dashboard}
+
+          {!props.dashboard && props.metrics && props.metrics.length > 0 && (
             <ul className="dt__metrics" data-reveal>
               {props.metrics.map((m) => (
                 <li key={m.label}>

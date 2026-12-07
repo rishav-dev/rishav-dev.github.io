@@ -1,5 +1,6 @@
 "use client";
 
+import HeroSpark from "@/components/viz/HeroSpark";
 import Field from "@/components/fx/Field";
 import { HERO, HERO_PROOF, PERSON } from "@/data/profile";
 import { RESUME } from "@/data/resume";
@@ -102,6 +103,7 @@ export default function Hero() {
               <b>{p.value}</b>
               <span>{p.label}</span>
             </a>
+            <HeroSpark kind={p.spark} />
           </li>
         ))}
       </ul>

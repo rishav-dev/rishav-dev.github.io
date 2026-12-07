@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import Scramble from "@/components/fx/Scramble";
 import { TIMELINE_ITEMS, type IndexItem, type Lane } from "@/data/siteIndex";
 
 /**
@@ -167,6 +168,32 @@ export default function PathLine() {
     };
   }, []);
 
+  /* The marks grow in left to right, in date order, the first time the line
+     comes into view. "armed" hides them until then; "done" drops the entry
+     delays so hovering afterwards responds straight away. Without JavaScript
+     or with reduced motion the line is simply drawn. */
+  const [anim, setAnim] = useState<"armed" | "in" | "done" | null>(null);
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas || !window.matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
+    setAnim("armed");
+    let timer = 0;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        setAnim("in");
+        timer = window.setTimeout(() => setAnim("done"), 1500);
+      },
+      { threshold: 0.3 },
+    );
+    io.observe(canvas);
+    return () => {
+      io.disconnect();
+      window.clearTimeout(timer);
+    };
+  }, []);
+
   const now = toYear(nowYm) + 0.5 / 12;
   const { lanes, rows } = useMemo(() => place(now, ppu), [now, ppu]);
   const nowX = xOf(now);
@@ -206,6 +233,7 @@ export default function PathLine() {
           className="pl__canvas"
           ref={canvasRef}
           data-dim={active ? "" : undefined}
+          data-anim={anim ?? undefined}
           onMouseLeave={() => setActive(null)}
         >
           {/* The future, shaded, from now to graduation. */}
@@ -235,6 +263,7 @@ export default function PathLine() {
                       left: `${(p.x0 / W) * 100}%`,
                       width: `${((p.x1 - p.x0) / W) * 100}%`,
                       top: `calc(${p.row} * var(--row))`,
+                      ["--d" as string]: `${((p.x0 / W) * 0.6).toFixed(3)}s`,
                     }}
                   >
                     <a
@@ -276,22 +305,22 @@ export default function PathLine() {
 
       <div className="pl__readout" aria-live="polite">
         {shown ? (
-          <>
+          <div className="pl__ro" key={shown.item.id}>
             <p className="pl__kicker">
-              {LANES.find((l) => l.key === shown.lane)?.label} · {dates(shown)}
+              <Scramble text={`${LANES.find((l) => l.key === shown.lane)?.label} · ${dates(shown)}`} duration={260} />
             </p>
             <p className="pl__title">{shown.item.title}</p>
             <p className="pl__text">{shown.item.text}</p>
-          </>
+          </div>
         ) : (
-          <>
+          <div className="pl__ro" key="idle">
             <p className="pl__kicker">2021 to Fall 2027</p>
             <p className="pl__title">Pick any mark on the line.</p>
             <p className="pl__text">
               The years before 2025 are squeezed so the last two, where most of this happened, have room. The shaded part
               is what&rsquo;s next: finishing the M.S. in Fall 2027.
             </p>
-          </>
+          </div>
         )}
       </div>
 
@@ -600,6 +629,74 @@ export default function PathLine() {
           -webkit-box-orient: vertical;
           overflow: hidden;
         }
+        /* --- entry ----------------------------------------------------- */
+        @media (prefers-reduced-motion: no-preference) {
+          .pl__canvas[data-anim="armed"] .pl__mark {
+            scale: 0 1;
+          }
+          /* Bars grow from their start date; diamonds pop from their centre. */
+          .pl__canvas[data-anim] .pl__mark:not(.pl__mark--point) {
+            transform-origin: left center;
+          }
+          .pl__canvas[data-anim="armed"] .pl__mark--point {
+            scale: 0;
+          }
+          .pl__canvas[data-anim="armed"] :is(.pl__name, .pl__out) {
+            opacity: 0;
+          }
+          .pl__canvas[data-anim="armed"] .pl__future {
+            clip-path: inset(0 100% 0 0);
+          }
+          .pl__canvas[data-anim="in"] .pl__mark {
+            transition:
+              scale 0.5s var(--ease) var(--d),
+              opacity 0.25s var(--ease),
+              transform 0.25s var(--ease),
+              box-shadow 0.25s var(--ease);
+          }
+          .pl__canvas[data-anim="in"] :is(.pl__name, .pl__out) {
+            transition: opacity 0.35s var(--ease) calc(var(--d) + 0.25s);
+          }
+          .pl__canvas[data-anim="in"] .pl__future {
+            transition: clip-path 0.9s var(--ease) 0.55s;
+          }
+          .pl__canvas[data-anim="in"] .pl__now::after {
+            animation: pl-ping 1.1s ease-out 0.75s 2;
+          }
+          .pl__ro {
+            animation: pl-ro 0.24s var(--ease) both;
+          }
+        }
+        .pl__future {
+          clip-path: inset(0 0 0 0);
+        }
+        /* A dot at the top of the "now" line, which pings twice as the
+           line finishes drawing. */
+        .pl__now::after {
+          content: "";
+          position: absolute;
+          top: -3px;
+          left: -4px;
+          width: 7px;
+          height: 7px;
+          border-radius: 50%;
+          background: rgb(var(--cyan));
+        }
+        @keyframes pl-ping {
+          from {
+            box-shadow: 0 0 0 0 rgb(var(--cyan) / 0.7);
+          }
+          to {
+            box-shadow: 0 0 0 12px rgb(var(--cyan) / 0);
+          }
+        }
+        @keyframes pl-ro {
+          from {
+            opacity: 0;
+            translate: 0 6px;
+          }
+        }
+
         /* Narrow screens fit fewer words per line, so allow more lines
            instead of cutting the sentence off. */
         @media (max-width: 700px) {

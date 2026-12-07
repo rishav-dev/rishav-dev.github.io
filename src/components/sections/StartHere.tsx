@@ -1,100 +1,180 @@
 "use client";
 
+import { useMemo, useRef, useState } from "react";
 import { useChrome } from "@/components/chrome/SiteChrome";
+import Scramble from "@/components/fx/Scramble";
 import PathLine from "@/components/sections/PathLine";
+import CommandBar from "@/components/sections/start/CommandBar";
+import Glyph, { type GlyphKind } from "@/components/sections/start/Glyph";
+import TimeDial, { fmt, type Plan, type PlanStep, STOPS } from "@/components/sections/start/TimeDial";
 import { DEGREES, PERSON } from "@/data/profile";
 import { RESUME } from "@/data/resume";
 import { SITE_INDEX } from "@/data/siteIndex";
 import { useAskKey } from "@/lib/keys";
+import { useSpotlight } from "@/lib/spotlight";
 
-const READS = [
+interface Read {
+  id: string;
+  href: string;
+  title: string;
+  text: string;
+  /** Reading time in minutes, from the word count. */
+  min: number;
+  after?: string;
+  glyph: GlyphKind;
+}
+
+const READS: Read[] = [
   {
+    id: "senate",
     href: "/projects/senate-forecast-2026/",
     title: "The 2026 Senate forecast",
     text: "How four of us forecast all 35 races. We got 33 right and won the group’s challenge.",
-    time: "8 min read",
+    min: 8,
+    glyph: "senate",
   },
   {
+    id: "prodose",
     href: "/work/prodose/",
     title: "ProDose",
     text: "The medication dispenser I’m product manager for, and the simulator we used to pick its design.",
-    time: "1 min read, then try the simulator",
+    min: 1,
+    after: "then try the simulator",
+    glyph: "pill",
   },
   {
+    id: "living",
     href: "/projects/living-draft/",
     title: "The Living Draft",
     text: "A life journal you can talk to, built at HackUMass XIV, with screenshots and a live demo.",
-    time: "3 min read",
+    min: 3,
+    glyph: "threads",
   },
   {
+    id: "reddit",
     href: "/projects/reddit-mental-health/",
     title: "Mental health on Reddit",
     text: "More than 10,000 posts and comments. After mental health itself, the biggest topics were politics and social media.",
-    time: "1 min read",
+    min: 1,
+    glyph: "curves",
   },
 ];
 
+/* What to read first when time is short: the short version, then the
+   forecast, then the rest in order of how much they show. */
+const PRIORITY: PlanStep[] = [
+  { id: "short", label: "The short version", min: 0.5, href: "#sh-short" },
+  ...["senate", "living", "prodose", "reddit"].map((id) => {
+    const r = READS.find((x) => x.id === id) as Read;
+    return { id, label: r.title.replace(/^The 2026 /, ""), min: r.min, href: r.href };
+  }),
+];
+
+/** Fill the time in priority order, skipping anything that doesn't fit. */
+function makePlan(budget: number): Plan {
+  let left = budget;
+  const steps: PlanStep[] = [];
+  for (const s of PRIORITY) {
+    if (s.min <= left + 1e-9) {
+      steps.push(s);
+      left -= s.min;
+    }
+  }
+  return { steps, used: budget - left, play: left >= 3 ? left : 0 };
+}
+
 const TRY = SITE_INDEX.filter((i) => i.group === "Try something");
+const TRY_GLYPH: Record<string, GlyphKind> = {
+  "try-simulator": "wheel",
+  "try-living-draft": "wave",
+  "try-forecast": "sort",
+  "try-bench": "bench",
+};
 
 /**
  * Start here.
  *
  * The site has a lot on it, and most of the best parts are a click or two
- * deep. This section is the way in: the short version for someone with thirty
- * seconds, four write-ups for someone with a few minutes, the things you can
- * actually run, and a timeline of everything that doubles as a map.
+ * deep. This section is the way in: one box that searches or asks, a dial
+ * that turns the time you have into a reading order, the short version, the
+ * write-ups and the things you can run, and a timeline of everything that
+ * doubles as a map.
  */
 export default function StartHere() {
-  const { ask, find } = useChrome();
+  const { ask } = useChrome();
   const askKey = useAskKey();
   const umass = DEGREES[0];
+  const root = useRef<HTMLElement>(null);
+  const [stop, setStop] = useState(2);
+  const plan = useMemo(() => makePlan(STOPS[stop]), [stop]);
+  const order = useMemo(() => new Map(plan.steps.map((s, n) => [s.id, n + 1])), [plan]);
+  useSpotlight(root);
+
+  const badge = (n: number | undefined) => (
+    <span className="sh-n" data-on={n ? "" : undefined} aria-hidden="true">
+      {n ?? ""}
+    </span>
+  );
 
   return (
-    <section className="sh" id="start" aria-labelledby="sh-title">
+    <section className="sh" id="start" aria-labelledby="sh-title" ref={root}>
       <div className="shell">
-        <header className="sh__head" data-reveal>
-          <p className="t-label">Start here</p>
-          <h2 className="t-section" id="sh-title">
-            There&rsquo;s a lot here.
-            <br />
-            Here&rsquo;s where to look.
-          </h2>
-          <p className="t-body sh__intro">
-            Pick whatever fits the time you have. You can also press{" "}
-            <button type="button" className="sh__kbd" onClick={() => find()} aria-label="Open the site search">
-              /
-            </button>{" "}
-            anywhere to search everything on the site, or{" "}
-            <button type="button" className="sh__inline" onClick={() => ask()}>
-              ask the assistant
-            </button>{" "}
-            a question.
-          </p>
-        </header>
+        <div className="sh__top">
+          <header className="sh__head" data-reveal>
+            <p className="t-label">
+              <Scramble text="Start here" />
+            </p>
+            <h2 className="t-section" id="sh-title">
+              There&rsquo;s a lot here.
+              <br />
+              <span className="sh__grad">Here&rsquo;s where to look.</span>
+            </h2>
+            <p className="t-body sh__intro">
+              Set how much time you have and it&rsquo;ll line up what to read
+              first. Or search for something specific.
+            </p>
+          </header>
+
+          <div data-reveal style={{ ["--reveal-delay" as string]: "120ms" }}>
+            <CommandBar />
+          </div>
+        </div>
+
+        <TimeDial index={stop} onIndex={setStop} plan={plan} />
 
         <div className="sh__grid">
           {/* --- 30 seconds --------------------------------------------- */}
-          <article className="sh__col" data-reveal>
+          <article className="sh__col sh-spot" id="sh-short" data-reveal data-lit={order.has("short") ? "" : undefined}>
+            {badge(order.get("short"))}
             <p className="sh__time">
-              <span>30 seconds</span>{" "}The short version
+              <Scramble text="30 seconds" />
+              The short version
             </p>
             <dl className="sh__facts">
               <div>
-                <dt>Studying</dt>
+                <dt>
+                  <Scramble text="Studying" delay={80} />
+                </dt>
                 <dd>
                   {umass.credential} {umass.field}, UMass Amherst. Graduating Fall 2027{umass.grade ? `, ${umass.grade}` : ""}.
                 </dd>
               </div>
               <div>
-                <dt>Doing now</dt>
+                <dt>
+                  <Scramble text="Doing now" delay={160} />
+                </dt>
                 <dd>Product manager for ProDose, a smart medication dispenser built with a UMass engineering capstone team.</dd>
               </div>
               <div>
-                <dt>Lately</dt>
+                <dt>
+                  <Scramble text="Lately" delay={240} />
+                </dt>
                 <dd>My team&rsquo;s Senate forecast won the UMass forecasting group&rsquo;s challenge, and ProDose won $3,500 in three competitions.</dd>
               </div>
               <div>
-                <dt>Looking for</dt>
+                <dt>
+                  <Scramble text="Looking for" delay={320} />
+                </dt>
                 <dd>Internships and co-ops in data, business and product analytics, applied data science and research.</dd>
               </div>
             </dl>
@@ -109,47 +189,69 @@ export default function StartHere() {
           </article>
 
           {/* --- a few minutes ----------------------------------------- */}
-          <article className="sh__col" data-reveal style={{ ["--reveal-delay" as string]: "90ms" }}>
+          <article className="sh__col sh-spot" data-reveal style={{ ["--reveal-delay" as string]: "90ms" }}>
             <p className="sh__time">
-              <span>A few minutes</span>{" "}Read one write-up
+              <Scramble text="A few minutes" />
+              Read one write-up
             </p>
-            <ul className="sh__reads">
-              {READS.map((r) => (
-                <li key={r.href}>
-                  <a href={r.href}>
-                    <strong>{r.title}</strong>
-                    <span className="sh__readText">{r.text}</span>
-                    <em>{r.time} &rarr;</em>
-                  </a>
-                </li>
-              ))}
+            <ul className="sh__list">
+              {READS.map((r) => {
+                const n = order.get(r.id);
+                return (
+                  <li key={r.id} data-lit={n ? "" : undefined}>
+                    <a className="sh-row gl-host" href={r.href}>
+                      <Glyph kind={r.glyph} />
+                      <span className="sh-row__body">
+                        <strong>{r.title}</strong>
+                        <span className="sh-row__text">{r.text}</span>
+                        <em>{`${fmt(r.min)} read${r.after ? `, ${r.after}` : ""} →`}</em>
+                      </span>
+                      {badge(n)}
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           </article>
 
           {/* --- try something ------------------------------------------ */}
-          <article className="sh__col" data-reveal style={{ ["--reveal-delay" as string]: "180ms" }}>
+          <article
+            className="sh__col sh-spot"
+            id="sh-try"
+            data-reveal
+            data-lit={plan.play ? "" : undefined}
+            style={{ ["--reveal-delay" as string]: "180ms" }}
+          >
             <p className="sh__time">
-              <span>Got longer?</span>{" "}Try something
+              <Scramble text="Got longer?" />
+              Try something
             </p>
-            <ul className="sh__try">
+            <ul className="sh__list">
               {TRY.map((t) => (
-                <li key={t.id}>
+                <li key={t.id} data-lit={plan.play ? "" : undefined}>
                   <a
+                    className="sh-row gl-host"
                     href={t.href}
                     target={t.external ? "_blank" : undefined}
                     rel={t.external ? "noreferrer" : undefined}
                   >
-                    <span className="sh__tag">{t.tag}</span>
-                    <strong>{t.title}</strong>
-                    <span className="sh__readText">{t.text}</span>
+                    <Glyph kind={TRY_GLYPH[t.id] ?? "bench"} />
+                    <span className="sh-row__body">
+                      <span className="sh__tag">{t.tag}</span>
+                      <strong>{t.title}</strong>
+                      <span className="sh-row__text">{t.text}</span>
+                    </span>
                   </a>
                 </li>
               ))}
-              <li>
-                <button type="button" onClick={() => ask()}>
-                  <span className="sh__tag">{askKey}</span>
-                  <strong>Ask the assistant anything</strong>
-                  <span className="sh__readText">It answers from what&rsquo;s on this site and says when it doesn&rsquo;t know.</span>
+              <li data-lit={plan.play ? "" : undefined}>
+                <button type="button" className="sh-row gl-host" onClick={() => ask()}>
+                  <Glyph kind="ask" />
+                  <span className="sh-row__body">
+                    <span className="sh__tag">{askKey}</span>
+                    <strong>Ask the assistant anything</strong>
+                    <span className="sh-row__text">It answers from what&rsquo;s on this site and says when it doesn&rsquo;t know.</span>
+                  </span>
                 </button>
               </li>
             </ul>
@@ -166,52 +268,79 @@ export default function StartHere() {
           padding-block: clamp(5rem, 12vh, 9rem) clamp(4rem, 10vh, 7rem);
           border-top: 1px solid var(--line);
         }
-        .sh__head {
-          max-width: 46rem;
+
+        .sh__top {
+          display: grid;
+          grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+          gap: clamp(2rem, 5vw, 5rem);
+          align-items: end;
         }
         .sh__head .t-section {
           margin-top: 1.25rem;
         }
+        .sh__grad {
+          background: linear-gradient(100deg, rgb(var(--text-rgb, 243 243 247)) 0%, rgb(var(--cyan)) 55%, rgb(var(--indigo-soft)) 100%);
+          -webkit-background-clip: text;
+          background-clip: text;
+          color: transparent;
+        }
         .sh__intro {
           margin-top: 1.5rem;
+          max-width: 34rem;
         }
-        .sh__kbd {
-          display: inline-grid;
-          place-items: center;
-          min-width: 1.6em;
-          padding: 0 0.35em;
-          border-radius: 6px;
-          border: 1px solid var(--line-strong);
-          background: rgb(255 255 255 / 0.05);
-          font-family: var(--mono);
-          font-size: 0.875em;
-          color: var(--text);
-          vertical-align: 0.05em;
-          transition: border-color 0.3s var(--ease);
-        }
-        .sh__kbd:hover {
-          border-color: rgb(var(--cyan) / 0.6);
-        }
-        .sh__inline {
-          color: var(--text);
-          border-bottom: 1px solid rgb(var(--cyan) / 0.6);
-          transition: color 0.3s var(--ease);
-        }
-        .sh__inline:hover {
-          color: rgb(var(--cyan));
+        @media (max-width: 960px) {
+          .sh__top {
+            grid-template-columns: 1fr;
+            align-items: start;
+          }
         }
 
-        /* The short version runs the full width on top, the two lists sit
-           side by side under it. Three equal columns left a tall empty gap
-           in the short version, which has less in it than the lists. */
+        /* --- the pointer light ------------------------------------------- */
+        /* A soft glow inside the card and a brighter rim on its border, both
+           centred on the pointer. Hover only, and purely decoration. */
+        .sh-spot {
+          position: relative;
+          isolation: isolate;
+        }
+        .sh-spot::before,
+        .sh-spot::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          border-radius: inherit;
+          pointer-events: none;
+          opacity: 0;
+          transition: opacity 0.35s var(--ease);
+        }
+        .sh-spot::before {
+          z-index: -1;
+          background: radial-gradient(26rem circle at var(--mx, 50%) var(--my, 0%), rgb(var(--cyan) / 0.09), transparent 60%);
+        }
+        .sh-spot::after {
+          padding: 1px;
+          background: radial-gradient(14rem circle at var(--mx, 50%) var(--my, 0%), rgb(var(--cyan) / 0.85), transparent 65%);
+          -webkit-mask:
+            linear-gradient(#000 0 0) content-box,
+            linear-gradient(#000 0 0);
+          -webkit-mask-composite: xor;
+          mask:
+            linear-gradient(#000 0 0) content-box,
+            linear-gradient(#000 0 0);
+          mask-composite: exclude;
+        }
+        @media (hover: hover) and (pointer: fine) {
+          .sh-spot:hover::before,
+          .sh-spot:hover::after {
+            opacity: 1;
+          }
+        }
+
+        /* --- cards ------------------------------------------------------- */
         .sh__grid {
-          margin-top: clamp(2.5rem, 6vh, 4rem);
+          margin-top: 1rem;
           display: grid;
           grid-template-columns: repeat(2, minmax(0, 1fr));
           gap: 1rem;
-        }
-        .sh__col:first-child {
-          grid-column: 1 / -1;
         }
         .sh__col {
           display: flex;
@@ -220,6 +349,13 @@ export default function StartHere() {
           border: 1px solid var(--line);
           border-radius: var(--radius);
           background: linear-gradient(180deg, rgb(255 255 255 / 0.035), rgb(255 255 255 / 0.01));
+          transition: border-color 0.3s var(--ease);
+        }
+        .sh__col:first-child {
+          grid-column: 1 / -1;
+        }
+        .sh__col[data-lit] {
+          border-color: rgb(var(--cyan) / 0.28);
         }
         .sh__time {
           display: flex;
@@ -230,13 +366,44 @@ export default function StartHere() {
           font-size: 1.25rem;
           letter-spacing: -0.015em;
         }
-        .sh__time span {
+        .sh__time > span {
           font-family: var(--mono);
           font-weight: 500;
           font-size: 0.6875rem;
           letter-spacing: 0.18em;
           text-transform: uppercase;
           color: rgb(var(--cyan));
+        }
+
+        /* The step number from the plan, in the corner of what it points at. */
+        .sh-n {
+          position: absolute;
+          top: 0.9rem;
+          right: 0.9rem;
+          z-index: 2;
+          display: grid;
+          place-items: center;
+          width: 1.6rem;
+          height: 1.6rem;
+          border-radius: 50%;
+          font-family: var(--mono);
+          font-size: 0.75rem;
+          font-weight: 500;
+          color: #050509;
+          background: rgb(var(--cyan));
+          box-shadow: 0 0 16px rgb(var(--cyan) / 0.55);
+          opacity: 0;
+          scale: 0.4;
+          transition:
+            opacity 0.2s var(--ease),
+            scale 0.2s var(--ease);
+        }
+        .sh-n[data-on] {
+          opacity: 1;
+          scale: 1;
+          transition:
+            opacity 0.2s var(--ease),
+            scale 0.35s var(--ease-spring);
         }
 
         .sh__facts {
@@ -266,59 +433,97 @@ export default function StartHere() {
           padding-top: 1.5rem;
         }
 
-        .sh__reads,
-        .sh__try {
+        /* --- rows -------------------------------------------------------- */
+        .sh__list {
           list-style: none;
           margin: 1rem 0 0;
           padding: 0;
           display: flex;
           flex-direction: column;
         }
-        .sh__reads li + li,
-        .sh__try li + li {
+        .sh__list li + li {
           border-top: 1px solid var(--line);
         }
-        .sh__reads a,
-        .sh__try a,
-        .sh__try button {
+        .sh__list li {
+          transition: opacity 0.3s var(--ease);
+        }
+        /* Rows outside the plan step back a little, and come forward again
+           when you point at them. */
+        .sh__col:not(:first-child) .sh__list li:not([data-lit]) {
+          opacity: 0.62;
+        }
+        .sh__col .sh__list li:not([data-lit]):is(:hover, :focus-within) {
+          opacity: 1;
+        }
+        .sh-row {
+          position: relative;
+          display: grid;
+          grid-template-columns: auto minmax(0, 1fr);
+          gap: 0.95rem;
+          align-items: start;
+          width: 100%;
+          padding: 0.85rem 2.4rem 0.85rem 0.6rem;
+          margin-inline: -0.6rem;
+          box-sizing: content-box;
+          border-radius: 0.8rem;
+          text-align: left;
+          transition:
+            background-color 0.25s var(--ease),
+            translate 0.25s var(--ease);
+        }
+        .sh-row:hover {
+          background: rgb(var(--indigo) / 0.12);
+        }
+        .sh-row:focus-visible {
+          outline: 2px solid rgb(var(--cyan));
+          outline-offset: 2px;
+        }
+        @media (prefers-reduced-motion: no-preference) {
+          .sh-row:hover {
+            translate: 4px 0;
+          }
+        }
+        /* On the short version the number sits on the card's top edge, so
+           it never lands on the text in the columns. */
+        .sh__col > .sh-n {
+          top: -0.8rem;
+          right: auto;
+          left: 1.25rem;
+        }
+        .sh-row .sh-n {
+          top: 0.85rem;
+          right: 0.5rem;
+          width: 1.4rem;
+          height: 1.4rem;
+          font-size: 0.6875rem;
+        }
+        .sh-row__body {
           display: flex;
           flex-direction: column;
           gap: 0.25rem;
-          width: 100%;
-          padding: 0.85rem 0.6rem;
-          margin-inline: -0.6rem;
-          box-sizing: content-box;
-          border-radius: 0.7rem;
-          text-align: left;
-          transition: background 0.25s var(--ease);
+          min-width: 0;
         }
-        .sh__reads a:hover,
-        .sh__try a:hover,
-        .sh__try button:hover {
-          background: rgb(var(--indigo) / 0.12);
-        }
-        .sh__reads strong,
-        .sh__try strong {
+        .sh-row strong {
           font-weight: 600;
           font-size: 0.9875rem;
           color: var(--text);
         }
-        .sh__readText {
+        .sh-row__text {
           font-size: 0.875rem;
           line-height: 1.5;
           color: var(--text-dim);
         }
-        .sh__reads em {
+        .sh-row em {
           font-style: normal;
-          font-weight: 500;
           font-size: 0.8125rem;
+          font-weight: 500;
           color: rgb(var(--cyan));
         }
         .sh__tag {
           align-self: flex-start;
-          font-weight: 500;
           font-size: 0.6875rem;
-          padding: 0.15rem 0.45rem;
+          font-weight: 500;
+          padding: 0.15rem 0.5rem;
           border-radius: 99px;
           border: 1px solid rgb(var(--cyan) / 0.5);
           color: rgb(var(--cyan));

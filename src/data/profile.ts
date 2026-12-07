@@ -1018,11 +1018,17 @@ export const PITCH_TOTAL = `$${PITCHES.reduce(
  * The proof strip under the hero. Each claim links to the page that backs it,
  * and nothing goes here that cannot be checked there.
  */
-export const HERO_PROOF = [
-  { value: "33 of 35", label: "Senate races called right", href: "/projects/senate-forecast-2026/#how-it-did" },
-  { value: "2,067", label: "simulated dispenser trials", href: "/work/prodose/simulation/bench/" },
-  { value: PITCH_TOTAL, label: "in pitch competition awards", href: "/#awards" },
-  { value: "10,360", label: "Reddit posts and comments analyzed", href: "/projects/reddit-mental-health/" },
+export const HERO_PROOF: {
+  value: string;
+  label: string;
+  href: string;
+  /** Which small chart sits under the number. */
+  spark: "senate" | "bench" | "prizes" | "reddit";
+}[] = [
+  { value: "33 of 35", label: "Senate races called right", href: "/projects/senate-forecast-2026/#how-it-did", spark: "senate" },
+  { value: "2,067", label: "simulated dispenser trials", href: "/work/prodose/simulation/bench/", spark: "bench" },
+  { value: PITCH_TOTAL, label: "in pitch competition awards", href: "/#awards", spark: "prizes" },
+  { value: "10,360", label: "Reddit posts and comments analyzed", href: "/projects/reddit-mental-health/", spark: "reddit" },
 ];
 
 /* ==========================================================================

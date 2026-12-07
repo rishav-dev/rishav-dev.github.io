@@ -1,5 +1,6 @@
 "use client";
 
+import StageViz from "@/components/viz/StageViz";
 import { PIPELINE } from "@/data/profile";
 import { stageOf, useScrollProgress } from "@/lib/scroll";
 
@@ -79,6 +80,11 @@ export default function Pipeline() {
               ))}
             </ul>
           </div>
+
+          {/* --- the chart for this stage, replayed when the stage changes */}
+          <div className="pipe__viz">
+            <StageViz key={active.id} stage={active.id} />
+          </div>
         </div>
       </div>
 
@@ -98,6 +104,18 @@ export default function Pipeline() {
           overflow: hidden;
         }
 
+        .pipe__viz {
+          display: none;
+        }
+        @media (min-width: 1200px) {
+          /* Two classes, so this wins over the two-column grid below. */
+          .pipe .pipe__grid {
+            grid-template-columns: minmax(190px, 230px) minmax(0, 1fr) minmax(330px, 400px);
+          }
+          .pipe__viz {
+            display: block;
+          }
+        }
         .pipe__grid {
           display: grid;
           grid-template-columns: minmax(200px, 260px) 1fr;

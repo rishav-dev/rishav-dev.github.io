@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import Detail from "@/components/detail/Detail";
 import LivingDraftShowcase from "@/components/projects/LivingDraftShowcase";
 import SenateWriteup from "@/components/projects/SenateWriteup";
+import Dashboard from "@/components/viz/Dashboard";
+import { DASHBOARDS } from "@/data/dashboards";
 import { PROJECTS } from "@/data/profile";
 
 /* Same hue order as the project grid on the index, so a card and its page are
@@ -68,6 +70,7 @@ export default async function ProjectDetail({
         { label: "Main tool", value: project.stack[0] ?? "n/a" },
       ]}
       metrics={project.metrics ?? (project.result ? [project.result] : [])}
+      dashboard={DASHBOARDS[project.slug] ? <Dashboard data={DASHBOARDS[project.slug]} /> : undefined}
       did={project.did}
       body={project.detail}
       table={project.table}

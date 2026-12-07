@@ -294,6 +294,7 @@ const sections: IndexItem[] = [
   ["work", "Experience", "Every job, newest first."],
   ["projects", "Projects", "Six projects with public code."],
   ["skills", "Skills", "Languages, libraries and methods."],
+  ["methods", "Methods, live", "A Monte Carlo re-run, a regression and an A/B test, running in your browser."],
   ["code", "Code you can read", "The repositories behind the work on this site."],
   ["ventures", "Ventures", `${KINNOVATION.name}, with ${KINNOVATION.cofounder.name}.`],
   ["awards", "Pitch wins", "Six pitch prizes, with photos of the checks."],
