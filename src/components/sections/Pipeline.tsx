@@ -1,6 +1,7 @@
 "use client";
 
 import StageViz from "@/components/viz/StageViz";
+import { chipLink } from "@/data/links";
 import { PIPELINE } from "@/data/profile";
 import { stageOf, useScrollProgress } from "@/lib/scroll";
 
@@ -73,11 +74,20 @@ export default function Pipeline() {
             </p>
 
             <ul className="pipe__tools" key={`k-${active.id}`}>
-              {active.tools.map((t, i) => (
-                <li key={t} style={{ ["--i" as string]: i }}>
-                  {t}
-                </li>
-              ))}
+              {active.tools.map((t, i) => {
+                const l = chipLink(t, "/");
+                return (
+                  <li key={t} style={{ ["--i" as string]: i }}>
+                    {l ? (
+                      <a href={l.href} target={l.external ? "_blank" : undefined} rel={l.external ? "noreferrer" : undefined}>
+                        {t}
+                      </a>
+                    ) : (
+                      <span>{t}</span>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </div>
 
@@ -275,14 +285,25 @@ export default function Pipeline() {
         }
 
         .pipe__tools li {
+          animation: rise 0.5s var(--ease) both;
+          animation-delay: calc(0.1s + var(--i) * 0.05s);
+        }
+        .pipe__tools li > * {
+          display: inline-block;
           padding: 0.4rem 0.8rem;
           border-radius: 99px;
           border: 1px solid rgb(var(--hue) / 0.3);
           background: rgb(var(--hue) / 0.08);
           color: rgb(var(--hue));
           font-size: 0.8125rem;
-          animation: rise 0.5s var(--ease) both;
-          animation-delay: calc(0.1s + var(--i) * 0.05s);
+          transition:
+            background-color 0.2s var(--ease),
+            border-color 0.2s var(--ease);
+        }
+        .pipe__tools li a:hover,
+        .pipe__tools li a:focus-visible {
+          border-color: rgb(var(--hue) / 0.7);
+          background: rgb(var(--hue) / 0.18);
         }
 
         @keyframes rise {

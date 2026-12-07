@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import CountUp from "@/components/fx/CountUp";
 import Tilt from "@/components/fx/Tilt";
 import { PROJECTS } from "@/data/profile";
@@ -36,7 +35,7 @@ export default function Projects() {
           <p className="t-body proj__intro">
             Each of these has public code you can read and run. The graphic
             on a card shows how the project worked, not what it found. Click a
-            card for the write-up and the real numbers.
+            card for the write-up and the results.
           </p>
         </header>
 
@@ -100,10 +99,10 @@ export default function Projects() {
                           Try it live
                         </a>
                       )}
-                      <Link className="card__second" href={`/projects/${p.slug}`}>
+                      <a className="card__second" href={`/projects/${p.slug}/`}>
                         Read the write-up
                         <span aria-hidden="true"> &rarr;</span>
-                      </Link>
+                      </a>
                     </p>
                   </div>
                 </article>

@@ -1,11 +1,13 @@
 "use client";
 
+import { chipLink } from "@/data/links";
 import { STACK } from "@/data/profile";
 import { rolesFor } from "@/data/roles";
 
 /**
  * Skills, grouped the way a recruiter searches: the analytics methods first,
- * then the languages and tools they run on.
+ * then the languages and tools they run on. Every chip opens the project, job
+ * or course where I used it.
  */
 export default function Skills() {
   return (
@@ -14,6 +16,7 @@ export default function Skills() {
         <header className="skills__head" data-reveal>
           <p className="t-label">Skills</p>
           <h2 className="t-section">What I work with.</h2>
+          <p className="t-body skills__intro">Click any skill to see where I used it.</p>
         </header>
 
         <div className="skills__grid">
@@ -26,11 +29,24 @@ export default function Skills() {
             >
               <h3>{g.label}</h3>
               <ul>
-                {g.items.map((item) => (
-                  <li key={item} data-roles={rolesFor(item) || undefined}>
-                    {item}
-                  </li>
-                ))}
+                {g.items.map((item) => {
+                  const l = chipLink(item, "/");
+                  return (
+                    <li key={item} data-roles={rolesFor(item) || undefined}>
+                      {l ? (
+                        <a
+                          href={l.href}
+                          target={l.external ? "_blank" : undefined}
+                          rel={l.external ? "noreferrer" : undefined}
+                        >
+                          {item}
+                        </a>
+                      ) : (
+                        <span>{item}</span>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           ))}
@@ -44,6 +60,9 @@ export default function Skills() {
 
         .skills__head .t-section {
           margin-top: 1.25rem;
+        }
+        .skills__intro {
+          margin-top: 1rem;
         }
 
         /* Flex instead of grid so a short last row stretches to fill the
@@ -85,9 +104,9 @@ export default function Skills() {
 
         /* With a role picked in Start here, its skills light up and the
            rest step back. */
-        :global(:root[data-role="analyst"]) .skills__group li[data-roles~="analyst"],
-        :global(:root[data-role="product"]) .skills__group li[data-roles~="product"],
-        :global(:root[data-role="science"]) .skills__group li[data-roles~="science"] {
+        :global(:root[data-role="analyst"]) .skills__group li[data-roles~="analyst"] > *,
+        :global(:root[data-role="product"]) .skills__group li[data-roles~="product"] > *,
+        :global(:root[data-role="science"]) .skills__group li[data-roles~="science"] > * {
           color: #050509;
           background: rgb(var(--cyan));
           border-color: transparent;
@@ -97,7 +116,8 @@ export default function Skills() {
         :global(:root[data-role="science"]) .skills__group li:not([data-roles~="science"]) {
           opacity: 0.4;
         }
-        .skills__group li {
+        .skills__group li > * {
+          display: inline-block;
           transition:
             color 0.3s var(--ease),
             background-color 0.3s var(--ease),
@@ -108,6 +128,15 @@ export default function Skills() {
           border-radius: 99px;
           border: 1px solid var(--line-strong);
           color: var(--text-dim);
+        }
+        .skills__group li a:hover,
+        .skills__group li a:focus-visible {
+          color: var(--text);
+          border-color: rgb(var(--cyan) / 0.6);
+          background: rgb(var(--cyan) / 0.08);
+        }
+        .skills__group li {
+          transition: opacity 0.3s var(--ease);
         }
 
         @media (min-width: 640px) {

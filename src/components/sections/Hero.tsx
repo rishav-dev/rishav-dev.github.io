@@ -3,7 +3,6 @@
 import HeroSpark from "@/components/viz/HeroSpark";
 import Field from "@/components/fx/Field";
 import { HERO, HERO_PROOF, PERSON } from "@/data/profile";
-import { RESUME } from "@/data/resume";
 import { splitChars } from "@/lib/reveal";
 
 /**
@@ -81,8 +80,8 @@ export default function Hero() {
               <path d="M7 1v12M2 8l5 5 5-5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </a>
-          <a className="btn" href={RESUME.pdf} download>
-            Resume (PDF)
+          <a className="btn" href="/resume/">
+            Resume
           </a>
           <a className="btn" href={PERSON.linkedin} target="_blank" rel="noreferrer">
             LinkedIn
@@ -186,6 +185,11 @@ export default function Hero() {
           -webkit-background-clip: text;
           background-clip: text;
           color: transparent;
+          /* The gradient only paints inside the box, and at this line height
+             the box stops above the descenders (p, y, g). Extend it down
+             without moving anything. */
+          padding-bottom: 0.16em;
+          margin-bottom: -0.16em;
 
           /* Its own entrance, timed to land just after the last character of
              line one. */

@@ -4,8 +4,7 @@ import { PERSON, THESIS } from "@/data/profile";
 /* Three families, each doing one job.
    Inter Tight for display, Inter's proportions with the tighter fitting that
    large sizes need. Inter for everything you actually read. IBM Plex Mono for
-   labels, figures and the console; it is the only one with real personality,
-   and a quiet nod to the IBM Z certification.
+   labels, figures and the console; it is the only one with real personality.
 
    Self-hosted through Fontsource rather than next/font/google on purpose: no
    request leaves the visitor's browser for a third party, the build does not

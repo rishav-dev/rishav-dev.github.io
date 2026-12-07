@@ -81,13 +81,9 @@ function MonteCarlo() {
   const [on, setOn] = useState<number | null>(null);
 
   return (
-    <article className="me-card me-card--wide">
+    <article className="me-card me-card--wide" id="me-mc">
       <header>
-        <p className="me-tags">
-          <span>Monte Carlo simulation</span>
-          <span>Probability</span>
-          <span>Uncertainty</span>
-        </p>
+        <p className="me-tags">Monte Carlo simulation · Probability</p>
         <h3>Run the Senate election 20,000 times</h3>
         <p>
           Each run draws every race from the forecast&rsquo;s published chance. The slider adds a shared national swing, so states
@@ -217,12 +213,9 @@ function Regression() {
   const p = on === null ? null : POINTS[on];
 
   return (
-    <article className="me-card">
+    <article className="me-card" id="me-regression">
       <header>
-        <p className="me-tags">
-          <span>Regression</span>
-          <span>Statistical inference</span>
-        </p>
+        <p className="me-tags">Regression · Statistical inference</p>
         <h3>More polls, less uncertainty. By how much?</h3>
         <p>
           A least-squares fit, computed as you watch, of how wide the forecast&rsquo;s 80% range was in each state against how many
@@ -342,13 +335,9 @@ function ABTest() {
   const sig = r && r.p < 0.05;
 
   return (
-    <article className="me-card">
+    <article className="me-card" id="me-ab">
       <header>
-        <p className="me-tags">
-          <span>A/B testing</span>
-          <span>Hypothesis testing</span>
-          <span>Customer analytics</span>
-        </p>
+        <p className="me-tags">A/B testing · Hypothesis testing</p>
         <h3>Did the change actually work?</h3>
         <p>A two-proportion test with a 95% confidence interval and the sample size you&rsquo;d need. The numbers are an example; type your own.</p>
       </header>
@@ -427,11 +416,11 @@ export default function Methods() {
         <header className="me__head" data-reveal>
           <p className="t-label">Methods, live</p>
           <h2 className="t-section" id="me-title">
-            Don&rsquo;t take the skills list on faith.
+            Three methods from my projects, in your browser.
           </h2>
           <p className="t-body">
-            The methods from my resume, running in your browser. The first two use the published numbers from our Senate forecast,
-            and the third is a calculator you can try with your own data.
+            The first two re-use the published numbers from our Senate forecast. The third is an A/B test calculator: put in your
+            own numbers.
           </p>
         </header>
 
@@ -491,16 +480,10 @@ export default function Methods() {
           max-width: 46rem;
         }
         .me-tags {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 0.35rem;
-        }
-        .me-tags span {
-          padding: 0.15rem 0.55rem;
-          border-radius: 99px;
-          border: 1px solid rgb(var(--cyan) / 0.45);
+          font-family: var(--mono);
           font-size: 0.6875rem;
-          font-weight: 500;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
           color: rgb(var(--cyan));
         }
 

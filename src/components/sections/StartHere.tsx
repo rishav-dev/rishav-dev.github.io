@@ -9,7 +9,6 @@ import RoleLens from "@/components/sections/start/RoleLens";
 import Glyph, { type GlyphKind } from "@/components/sections/start/Glyph";
 import TimeDial, { fmt, type Plan, type PlanStep, STOPS } from "@/components/sections/start/TimeDial";
 import { DEGREES, PERSON } from "@/data/profile";
-import { RESUME } from "@/data/resume";
 import { SITE_INDEX } from "@/data/siteIndex";
 import { useAskKey } from "@/lib/keys";
 import { useSpotlight } from "@/lib/spotlight";
@@ -159,31 +158,55 @@ export default function StartHere() {
                   <Scramble text="Studying" delay={80} />
                 </dt>
                 <dd>
-                  {umass.credential} {umass.field}, UMass Amherst. Graduating Fall 2027{umass.grade ? `, ${umass.grade}` : ""}.
+                  <a className="sh-fact" href="#education">
+                    {umass.credential} {umass.field}, UMass Amherst
+                  </a>
+                  . Graduating Fall 2027{umass.grade ? `, ${umass.grade}` : ""}.
                 </dd>
               </div>
               <div>
                 <dt>
                   <Scramble text="Doing now" delay={160} />
                 </dt>
-                <dd>Product manager for ProDose, a smart medication dispenser built with a UMass engineering capstone team.</dd>
+                <dd>
+                  Product manager for{" "}
+                  <a className="sh-fact" href="/work/prodose/">
+                    ProDose
+                  </a>
+                  , a smart medication dispenser built with a UMass engineering capstone team.
+                </dd>
               </div>
               <div>
                 <dt>
                   <Scramble text="Lately" delay={240} />
                 </dt>
-                <dd>My team&rsquo;s Senate forecast won the UMass forecasting group&rsquo;s challenge, and ProDose won $3,500 in three competitions.</dd>
+                <dd>
+                  My team&rsquo;s{" "}
+                  <a className="sh-fact sh-fact--inline" href="/projects/senate-forecast-2026/">
+                    Senate forecast
+                  </a>{" "}
+                  won the UMass forecasting group&rsquo;s challenge, and ProDose won{" "}
+                  <a className="sh-fact sh-fact--inline" href="#awards">
+                    $3,500 in three competitions
+                  </a>
+                  .
+                </dd>
               </div>
               <div>
                 <dt>
                   <Scramble text="Looking for" delay={320} />
                 </dt>
-                <dd>Internships and co-ops in data, business and product analytics, applied data science and research.</dd>
+                <dd>
+                  <a className="sh-fact" href="#contact">
+                    Internships and co-ops
+                  </a>{" "}
+                  in data, business and product analytics, applied data science and research.
+                </dd>
               </div>
             </dl>
             <div className="sh__actions">
-              <a className="btn btn--primary" href={RESUME.pdf} download>
-                <span>Resume (PDF)</span>
+              <a className="btn btn--primary" href="/resume/">
+                <span>Resume</span>
               </a>
               <a className="btn" href={`mailto:${PERSON.email}`}>
                 Email me
@@ -427,6 +450,21 @@ export default function StartHere() {
           font-size: 0.9375rem;
           line-height: 1.55;
           color: var(--text);
+        }
+        .sh-fact {
+          color: var(--text);
+          text-decoration: underline;
+          text-decoration-color: rgb(var(--cyan) / 0.45);
+          text-decoration-thickness: 1px;
+          text-underline-offset: 0.22em;
+          transition:
+            color 0.2s var(--ease),
+            text-decoration-color 0.2s var(--ease);
+        }
+        .sh-fact:hover,
+        .sh-fact:focus-visible {
+          color: rgb(var(--cyan));
+          text-decoration-color: currentColor;
         }
         .sh__actions {
           display: flex;

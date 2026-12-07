@@ -18,7 +18,7 @@ export const ROLE_LENSES: RoleLens[] = [
     label: "Data analyst",
     line: "Cleaning messy data, querying it and turning it into dashboards people use.",
     evidence: [
-      { label: "Campus safety dataset", href: "/projects/campus-safety-corpus/", why: "10 scrapers, one clean dataset, with the SQL and pandas behind every chart" },
+      { label: "Campus safety dataset", href: "/projects/campus-safety-corpus/", why: "Ten scrapers, one clean dataset, with the SQL and pandas query behind each chart" },
       { label: "Steve Fisher Consulting", href: "/work/steve-fisher/", why: "KPI dashboards and predictive models for a consulting firm" },
       { label: "Reddit dashboard", href: "/projects/reddit-mental-health/", why: "An interactive explorer over 10,360 scored items" },
     ],
@@ -38,7 +38,6 @@ export const ROLE_LENSES: RoleLens[] = [
       "NumPy",
       "Matplotlib",
       "Plotly Dash",
-      "Microsoft SQL Server",
     ],
   },
   {
@@ -47,7 +46,7 @@ export const ROLE_LENSES: RoleLens[] = [
     line: "Using evidence to decide what to build, and testing whether it worked.",
     evidence: [
       { label: "ProDose", href: "/work/prodose/", why: "Product manager who used 2,067 simulated trials to pick what to prototype" },
-      { label: "A/B test, live", href: "/#methods", why: "A working two-proportion test with intervals and sample size" },
+      { label: "A/B test, live", href: "/#me-ab", why: "A working two-proportion test with intervals and sample size" },
       { label: "Simple Coaching", href: "/work/simple-coaching/", why: "Customer journey, traffic and conversion analysis" },
     ],
     skills: [
@@ -71,7 +70,7 @@ export const ROLE_LENSES: RoleLens[] = [
     evidence: [
       { label: "2026 Senate forecast", href: "/projects/senate-forecast-2026/", why: "50,000 simulations, 33 of 35 races called, the group challenge won" },
       { label: "Reddit NLP", href: "/projects/reddit-mental-health/", why: "Three sentiment methods, three classifiers and a topic model" },
-      { label: "Monte Carlo, live", href: "/#methods", why: "Re-run the forecast in your browser and see why correlation matters" },
+      { label: "Monte Carlo, live", href: "/#me-mc", why: "Re-run the forecast in your browser and see why correlation matters" },
     ],
     skills: [
       "Predictive modeling",
@@ -87,7 +86,7 @@ export const ROLE_LENSES: RoleLens[] = [
       "pandas",
       "NumPy",
       "scikit-learn",
-      "TensorFlow",
+      "statsmodels",
       "Transformers",
       "NLTK",
     ],

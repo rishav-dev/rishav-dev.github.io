@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { ROLES } from "@/data/profile";
 
 const sorted = [...ROLES].sort((a, b) => b.order - a.order);
@@ -32,7 +31,7 @@ export default function Work() {
         <ol className="work__list">
           {sorted.map((role, i) => (
             <li key={role.slug} data-reveal style={{ ["--reveal-delay" as string]: `${i * 55}ms` }}>
-              <Link className="row" href={`/work/${role.slug}`}>
+              <a className="row" href={`/work/${role.slug}/`}>
                 <span className="row__dates">
                   <span className="row__start">{role.start}</span>
                   <span className="row__sep" aria-hidden="true" />
@@ -73,7 +72,7 @@ export default function Work() {
                     />
                   </svg>
                 </span>
-              </Link>
+              </a>
             </li>
           ))}
         </ol>

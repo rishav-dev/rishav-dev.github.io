@@ -19,7 +19,7 @@ const LINKS = [
 ];
 
 /** Every section the bar can point at, in page order, so nested ones win. */
-const SPY = ["start", "thesis", "pipeline", "work", "projects", "skills", "code", "ventures", "awards", "recognition", "education", "contact"];
+const SPY = ["start", "thesis", "pipeline", "work", "projects", "skills", "methods", "ventures", "awards", "recognition", "education", "contact"];
 
 /**
  * Which home page section is under the top third of the screen. The last one

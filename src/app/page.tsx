@@ -12,7 +12,6 @@ import Work from "@/components/sections/Work";
 import Projects from "@/components/sections/Projects";
 import Skills from "@/components/sections/Skills";
 import Methods from "@/components/sections/Methods";
-import Repos from "@/components/sections/Repos";
 import Ventures from "@/components/sections/Ventures";
 import Recognition from "@/components/sections/Recognition";
 import Education from "@/components/sections/Education";
@@ -23,9 +22,9 @@ import { useReveal } from "@/lib/reveal";
  * The index.
  *
  * One page, in the order a hiring manager reads it: hero, a "start here" that
- * says where everything is, then about, experience, projects, skills and code,
- * ventures and awards, recognition, education, and a footer that is also the
- * contact page.
+ * says where everything is, then about, experience, projects, skills and live
+ * methods, ventures and awards, recognition, education, and a footer that is
+ * also the contact page.
  *
  * The detail pages under /work and /projects are the only places that go
  * deeper. Everything on the site is also one search away: press / anywhere.
@@ -69,7 +68,6 @@ export default function Home() {
         <Projects />
         <Skills />
         <Methods />
-        <Repos />
         <Ventures />
         <Recognition />
         <Education />

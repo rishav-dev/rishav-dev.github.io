@@ -78,6 +78,7 @@ export default async function ProjectDetail({
       ]}
       metrics={project.metrics ?? (project.result ? [project.result] : [])}
       dashboard={DASHBOARDS[project.slug] ? <Dashboard data={DASHBOARDS[project.slug]} /> : undefined}
+      path={`/projects/${project.slug}/`}
       did={project.did}
       tldr={project.tldr}
       body={project.detail}
@@ -102,8 +103,8 @@ export default async function ProjectDetail({
         ) : undefined
       }
       siblings={[
-        ...(prev ? [{ href: `/projects/${prev.slug}`, label: prev.name, dir: "prev" as const }] : []),
-        ...(next ? [{ href: `/projects/${next.slug}`, label: next.name, dir: "next" as const }] : []),
+        ...(prev ? [{ href: `/projects/${prev.slug}/`, label: prev.name, dir: "prev" as const }] : []),
+        ...(next ? [{ href: `/projects/${next.slug}/`, label: next.name, dir: "next" as const }] : []),
       ]}
     />
   );

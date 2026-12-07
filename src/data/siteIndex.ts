@@ -115,23 +115,13 @@ const start: IndexItem[] = [
     keywords: "summary overview about intro tldr recruiter",
   },
   {
-    id: "resume-pdf",
-    group: "Start here",
-    title: "Resume (PDF)",
-    text: `One page, updated ${RESUME.updated}.`,
-    href: RESUME.pdf,
-    download: true,
-    tag: "PDF",
-    keywords: "cv download",
-  },
-  {
     id: "resume-page",
     group: "Start here",
-    title: "Resume, on the page",
-    text: "The same resume as a web page, with a Word version too.",
+    title: "Resume",
+    text: `One page, updated ${RESUME.updated}. Download the PDF or Word file from there.`,
     href: "/resume/",
     tag: "Page",
-    keywords: "cv word docx",
+    keywords: "cv download pdf word docx",
   },
   {
     id: "email",
@@ -232,14 +222,14 @@ const lab: IndexItem[] = LAB_PAGES.map((p) => ({
 }));
 
 const ventures: IndexItem[] = VENTURES.map((v) => {
-  const internal = v.internal?.[0]?.href;
+  const href = v.href ?? v.internal?.[0]?.href ?? "/#ventures";
   return {
     id: `venture-${v.slug}`,
     group: "Ventures",
     title: v.name,
     text: `${v.stage}. ${v.line}`,
-    href: internal ?? v.href ?? "/#ventures",
-    external: !internal && Boolean(v.href),
+    href,
+    external: /^https?:/.test(href),
     tag: v.stage,
     keywords: `kinnovation ${v.award ?? ""} ${v.body}`,
   };
@@ -250,7 +240,7 @@ const pitchWins: IndexItem[] = PITCHES.map((p) => ({
   group: "Awards",
   title: `${p.venture}: ${p.competition ?? "Award"}`,
   text: `${p.amount}${p.placing ? `, ${p.placing.toLowerCase()}` : ""}. ${p.center}, ${p.institution}, ${p.dateLabel}.`,
-  href: "/#awards",
+  href: `/#award-${p.id}`,
   tag: p.amount,
   keywords: `pitch prize competition ${p.school}`,
   when: { from: p.date.slice(0, 7) },
@@ -293,12 +283,11 @@ const sections: IndexItem[] = [
   ["pipeline", "How I work", "Behavior, data, model, decision."],
   ["work", "Experience", "Every job, newest first."],
   ["projects", "Projects", "Six projects with public code."],
-  ["skills", "Skills", "Languages, libraries and methods."],
+  ["skills", "Skills", "Each skill links to where I used it."],
   ["methods", "Methods, live", "A Monte Carlo re-run, a regression and an A/B test, running in your browser."],
-  ["code", "Code you can read", "The repositories behind the work on this site."],
   ["ventures", "Ventures", `${KINNOVATION.name}, with ${KINNOVATION.cofounder.name}.`],
-  ["awards", "Pitch wins", "Six pitch prizes, with photos of the checks."],
-  ["recognition", "Recognition", "Awards and programs outside the pitch wins."],
+  ["awards", "Pitch wins", "Six pitch prizes, each with the video, story or page that records it."],
+  ["recognition", "Recognition", "Programs and awards outside the pitch wins, and what people said about the work."],
   ["education", "Education", "UMass Amherst, UT Austin and Virginia Tech."],
   ["contact", "Contact", "Email, LinkedIn and what I'm looking for."],
 ].map(([id, title, text]) => ({

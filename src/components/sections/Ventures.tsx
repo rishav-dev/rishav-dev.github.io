@@ -1,10 +1,32 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import Tilt from "@/components/fx/Tilt";
 import Pitches from "@/components/sections/Pitches";
-import { KINNOVATION, VENTURES } from "@/data/profile";
+import { KINNOVATION, PITCHES, VENTURES } from "@/data/profile";
+
+const ARROW_OUT = (
+  <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+    <path d="M4 10L10 4M10 4H5.5M10 4v4.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+const ARROW_IN = (
+  <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+    <path d="M3 8h10M9 3l5 5-5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+/** A venture's prizes, for the link down to the awards list. */
+function prizesFor(slug: string) {
+  const won = PITCHES.filter((p) => p.ventureSlug === slug);
+  const total = won.reduce((n, p) => n + Number(p.amount.replace(/[^0-9.]/g, "")), 0);
+  if (!won.length) return null;
+  const money = `$${total.toLocaleString("en-US")}`;
+  return {
+    href: `#award-${won[0].id}`,
+    label: won.length === 1 ? `${money} prize` : `${money} from ${won.length} prizes`,
+  };
+}
 
 /**
  * Kinnovation Group, the venture studio Rishav co-founded with Kinjal Pandey.
@@ -73,51 +95,63 @@ export default function Ventures() {
               }}
             >
               <Tilt className="vent__tilt" max={5}>
-                <article className="vent">
-                  <div className="vent__top">
-                    <h3 className="vent__name">{v.name}</h3>
-                    <span className="vent__stage">{v.stage}</span>
-                  </div>
+                {(() => {
+                  const ext = !!v.href && /^https?:/.test(v.href);
+                  const prize = prizesFor(v.slug);
+                  return (
+                    <article className="vent">
+                      <div className="vent__top">
+                        <h3 className="vent__name">
+                          {v.href ? (
+                            <a
+                              className="vent__main"
+                              href={v.href}
+                              target={ext ? "_blank" : undefined}
+                              rel={ext ? "noreferrer" : undefined}
+                            >
+                              {v.name}
+                            </a>
+                          ) : (
+                            v.name
+                          )}
+                        </h3>
+                        <span className="vent__stage">{v.stage}</span>
+                      </div>
 
-                  <p className="vent__line">{v.line}</p>
-                  <p className="vent__body">{v.body}</p>
+                      <p className="vent__line">{v.line}</p>
+                      <p className="vent__body">{v.body}</p>
 
-                  {v.award && (
-                    <p className="vent__award">
-                      <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                        <path d="M8 1.5l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.3l-3.8 2 .7-4.3-3.1-3 4.3-.6L8 1.5z" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
-                      </svg>
-                      {v.award}
-                    </p>
-                  )}
-
-                  <p className="vent__links">
-                    {v.href && (
-                      <a href={v.href} target="_blank" rel="noreferrer">
-                        Read more
-                        <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                          <path d="M4 10L10 4M10 4H5.5M10 4v4.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                      </a>
-                    )}
-                    {v.internal?.map((l) => (
-                      <Link key={l.href} href={l.href}>
-                        {l.label}
-                        <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                          <path d="M3 8h10M9 3l5 5-5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                      </Link>
-                    ))}
-                    {v.repo && (
-                      <a href={v.repo} target="_blank" rel="noreferrer">
-                        Source
-                        <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
-                        </svg>
-                      </a>
-                    )}
-                  </p>
-                </article>
+                      <p className="vent__links">
+                        {v.href && (
+                          <span className="vent__go" aria-hidden="true">
+                            {v.hrefLabel ?? "kinnovationgroup.com"}
+                            {ext ? ARROW_OUT : ARROW_IN}
+                          </span>
+                        )}
+                        {v.internal?.map((l) => (
+                          <a key={l.href} href={l.href}>
+                            {l.label}
+                            {ARROW_IN}
+                          </a>
+                        ))}
+                        {prize && (
+                          <a className="vent__prize" href={prize.href}>
+                            {prize.label}
+                            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                              <path d="M8 3v10M3 8l5 5 5-5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                            </svg>
+                          </a>
+                        )}
+                        {v.repo && (
+                          <a href={v.repo} target="_blank" rel="noreferrer">
+                            Source
+                            {ARROW_OUT}
+                          </a>
+                        )}
+                      </p>
+                    </article>
+                  );
+                })()}
               </Tilt>
             </li>
           ))}
@@ -328,15 +362,38 @@ export default function Ventures() {
           opacity: 1;
         }
 
+        /* The whole card is the link: the name's link stretches over it.
+           The smaller links sit above that layer so they still work. */
+        .vent__main::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          z-index: 1;
+          border-radius: inherit;
+        }
+        .vent__main:focus-visible {
+          outline: none;
+        }
+        .vent:has(.vent__main:focus-visible) {
+          outline: 2px solid rgb(var(--hue));
+          outline-offset: 3px;
+        }
+        .vent:has(.vent__main) {
+          cursor: pointer;
+        }
+
         .vent__links {
           display: flex;
           flex-wrap: wrap;
-          gap: 1.1rem;
+          align-items: center;
+          gap: 0.6rem 1.1rem;
           margin-top: auto;
           padding-top: 1.1rem;
         }
         .vent__links a,
-        .vent__links :global(a) {
+        .vent__go {
+          position: relative;
+          z-index: 2;
           display: inline-flex;
           align-items: center;
           gap: 0.35rem;
@@ -345,9 +402,21 @@ export default function Ventures() {
           color: rgb(var(--hue));
           transition: opacity 0.3s var(--ease);
         }
-        .vent__links a:hover,
-        .vent__links :global(a):hover {
+        .vent__go {
+          z-index: 0;
+        }
+        .vent__go svg {
+          transition: transform 0.3s var(--ease);
+        }
+        .vent:hover .vent__go svg {
+          transform: translate(2px, -1px);
+        }
+        .vent__links a:hover {
           opacity: 0.72;
+        }
+        .vent__links a.vent__prize {
+          color: rgb(var(--amber));
+          font-size: 0.8125rem;
         }
 
         .vent__top {
@@ -388,21 +457,6 @@ export default function Ventures() {
           text-wrap: pretty;
         }
 
-        .vent__award {
-          display: flex;
-          align-items: center;
-          gap: 0.45rem;
-          /* No auto margin here, .vent__links owns the push to the bottom,
-             and two auto margins in one flex column means the first one eats
-             all the space and the second does nothing. */
-          margin-top: 0.4rem;
-          font-size: 0.8125rem;
-          line-height: 1.4;
-          color: rgb(var(--amber));
-        }
-        .vent__award svg {
-          flex-shrink: 0;
-        }
       `}</style>
     </section>
   );

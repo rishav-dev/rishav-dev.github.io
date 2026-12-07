@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import ResumeFrame from "@/components/resume/ResumeFrame";
 import { RESUME, type ResumeEntry } from "@/data/resume";
 
@@ -36,12 +35,12 @@ export default function ResumeDoc() {
   return (
     <ResumeFrame>
       <div className="shell rd">
-        <Link className="rd__back" href="/">
+        <a className="rd__back" href="/">
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M13 8H3M7 3L2 8l5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
           Back to the site
-        </Link>
+        </a>
 
         <header className="rd__head">
           <div className="rd__headText">

@@ -14,8 +14,12 @@ const WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eig
  * interesting next to the thing that won it.
  *
  * The three ProDose wins come with the photo of the check, which is the
- * record: amount, date and competition are all readable on it.
+ * record: amount, date and competition are all readable on it. Every row
+ * opens its public record: the ceremony on YouTube, a news story or the
+ * event page.
  */
+
+const KIND_LABEL = { video: "Video", article: "Story", page: "Page" } as const;
 export default function Pitches() {
   const photos = PITCHES.filter((p) => p.photo);
   const prodose = PITCHES.filter((p) => p.ventureSlug === "prodose").reduce(
@@ -38,7 +42,7 @@ export default function Pitches() {
             <span>
               in prize money at UMass Amherst and Virginia Tech, all of it won
               with Kinjal. ProDose won ${prodose.toLocaleString("en-US")} of that
-              in Fall 2026.
+              in Fall 2026. Each prize links to the video or story that records it.
             </span>
           </p>
         </header>
@@ -58,7 +62,13 @@ export default function Pitches() {
                 ["--reveal-delay" as string]: `${i * 90}ms`,
               }}
             >
-              <a href={p.photo?.src} target="_blank" rel="noreferrer" className="pitch__shot">
+              <a
+                href={p.photo?.src}
+                target="_blank"
+                rel="noreferrer"
+                className="pitch__shot"
+                aria-label={`Open the photo full size: ${p.photo?.alt}`}
+              >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={p.photo?.src}
@@ -70,10 +80,8 @@ export default function Pitches() {
                 />
               </a>
               <p>
-                <b>{p.amount}</b> {p.competition}
-                <span>
-                  {p.placing} · {p.dateLabel}
-                </span>
+                {p.competition}
+                <span>The check, {new Date(`${p.date}T12:00:00`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</span>
               </p>
             </li>
           ))}
@@ -84,6 +92,7 @@ export default function Pitches() {
         {PITCHES.map((p, i) => (
           <li
             key={p.id}
+            id={`award-${p.id}`}
             data-reveal
             style={{
               ["--hue" as string]: `var(${p.hue})`,
@@ -98,14 +107,26 @@ export default function Pitches() {
 
               <div className="win__body">
                 <h4>
-                  {p.venture}
-                  {p.competition && <span> · {p.competition}</span>}
+                  <a className="win__main" href={p.evidence[0].href} target="_blank" rel="noreferrer">
+                    {p.venture}
+                    {p.competition && <span> · {p.competition}</span>}
+                  </a>
                 </h4>
                 <p className="win__where">
                   {p.center}
                   <br />
                   {p.school}
                 </p>
+                <ul className="win__proof" aria-label="Public record">
+                  {p.evidence.map((e) => (
+                    <li key={e.href}>
+                      <a href={e.href} target="_blank" rel="noreferrer">
+                        <em>{KIND_LABEL[e.kind]}</em>
+                        {e.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
               <div className="win__when">
@@ -297,6 +318,73 @@ export default function Pitches() {
         }
         .win__body h4 span {
           color: rgb(var(--hue));
+        }
+
+        /* The whole row opens the first piece of evidence; the list under it
+           sits above that layer so each item is its own link. */
+        .win__main::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          z-index: 1;
+        }
+        .win__main:focus-visible {
+          outline: none;
+        }
+        .win:has(.win__main:focus-visible) {
+          outline: 2px solid rgb(var(--hue));
+          outline-offset: 2px;
+          border-radius: 0.5rem;
+        }
+        .win {
+          cursor: pointer;
+        }
+        .win:hover .win__body h4 {
+          text-decoration: underline;
+          text-decoration-color: rgb(var(--hue) / 0.5);
+          text-underline-offset: 0.2em;
+        }
+
+        .win__proof {
+          list-style: none;
+          margin: 0.7rem 0 0;
+          padding: 0;
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.4rem;
+        }
+        .win__proof a {
+          position: relative;
+          z-index: 2;
+          display: inline-flex;
+          align-items: center;
+          gap: 0.45rem;
+          padding: 0.25rem 0.6rem 0.25rem 0.3rem;
+          border-radius: 99px;
+          border: 1px solid var(--line-strong);
+          font-size: 0.75rem;
+          color: var(--text-dim);
+          transition:
+            color 0.2s var(--ease),
+            border-color 0.2s var(--ease),
+            background-color 0.2s var(--ease);
+        }
+        .win__proof a:hover,
+        .win__proof a:focus-visible {
+          color: var(--text);
+          border-color: rgb(var(--hue) / 0.6);
+          background: rgb(var(--hue) / 0.08);
+        }
+        .win__proof em {
+          font-style: normal;
+          font-family: var(--mono);
+          font-size: 0.625rem;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          padding: 0.1rem 0.4rem;
+          border-radius: 99px;
+          color: #050509;
+          background: rgb(var(--hue));
         }
 
         .win__where {

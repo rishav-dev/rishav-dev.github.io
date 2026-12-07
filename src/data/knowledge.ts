@@ -150,7 +150,7 @@ export const ENTRIES: Entry[] = [
     ],
     answer: [
       "Analytics: data analysis, business analytics, product analytics, customer analytics and A/B testing. Statistics and modeling: statistical analysis, predictive modeling, causal inference, NLP, regression, clustering and time series.",
-      "Languages and BI: Python, SQL, R and Power BI, plus JavaScript, Java, MATLAB and Bash. Libraries: Pandas, NumPy, scikit-learn, TensorFlow, Transformers, NLTK, Matplotlib, Plotly Dash and D3.js. Data and engineering: Microsoft SQL Server, MongoDB, Google Cloud, React, Node.js, Docker and Git.",
+      "Languages and BI: Python, SQL, R and Power BI, plus JavaScript, TypeScript and Java. Libraries: pandas, NumPy, statsmodels, scikit-learn, Transformers, NLTK, Matplotlib, Plotly Dash and D3.js. Apps and data: React, Node.js, SQLite, MongoDB and Git. Each skill on the site links to the project, job or course where he used it.",
     ],
   },
   {
@@ -195,7 +195,7 @@ export const ENTRIES: Entry[] = [
     keywords: ["steve", "fisher", "consulting", "legal", "law", "menifee"],
     answer: [
       "He was Data Analytics & Strategy Consultant there from May 2025 to April 2026. It's a construction litigation consulting firm, and he analyzed inquiry, engagement, retention and conversion data to find where prospective clients were dropping out of the intake process.",
-      "He built KPI dashboards for client acquisition and operations and predictive models that flag matters likely to need attention early. He also rebuilt the firm's website and automated the intake, scheduling and reporting work that used to be done by hand.",
+      "He built KPI dashboards for client acquisition and operations and predictive models that flag matters likely to need attention early. He also rebuilt the firm's website and automated the intake, scheduling and reporting work that used to be done by hand. After that, new client inquiries rose 37% and the firm's administrative workload fell 43%.",
     ],
   },
   {

@@ -1,15 +1,11 @@
 /**
  * Every fact on this site comes from this file.
  *
- * THE RULE: if a visitor cannot click through and check it, it does not go
- * here as a number.
- *
- * That rule is why the consulting percentages that used to be on this site are
- * gone. They were real, but they were internal figures from private companies
- * with no public record, and a portfolio full of numbers nobody can verify is
- * worth less than a portfolio of repositories anyone can open. What is
- * left is code you can read, datasets you can download, checks that were
- * photographed, and degrees that can be confirmed.
+ * THE RULE: every number has a source a visitor can open, or it says where it
+ * came from. Code you can read, datasets you can download, prize checks that
+ * were photographed and ceremonies on video. The two consulting figures
+ * (Steve Fisher) are the firm's own before-and-after numbers, the same ones on
+ * my LinkedIn, and they're labeled that way.
  *
  * Voice: first person, plain, no em dashes. Write it the way he would say it out loud.
  */
@@ -40,7 +36,7 @@ export const THESIS = {
 
 export const HERO = {
   /* Two lines. The second takes the gradient. */
-  lines: ["Data, behavior,", "and better decisions."],
+  lines: ["Data analyst,", "trained in psychology."],
   kicker:
     "I'm an M.S. student in Data Analytics & Computational Social Science at UMass Amherst, graduating " +
     "in Fall 2027. I mostly work in Python, SQL, R and Power BI, on analytics, research and product work.",
@@ -96,7 +92,7 @@ export const PIPELINE: Stage[] = [
       "usually compare a few methods on the same problem and look at where they disagree, which helps " +
       "show how much to trust a result.",
     hue: "--indigo",
-    tools: ["scikit-learn", "TensorFlow", "R", "statnet", "Transformers"],
+    tools: ["scikit-learn", "statsmodels", "R", "statnet", "Transformers"],
   },
   {
     id: "decision",
@@ -114,8 +110,6 @@ export const PIPELINE: Stage[] = [
 
 /* ==========================================================================
    Work
-
-   No performance percentages. See the note at the top of this file.
    ========================================================================== */
 
 export interface Role {
@@ -131,8 +125,10 @@ export interface Role {
   summary: string;
   /** The detail, in his voice. */
   detail: string[];
-  /** What he actually did. Checkable claims, not outcomes. */
+  /** What he actually did. */
   did: string[];
+  /** What changed because of it, where there's a number for it. */
+  impact?: { value: string; label: string }[];
   stack: string[];
   kind: "work" | "speaking";
   /** Extra links on the detail page. "demo" is an on-site page. */
@@ -191,7 +187,7 @@ export const ROLES: Role[] = [
     order: 202505,
     place: "Menifee, CA",
     summary:
-      "Analytics and strategy for a construction litigation consulting firm, from client intake to reporting.",
+      "Analytics, a website rebuild and automation for a construction litigation consulting firm. New client inquiries rose 37% and admin work fell 43%.",
     detail: [
       "Steve Fisher Consulting is a construction litigation consulting firm. I went through its inquiry, " +
         "engagement, retention and conversion data to find where prospective clients were dropping out of " +
@@ -199,13 +195,17 @@ export const ROLES: Role[] = [
       "I built KPI dashboards for client acquisition and operations, and predictive models that flag matters " +
         "likely to need attention, so they could be dealt with earlier.",
       "I also rebuilt the firm's website and automated the intake, scheduling and reporting work that used " +
-        "to be done by hand.",
+        "to be done by hand. The numbers above are the firm's own before-and-after figures for those two changes.",
     ],
     did: [
+      "Rebuilt the firm's website",
+      "Automated intake, scheduling and reporting",
       "Found where prospective clients dropped out of intake",
-      "Built KPI dashboards for client acquisition and operations",
-      "Built predictive models to flag matters that need attention early",
-      "Rebuilt the website and automated intake, scheduling and reporting",
+      "Built KPI dashboards and predictive models that flag matters early",
+    ],
+    impact: [
+      { value: "+37%", label: "new client inquiries after the website rebuild" },
+      { value: "−43%", label: "administrative workload after automating intake, scheduling and reporting" },
     ],
     stack: ["Python", "SQL", "Power BI", "Statistical analysis", "Predictive modeling"],
     kind: "work",
@@ -235,7 +235,7 @@ export const ROLES: Role[] = [
       "Helped position and roll out new workshops and client programs",
       "Action Taker Award from the LISC Digital Growth Accelerator",
     ],
-    stack: ["SEO", "Analytics", "Customer journey analysis", "Content strategy"],
+    stack: ["SEO", "Web analytics", "Customer journey analysis", "Content strategy"],
     kind: "work",
   },
   {
@@ -364,7 +364,7 @@ export interface Degree {
 export const DEGREES: Degree[] = [
   {
     school: "University of Massachusetts Amherst",
-    href: "https://www.umass.edu/social-science-computation/",
+    href: "https://www.umass.edu/social-sciences/academics/dacss",
     credential: "M.S.",
     field: "Data Analytics & Computational Social Science",
     start: "Sep 2025",
@@ -387,7 +387,7 @@ export const DEGREES: Degree[] = [
   },
   {
     school: "The University of Texas at Austin",
-    href: "https://www.utexas.edu/",
+    href: "https://www.mccombs.utexas.edu/",
     credential: "Postgraduate Diploma",
     field: "Data Science & Business Analytics",
     start: "Jan 2024",
@@ -711,76 +711,6 @@ export const PROJECTS: Project[] = [
 ];
 
 /* ==========================================================================
-   Repositories
-
-   Checked one by one. Every link resolves.
-   ========================================================================== */
-
-export interface Repo {
-  name: string;
-  href: string;
-  language: string;
-  blurb: string;
-  project?: string;
-}
-
-export const REPOS: Repo[] = [
-  {
-    name: "HackUMass-Living-draft",
-    href: "https://github.com/rishav-dev/HackUMass-Living-draft",
-    language: "TypeScript",
-    blurb:
-      "The Living Draft, from HackUMass XIV: a voice-first life journal with a rule-based reading engine, an optional local or hosted writing helper, a browser-only version and phone and watch apps.",
-    project: "living-draft",
-  },
-  {
-    name: "senate-forecast-2026",
-    href: "https://github.com/rishav-dev/senate-forecast-2026",
-    language: "Python",
-    blurb:
-      "The 2026 Senate forecast: poll ingestion and verification, weighting, fundamentals, 50,000 simulations, a back-test and tests. The final results for all 35 races are included.",
-    project: "senate-forecast-2026",
-  },
-  {
-    name: "reddit-mental-health-analysis",
-    href: "https://github.com/rishav-dev/reddit-mental-health-analysis",
-    language: "Python",
-    blurb:
-      "Reddit data collection, sentiment scoring, classifiers, topic modeling and a dashboard. The raw data is included so you can re-run everything.",
-    project: "reddit-mental-health",
-  },
-  {
-    name: "billboard-hot100-scrollytelling",
-    href: "https://github.com/rishav-dev/billboard-hot100-scrollytelling",
-    language: "JavaScript",
-    blurb: "The Billboard Hot 100 scroll story, with D3 for the 2D charts and Three.js for the 3D feature space.",
-    project: "billboard-hot-100",
-  },
-  {
-    name: "campus-safety-alerts",
-    href: "https://github.com/rishav-dev/campus-safety-alerts",
-    language: "Python",
-    blurb:
-      "Scrapers for ten universities' campus safety alerts, combined into one dataset with the source recorded for every row.",
-    project: "campus-safety-corpus",
-  },
-  {
-    name: "nim-agent",
-    href: "https://github.com/rishav-dev/nim-agent",
-    language: "Python",
-    blurb:
-      "A misere Nim agent using minimax, alpha-beta pruning and caching, within a one-second move limit.",
-    project: "nim-agent",
-  },
-  {
-    name: "nutri-navigator-app",
-    href: "https://github.com/rishav-dev/nutri-navigator-app",
-    language: "Dart",
-    blurb: "The Flutter client for NutriNavigator, a meal-planning app prototype from Kinnovation Group.",
-  },
-];
-
-/* ==========================================================================
    Kinnovation
    ========================================================================== */
 
@@ -805,7 +735,10 @@ export interface Venture {
   hue: string;
   /** Shown on the homepage; the rest sit behind "View all ventures". */
   featured?: boolean;
+  /** Where the card goes. */
   href?: string;
+  /** What's at `href`, when it isn't the venture's page on kinnovationgroup.com. */
+  hrefLabel?: string;
   repo?: string;
   /** Pages on this site, for ventures without one on kinnovationgroup.com. */
   internal?: { label: string; href: string }[];
@@ -823,10 +756,9 @@ export const VENTURES: Venture[] = [
       "I'm the product manager, working with a five-person UMass Amherst senior capstone team. I built the " +
       "physics simulator we used to pick a dispensing design, and you can try it on this site.",
     hue: "--cyan",
-    internal: [
-      { label: "Read more", href: "/work/prodose/" },
-      { label: "Try the simulator", href: "/work/prodose/simulation/simulator/" },
-    ],
+    href: "/work/prodose/",
+    hrefLabel: "The ProDose page",
+    internal: [{ label: "Try the simulator", href: "/work/prodose/simulation/simulator/" }],
   },
   {
     slug: "karnah",
@@ -880,9 +812,10 @@ export const VENTURES: Venture[] = [
       "The idea is to track what's trending, index your existing photo and video library, and match the " +
       "two. The hard part would be finding the right few seconds inside tens of thousands of files.",
     hue: "--cyan",
-    /* No href on purpose. Trendify is the one venture with no page on
-       kinnovationgroup.com yet, and a "Read more" that lands on a 404 is worse
-       than no link at all. Add the URL here once the page is published. */
+    /* Trendify has no page on kinnovationgroup.com yet, so the card goes to
+       Isenberg's write-up of the competition, which describes it. */
+    href: "https://www.isenberg.umass.edu/news/big-ideas-one-minute-umass-amherst-students-shine-minute-pitch-competition",
+    hrefLabel: "Isenberg's write-up",
   },
   {
     slug: "nutri-navigator",
@@ -933,7 +866,25 @@ export interface Pitch {
   hue: string;
   /** The check being handed over. */
   photo?: { src: string; alt: string; width: number; height: number };
+  /** Public records of the win: the ceremony video, news stories, the event page. First is the best. */
+  evidence: { label: string; href: string; kind: "video" | "article" | "page" }[];
 }
+
+const AWARDS_NIGHT_2026 = {
+  label: "Awards night video, Berthiaume Center",
+  href: "https://www.youtube.com/watch?v=kdapbdVCYfc",
+  kind: "video",
+} as const;
+const AWARDS_NIGHT_PAGE = {
+  label: "Awards night event page, Isenberg",
+  href: "https://www.isenberg.umass.edu/calendar/2026-innovation-entrepreneurship-academy-awards-night",
+  kind: "page",
+} as const;
+const SBS_STORY = {
+  label: "UMass College of Social & Behavioral Sciences story",
+  href: "https://www.umass.edu/social-sciences/news/2026minutepitch",
+  kind: "article",
+} as const;
 
 export const PITCHES: Pitch[] = [
   {
@@ -955,6 +906,10 @@ export const PITCHES: Pitch[] = [
       width: 836,
       height: 471,
     },
+    evidence: [
+      AWARDS_NIGHT_2026,
+      AWARDS_NIGHT_PAGE,
+    ],
   },
   {
     id: "prodose-tech",
@@ -975,6 +930,10 @@ export const PITCHES: Pitch[] = [
       width: 1600,
       height: 798,
     },
+    evidence: [
+      AWARDS_NIGHT_2026,
+      AWARDS_NIGHT_PAGE,
+    ],
   },
   {
     id: "prodose-minute",
@@ -995,6 +954,11 @@ export const PITCHES: Pitch[] = [
       width: 1255,
       height: 697,
     },
+    evidence: [
+      { label: "Minute Pitch 2026 video, Berthiaume Center", href: "https://www.youtube.com/watch?v=7tMHoEuVz_U", kind: "video" },
+      SBS_STORY,
+      { label: "Event page, Isenberg", href: "https://www.isenberg.umass.edu/calendar/2026-minute-pitch-competition", kind: "page" },
+    ],
   },
   {
     id: "karnah-upitch",
@@ -1009,6 +973,10 @@ export const PITCHES: Pitch[] = [
     date: "2026-04-24",
     dateLabel: "April 2026",
     hue: "--indigo",
+    evidence: [
+      SBS_STORY,
+      { label: "UMass Amherst Entrepreneurship Club", href: "https://www.linkedin.com/company/umassentreclub", kind: "page" },
+    ],
   },
   {
     id: "trendify-minute",
@@ -1023,6 +991,14 @@ export const PITCHES: Pitch[] = [
     date: "2025-10-16",
     dateLabel: "October 2025",
     hue: "--cyan",
+    evidence: [
+      {
+        label: "Isenberg story naming the winners",
+        href: "https://www.isenberg.umass.edu/news/big-ideas-one-minute-umass-amherst-students-shine-minute-pitch-competition",
+        kind: "article",
+      },
+      { label: "Minute Pitch 2025 video, Berthiaume Center", href: "https://www.youtube.com/watch?v=jOdqfTRK1Jc", kind: "video" },
+    ],
   },
   {
     id: "calendai-kickstart",
@@ -1037,6 +1013,9 @@ export const PITCHES: Pitch[] = [
     date: "2024-11-06",
     dateLabel: "November 2024",
     hue: "--indigo",
+    /* Virginia Tech doesn't publish KickStart VT winners, so this is the
+       program page that describes the grant. */
+    evidence: [{ label: "KickStart VT program page, Apex Center", href: "https://apex.vt.edu/programs/kickstart-vt.html", kind: "page" }],
   },
 ];
 
@@ -1085,8 +1064,8 @@ export const HONORS: Honor[] = [
   {
     name: "Winning Team, Senate Forecast Challenge",
     body:
-      "Our 2026 U.S. Senate forecast won the challenge in Dr. Brian Adler's election forecasting group at " +
-      "UMass Amherst. It came the closest of the four models and picked the winner in 33 of 35 races.",
+      "Four teams in Dr. Brian Adler's forecasting group built Senate models. Ours came the closest, and " +
+      "picked the winner in 33 of 35 races.",
     by: "Dr. Brian Adler, UMass Amherst",
     byHref: "https://yimbymanifesto.substack.com/p/the-first-of-several-us-senate-forecasts",
     year: "2026",
@@ -1105,7 +1084,7 @@ export const HONORS: Honor[] = [
   {
     name: "The Action Taker Award",
     body:
-      "Given during the LISC Digital Growth Accelerator for actually carrying out the website, analytics and " +
+      "Given during the LISC Digital Growth Accelerator for following through on the website, analytics and " +
       "customer journey changes for Simple Coaching.",
     by: "LISC Massachusetts and the IXL Center",
     byHref: "https://www.lisc.org/massachusetts/",
@@ -1114,11 +1093,74 @@ export const HONORS: Honor[] = [
   },
 ];
 
-export const CERTIFICATIONS = [
+/* --------------------------------------------------------------------------
+   In their words
+
+   Short lines from people who saw the work. Public posts and stories link to
+   the original. Emails can't be linked, so they're named by the sender's role
+   and organization only: no names, addresses or anything else about the
+   person who wrote them.
+   -------------------------------------------------------------------------- */
+
+export interface Mention {
+  quote: string;
+  /** Who said it: a public name for public posts, a role for emails. */
+  who: string;
+  where: string;
+  date: string;
+  /** What it was about. */
+  about: string;
+  href?: string;
+  /** For emails, which can't be linked: the work it's about, on this site. */
+  related?: string;
+  kind: "story" | "post" | "email";
+}
+
+export const MENTIONS: Mention[] = [
   {
-    name: "IBM Z Xplore, Mainframes and Machine Learning",
-    by: "IBM",
-    href: "https://ibmzxplore.influitive.com/",
+    kind: "story",
+    quote: "Chakravarty built a physics simulator that models eight different pill-dispensing concepts",
+    who: "UMass College of Social & Behavioral Sciences",
+    where: "umass.edu",
+    date: "Nov 6, 2026",
+    about: "A story on ProDose's Minute Pitch prize and Karnah's UPitch win",
+    href: "https://www.umass.edu/social-sciences/news/2026minutepitch",
+  },
+  {
+    kind: "post",
+    quote: "have done some seriously impressive work. Well done, team!",
+    who: "Dr. Brian Adler, DACSS & Public Policy",
+    where: "LinkedIn",
+    date: "Nov 1, 2026",
+    about: "Sharing our Senate forecast, which he published on his Substack",
+    href: "https://www.linkedin.com/feed/update/urn:li:activity:7522663003503255552/",
+  },
+  {
+    kind: "email",
+    quote: "have come the closest with their election forecast!",
+    who: "Faculty lead, UMass election forecasting group",
+    where: "Email to the group",
+    date: "Nov 5, 2026",
+    about: "Announcing our team as the winner, two days after the election",
+    related: "/projects/senate-forecast-2026/",
+  },
+  {
+    kind: "email",
+    quote: "Your creativity, confidence, and idea promise inspired the audience.",
+    who: "Berthiaume Center for Entrepreneurship",
+    where: "Award email",
+    date: "Oct 17, 2025",
+    about: "Trendify AI's Future Founder Startup Award at Minute Pitch",
+    related: "/#award-trendify-minute",
+  },
+  {
+    kind: "email",
+    quote: "You did a great job showing your pitching skills to the judges",
+    who: "UMass Amherst Entrepreneurship Club",
+    where: "Prize email",
+    date: "Apr 28, 2026",
+    about: "Karnah's second place at UPitch",
+    related: "/#award-karnah-upitch",
   },
 ];
 
@@ -1151,15 +1193,15 @@ export const STACK: SkillGroup[] = [
   },
   {
     label: "Languages and BI",
-    items: ["Python", "SQL", "R", "Power BI", "JavaScript", "Java", "MATLAB", "Bash"],
+    items: ["Python", "SQL", "R", "Power BI", "JavaScript", "TypeScript", "Java"],
   },
   {
     label: "Libraries and charts",
-    items: ["pandas", "NumPy", "scikit-learn", "TensorFlow", "Transformers", "NLTK", "Matplotlib", "Plotly Dash", "D3.js"],
+    items: ["pandas", "NumPy", "statsmodels", "scikit-learn", "Transformers", "NLTK", "Matplotlib", "Plotly Dash", "D3.js"],
   },
   {
-    label: "Data and engineering",
-    items: ["Microsoft SQL Server", "MongoDB", "Google Cloud", "React", "Node.js", "Docker", "Git"],
+    label: "Apps and data",
+    items: ["React", "Node.js", "SQLite", "MongoDB", "Git"],
   },
 ];
 

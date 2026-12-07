@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import SiteChrome, { useChrome } from "@/components/chrome/SiteChrome";
 
 const PLACES = [
@@ -31,10 +30,10 @@ function Body() {
         <ul className="nf__list">
           {PLACES.map((p) => (
             <li key={p.href}>
-              <Link href={p.href}>
+              <a href={p.href}>
                 <strong>{p.label}</strong>
                 <span>{p.text}</span>
-              </Link>
+              </a>
             </li>
           ))}
         </ul>

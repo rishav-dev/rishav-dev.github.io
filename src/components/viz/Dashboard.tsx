@@ -370,8 +370,8 @@ export default function Dashboard({ data }: { data: Data }) {
     <section className="db" aria-labelledby="db-title" data-reveal>
       <header className="db__head">
         <p className="t-label">Dashboard</p>
-        <h2 id="db-title">The data at a glance</h2>
-        <p>Counted from the files in the repository. Point at a chart for its values, and each card links to its source.</p>
+        <h2 id="db-title">The numbers in the repository</h2>
+        <p>Counted from the project&rsquo;s own files. Point at a chart for its values; each card links to the file it comes from.</p>
       </header>
 
       {kpis && kpis.kind === "kpis" && (

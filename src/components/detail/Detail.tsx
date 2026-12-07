@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import SiteChrome from "@/components/chrome/SiteChrome";
 import CountUp from "@/components/fx/CountUp";
+import { chipLink } from "@/data/links";
 import { useReveal } from "@/lib/reveal";
 
 export interface DetailProps {
@@ -30,6 +30,8 @@ export interface DetailProps {
   backHref: string;
   backLabel: string;
   hue: string;
+  /** This page's own path, so a tool chip never links back to it. */
+  path: string;
 }
 
 /**
@@ -62,12 +64,12 @@ export default function Detail(props: DetailProps) {
         </div>
 
         <div className="shell dt__inner">
-          <Link className="dt__back" href={props.backHref}>
+          <a className="dt__back" href={props.backHref}>
             <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M13 8H3M7 3L2 8l5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
             {props.backLabel}
-          </Link>
+          </a>
 
           <header className="dt__head">
             <p className="t-label dt__eyebrow" data-reveal>
@@ -94,12 +96,12 @@ export default function Detail(props: DetailProps) {
             <div className="dt__links" data-reveal>
               {props.links.map((l) =>
                 l.kind === "demo" ? (
-                  <Link key={l.href} className="btn" href={l.href} data-kind={l.kind}>
+                  <a key={l.href} className="btn" href={l.href} data-kind={l.kind}>
                     <span>{l.label}</span>
                     <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                       <path d="M3 8h10M9 3l5 5-5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
-                  </Link>
+                  </a>
                 ) : (
                   <a
                     key={l.href}
@@ -212,18 +214,34 @@ export default function Detail(props: DetailProps) {
           <div className="dt__stack" data-reveal>
             <p className="t-label">Tools &amp; methods</p>
             <ul>
-              {props.stack.map((s) => (
-                <li key={s}>{s}</li>
-              ))}
+              {props.stack.map((s) => {
+                const l = chipLink(s, props.path);
+                return (
+                  <li key={s}>
+                    {l ? (
+                      <a
+                        href={l.href}
+                        target={l.external ? "_blank" : undefined}
+                        rel={l.external ? "noreferrer" : undefined}
+                        title={l.external ? `${s}: opens in a new tab` : `Where else I used ${s}`}
+                      >
+                        {s}
+                      </a>
+                    ) : (
+                      <span>{s}</span>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </div>
 
           <nav className="dt__nav" aria-label="More">
             {props.siblings.map((s) => (
-              <Link key={s.href} className="dt__sib" href={s.href} data-dir={s.dir}>
+              <a key={s.href} className="dt__sib" href={s.href} data-dir={s.dir}>
                 <span>{s.dir === "prev" ? "Previous" : "Next"}</span>
                 <strong>{s.label}</strong>
-              </Link>
+              </a>
             ))}
           </nav>
         </div>
@@ -526,12 +544,22 @@ export default function Detail(props: DetailProps) {
           flex-wrap: wrap;
           gap: 0.5rem;
         }
-        .dt__stack li {
+        .dt__stack li a,
+        .dt__stack li span {
+          display: inline-block;
           font-size: 0.8125rem;
           padding: 0.35rem 0.7rem;
           border-radius: 99px;
           border: 1px solid rgb(var(--hue) / 0.28);
           color: rgb(var(--hue));
+          transition:
+            background-color 0.2s var(--ease),
+            border-color 0.2s var(--ease);
+        }
+        .dt__stack li a:hover,
+        .dt__stack li a:focus-visible {
+          border-color: rgb(var(--hue) / 0.7);
+          background: rgb(var(--hue) / 0.1);
         }
 
         /* --- prev / next ------------------------------------------------- */

@@ -1,8 +1,9 @@
 "use client";
 
+import { COURSES } from "@/data/links";
 import { DEGREES } from "@/data/profile";
 
-/** Degrees with the coursework behind each one. */
+/** Degrees with the coursework behind each one. Each course opens its listing at the school. */
 export default function Education() {
   return (
     <section className="edu" id="education">
@@ -33,9 +34,21 @@ export default function Education() {
               <div className="edu__course">
                 <p className="t-label">Relevant coursework</p>
                 <ul>
-                  {d.coursework.map((c) => (
-                    <li key={c}>{c}</li>
-                  ))}
+                  {d.coursework.map((c) => {
+                    const course = COURSES[c];
+                    return (
+                      <li key={c}>
+                        {course ? (
+                          <a href={course.href} target="_blank" rel="noreferrer" title={course.code ? `${course.code}, opens the course listing` : "Opens the course listing"}>
+                            {course.code && <span className="edu__code">{course.code}</span>}
+                            {c}
+                          </a>
+                        ) : (
+                          <span>{c}</span>
+                        )}
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             </li>
@@ -137,12 +150,30 @@ export default function Education() {
           flex-wrap: wrap;
           gap: 0.45rem;
         }
-        .edu__course li {
+        .edu__course li > * {
+          display: inline-flex;
+          align-items: baseline;
+          gap: 0.45rem;
           font-size: 0.8125rem;
           padding: 0.3rem 0.7rem;
           border-radius: 99px;
           border: 1px solid var(--line-strong);
           color: var(--text-dim);
+          transition:
+            color 0.2s var(--ease),
+            border-color 0.2s var(--ease),
+            background-color 0.2s var(--ease);
+        }
+        .edu__course li a:hover,
+        .edu__course li a:focus-visible {
+          color: var(--text);
+          border-color: rgb(var(--cyan) / 0.6);
+          background: rgb(var(--cyan) / 0.08);
+        }
+        .edu__code {
+          font-family: var(--mono);
+          font-size: 0.6875rem;
+          color: rgb(var(--cyan) / 0.85);
         }
       `}</style>
     </section>

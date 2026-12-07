@@ -56,6 +56,8 @@ export default async function WorkDetail({
         { label: "Dates", value: `${role.start} to ${role.end}` },
         { label: "Location", value: role.place },
       ]}
+      path={`/work/${role.slug}/`}
+      metrics={role.impact}
       did={role.did}
       body={role.detail}
       stack={role.stack}
@@ -64,8 +66,8 @@ export default async function WorkDetail({
         ...(role.orgHref ? [{ label: role.org, href: role.orgHref, kind: "site" as const }] : []),
       ]}
       siblings={[
-        ...(prev ? [{ href: `/work/${prev.slug}`, label: prev.org, dir: "prev" as const }] : []),
-        ...(next ? [{ href: `/work/${next.slug}`, label: next.org, dir: "next" as const }] : []),
+        ...(prev ? [{ href: `/work/${prev.slug}/`, label: prev.org, dir: "prev" as const }] : []),
+        ...(next ? [{ href: `/work/${next.slug}/`, label: next.org, dir: "next" as const }] : []),
       ]}
     />
   );

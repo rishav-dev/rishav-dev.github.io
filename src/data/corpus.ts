@@ -12,7 +12,6 @@
 
 import {
   AVAILABILITY,
-  CERTIFICATIONS,
   DEGREES,
   HONORS,
   KINNOVATION,
@@ -72,9 +71,10 @@ chunks.push({
     `including an NLP analysis of 10,360 Reddit posts and comments with the raw data to re-run it. He is ` +
     `also a co-founder of Kinnovation Group, whose seven ventures are at concept, prototype or in-development ` +
     `stages, and four of which have won pitch competitions. ` +
-    `Note on numbers: this site deliberately does not quote performance percentages from his consulting ` +
-    `work. Those figures were real but they were internal to private companies and no visitor can verify ` +
-    `them, so they were removed in favor of claims anyone can click through and check.`,
+    `At Steve Fisher Consulting, new client inquiries rose 37% after he rebuilt the firm's website, and ` +
+    `administrative workload fell 43% after he automated intake, scheduling and reporting. Those are the ` +
+    `firm's own before-and-after figures. Everything else on the site links to something a visitor can check: ` +
+    `code, data, prize videos and news stories.`,
 });
 
 chunks.push({
@@ -135,7 +135,7 @@ chunks.push({
         `${d.credential} in ${d.field}, ${d.school} (${d.start} to ${d.end}, ${d.place}). ${d.grade ? `GPA: ${d.grade}. ` : ""}${d.note} ` +
         `Relevant coursework: ${d.coursework.join(", ")}.`,
     ).join(" ") +
-    ` Certification: ${CERTIFICATIONS.map((c) => `${c.name} (${c.by})`).join(", ")}.`,
+    "",
 });
 
 /* --- projects ------------------------------------------------------------ */
