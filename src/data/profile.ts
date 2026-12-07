@@ -1055,12 +1055,14 @@ export const HERO_PROOF: {
   label: string;
   href: string;
   /** Which small chart sits under the number. */
-  spark: "senate" | "bench" | "prizes" | "reddit";
+  spark: "senate" | "seats" | "bench" | "prizes" | "reddit" | "roles";
 }[] = [
   { value: "33 of 35", label: "Senate races called right", href: "/projects/senate-forecast-2026/#how-it-did", spark: "senate" },
+  { value: "56", label: "Democratic seats won, the top of our 49 to 56 range", href: "/projects/senate-forecast-2026/#how-it-did", spark: "seats" },
   { value: "2,067", label: "simulated dispenser trials", href: "/work/prodose/simulation/bench/", spark: "bench" },
   { value: PITCH_TOTAL, label: "in pitch competition awards", href: "/#awards", spark: "prizes" },
   { value: "10,360", label: "Reddit posts and comments analyzed", href: "/projects/reddit-mental-health/", spark: "reddit" },
+  { value: "7", label: "jobs and talks since 2021", href: "/#work", spark: "roles" },
 ];
 
 /* ==========================================================================

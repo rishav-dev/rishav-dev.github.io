@@ -229,14 +229,39 @@ export default function Hero() {
           max-width: 96rem;
           margin-inline: auto;
           padding-inline: var(--gutter);
-          display: flex;
-          flex-wrap: wrap;
-          gap: clamp(1.5rem, 5vw, 4.5rem);
+          /* Two even rows of three. The tiles in a row share a height, and
+             each chart sits at the bottom of its tile, so the charts line up
+             however long the labels are. */
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: clamp(1.75rem, 4vh, 2.5rem) clamp(1.5rem, 4vw, 3.5rem);
         }
 
         .hero__proof li {
+          display: flex;
+          flex-direction: column;
+          min-width: 0;
           border-left: 1px solid var(--line-strong);
           padding-left: 1.1rem;
+        }
+
+        /* On a phone: one row you swipe through, a tile at a time, instead of
+           six tiles stacked down the screen. */
+        @media (max-width: 699px) {
+          .hero__proof {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+            padding-bottom: 0.5rem;
+          }
+          .hero__proof::-webkit-scrollbar {
+            display: none;
+          }
+          .hero__proof li {
+            flex: 0 0 78%;
+            scroll-snap-align: start;
+          }
         }
 
         .hero__proof a {
